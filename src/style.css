@@ -424,15 +424,13 @@ input:focus-visible {
 .combined-map .station-dot.interchange { stroke-width: 1.8; }
 .combined-map .map-stop:hover .station-dot,
 .combined-map .map-stop:focus-visible .station-dot { stroke-width: 2; }
-.route-labels rect {
-  stroke: var(--regional-track-edge);
-  stroke-width: 3;
-}
-.route-labels text {
-  fill: #fff;
-  font-size: 26px;
-  font-weight: 700;
-}
+.regional-map .station-dot,
+.regional-map .station-dot.interchange { stroke-width: 1.6; }
+.regional-map .station-dot.minor { stroke-width: 0.8; }
+.regional-map .map-stop:hover .station-dot,
+.regional-map .map-stop:focus-visible .station-dot { stroke-width: 2.4; }
+.regional-map .map-stop:hover .station-dot.minor,
+.regional-map .map-stop:focus-visible .station-dot.minor { stroke-width: 1.4; }
 .regional-station-labels rect {
   fill: var(--background-color);
   stroke: var(--regional-track-edge);

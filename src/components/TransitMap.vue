@@ -37,7 +37,12 @@ const mapScale = computed(() =>
     ) * zoom.value,
   ),
 );
+const railStops = computed(() => new Set(
+  props.selection.routes.filter((route) => route.mode !== "tram").flatMap((route) => route.stopIds),
+));
 function markerRadius(id) {
+  // The regional plan is dense: symbols keep the size of the printed plan.
+  if (activeMap.value.regional) return railStops.value.has(id) ? 5.2 : 2.7;
   if (activeMap.value.symbolScale)
     return Math.min(19, Math.max(4.5, 4.5 / mapScale.value));
   const radius = activeMap.value.stationShapes?.[id] ? 17 : 8;
@@ -45,10 +50,10 @@ function markerRadius(id) {
   // Invisible hit areas remain at least 36 screen pixels across.
   return Math.min(activeMap.value.stationShapes?.[id] ? 19 : 20, Math.max(radius, 5 / mapScale.value));
 }
-const hitRadius = computed(() => Math.max(activeMap.value.symbolScale ? 8 : 36, 18 / mapScale.value));
+const hitRadius = computed(() => activeMap.value.regional ? Math.max(12, 18 / mapScale.value) : Math.max(activeMap.value.symbolScale ? 8 : 36, 18 / mapScale.value));
 function interchangeTransform(id) {
   const p = activeMap.value.positions[id];
-  return `translate(${p.x} ${p.y}) scale(${activeMap.value.symbolScale ? 1 : 1.18}) translate(${-p.x} ${-p.y})`;
+  return `translate(${p.x} ${p.y}) scale(${activeMap.value.symbolScale || activeMap.value.regional ? 1 : 1.18}) translate(${-p.x} ${-p.y})`;
 }
 function chooseNearest(event) {
   if (dragged) return;
@@ -192,74 +197,6 @@ const stationLabels = computed(() => {
   }
   return placed;
 });
-const routeLabels = computed(() => {
-  const map = activeMap.value;
-  if (!map.regional) return [];
-  const [x, y, width, height] = base.value;
-  const center = { x: x + width / 2, y: y + height / 2 };
-  const byLine = new Map();
-  for (const route of props.selection.routes) {
-    // The city tram termini naturally bunch together on a statewide diagram;
-    // reveal their line labels after zooming into the city instead of piling
-    // every badge on the regional interchange.
-    if (route.mode === "tram" && zoom.value < 2.2) continue;
-    const shortName = route.name.split(" · ")[0].replace(/^R\s+(S\d+)$/i, "$1");
-    const endpoints = [route.stopIds[0], route.stopIds.at(-1)].map((id) => ({
-      id,
-      ...map.positions[id],
-    }));
-    const endpoint = endpoints.sort(
-      (a, b) =>
-        Math.hypot(b.x - center.x, b.y - center.y) -
-        Math.hypot(a.x - center.x, a.y - center.y),
-    )[0];
-    const distance = Math.hypot(endpoint.x - center.x, endpoint.y - center.y);
-    if (!byLine.has(shortName) || byLine.get(shortName).distance < distance)
-      byLine.set(shortName, { ...endpoint, shortName, color: route.color, distance });
-  }
-  const items = [...byLine.values()].sort((a, b) => b.distance - a.distance);
-  const placed = [];
-  for (const item of items) {
-    const length = Math.hypot(item.x - center.x, item.y - center.y) || 1;
-    const dx = (item.x - center.x) / length;
-    const dy = (item.y - center.y) / length;
-    const fontSize = 12 / mapScale.value;
-    const labelWidth = Math.max(54, (item.shortName.length * 7 + 12) / mapScale.value);
-    const labelHeight = 22 / mapScale.value;
-    const nx = -dy;
-    const ny = dx;
-    const gap = (labelHeight / 2 + 6 / mapScale.value);
-    const options = [];
-    for (let ring = 0; ring <= 4; ring++) {
-      const along = gap + ring * 22 / mapScale.value;
-      for (const side of ring === 0 ? [0] : [0, -1, 1, -2, 2]) {
-        options.push({
-          x: item.x + dx * along + nx * side * 22 / mapScale.value,
-          y: item.y + dy * along + ny * side * 22 / mapScale.value,
-        });
-      }
-    }
-    const pad = 22 / mapScale.value;
-    const point = options.find((option) =>
-      option.x - labelWidth / 2 >= x + pad && option.x + labelWidth / 2 <= x + width - pad &&
-      option.y - labelHeight / 2 >= y + pad && option.y + labelHeight / 2 <= y + height - pad &&
-      placed.every((other) =>
-        Math.abs(option.x - other.x) >= (labelWidth + other.width) / 2 + 4 / mapScale.value ||
-        Math.abs(option.y - other.y) >= (labelHeight + other.height) / 2 + 4 / mapScale.value,
-      ),
-    );
-    if (!point) continue;
-    placed.push({
-      ...item,
-      x: point.x,
-      y: point.y,
-      width: labelWidth,
-      height: labelHeight,
-      fontSize,
-    });
-  }
-  return placed;
-});
 function visibleName(id) {
   return (
     !props.game ||
@@ -300,7 +237,7 @@ const tooltip = computed(() => {
   <div class="map-canvas">
     <svg
       ref="svg"
-      :class="{ 'combined-map': activeMap.symbolScale }"
+      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional }"
       :viewBox="viewBox"
       aria-label="Interaktiver Netzplan. Stationen mit Tab auswählen und mit Enter bestätigen."
       @pointerdown="down"
@@ -343,9 +280,8 @@ const tooltip = computed(() => {
           <path
             v-if="activeMap.regional"
             :d="track.path"
-            :stroke="activeMap.regional ? 'var(--regional-track-edge)' : 'none'"
-            stroke-width="7"
-            vector-effect="non-scaling-stroke"
+            stroke="var(--regional-track-edge)"
+            :stroke-width="track.width + (track.layer === 10 ? 1 : 2.4)"
             stroke-linecap="round"
             :stroke-dasharray="track.dash?.join(' ')"
           />
@@ -367,8 +303,7 @@ const tooltip = computed(() => {
             :stroke="
               track.filled ? 'none' : expert ? 'var(--line-color)' : track.color
             "
-            :stroke-width="activeMap.regional ? 3.5 : track.width"
-            :vector-effect="activeMap.regional ? 'non-scaling-stroke' : null"
+            :stroke-width="track.width"
             :stroke-dasharray="track.dash?.join(' ')"
             stroke-linecap="round"
           />
@@ -444,16 +379,11 @@ const tooltip = computed(() => {
           :r="markerRadius(stop.id)"
           class="station-dot"
           :class="{
+            minor: activeMap.regional && !railStops.has(stop.id),
             solved: !expert && game?.solved.includes(stop.id),
             wrong: game?.wrongIds.includes(stop.id),
           }"
         />
-      </g>
-      <g class="route-labels" aria-hidden="true" pointer-events="none">
-        <g v-for="label in routeLabels" :key="label.shortName" :transform="`translate(${label.x} ${label.y})`">
-          <rect :x="-label.width / 2" :y="-label.height / 2" :width="label.width" :height="label.height" rx="8" :fill="label.color" />
-          <text text-anchor="middle" :y="label.fontSize * 0.34" :style="{ fontSize: `${label.fontSize}px` }">{{ label.shortName }}</text>
-        </g>
       </g>
       <g class="regional-station-labels" aria-hidden="true" pointer-events="none">
         <g v-for="label in stationLabels" :key="label.id" :transform="`translate(${label.x} ${label.y})`">

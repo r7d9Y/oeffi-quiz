@@ -1,4 +1,4 @@
-# U-Bahn Quiz auf deinem Computer starten
+# Öffi-Quiz auf deinem Computer starten
 
 Du brauchst einen Browser und **Node.js mit npm**. Empfohlen: Node.js 24 LTS von [nodejs.org](https://nodejs.org/en/download). Ein Benutzerkonto, Datenbankserver oder API-Schlüssel ist nicht nötig.
 
@@ -11,7 +11,7 @@ Lade das Projekt über [GitHub](https://github.com/r7d9Y/ubahnquiz) („Code“ 
 Installiere die LTS-Version von der offiziellen Node.js-Seite. npm ist dabei enthalten. Öffne anschließend ein neues Terminal:
 
 - **Windows:** Projektordner im Explorer öffnen, in die Adresszeile `cmd` schreiben und Enter drücken. Das öffnet die Eingabeaufforderung direkt im Ordner.
-- **macOS/Linux:** Terminal öffnen, `cd ` eingeben, den entpackten Projektordner hineinziehen und Enter drücken. Alternativ `cd "/Pfad/zum/Ubahnquiz"` mit deinem tatsächlichen Pfad eingeben.
+- **macOS/Linux:** Terminal öffnen, `cd ` eingeben, den entpackten Projektordner hineinziehen und Enter drücken. Alternativ `cd "/Pfad/zum/Projektordner"` mit deinem tatsächlichen Pfad eingeben.
 
 Prüfe die Installation:
 

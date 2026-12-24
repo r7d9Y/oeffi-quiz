@@ -315,7 +315,7 @@ onMounted(begin);
       <details class="data-note">
         <summary>Quellen und Lizenz</summary>
         <p>
-          Geänderte Version des
+          Öffi-Quiz ist eine geänderte Version des
           <a href="https://github.com/fontainm/ubahnquiz" target="_blank" rel="noopener noreferrer">U-Bahn Quiz</a>
           von Mathias Fontain (© 2026), lizenziert unter der GNU GPL v3.
           <a href="https://github.com/r7d9Y/ubahnquiz" target="_blank" rel="noopener noreferrer">Quellcode dieser Version</a>

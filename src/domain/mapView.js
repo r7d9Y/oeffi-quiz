@@ -7,6 +7,9 @@ export function mapView(network, selection, regionId = '') {
   let segments = map.segments?.filter(s => s.routeIds.some(id => routes.has(id))) ??
     selection.routes.map(r => ({id:r.id,path:map.routePaths[r.id],color:r.color,
       width:map.regional ? (r.mode === 'rail' ? 9 : 8) : (r.mode === 'rail' ? 14 : 17)}));
+  // Next to the thin trams, rail lines are only slightly wider.
+  if (map.regional && trams) segments = segments.map(s =>
+    s.layer >= 22 ? {...s,width:4.2} : s.layer >= 20 ? {...s,width:3.4} : s);
   // Use only visible lane ports for station markers. When both parallel
   // services are enabled, one capsule spans their ports; with one lane the
   // marker and its click/tooltip position sit directly on that lane.
@@ -52,7 +55,8 @@ export function mapView(network, selection, regionId = '') {
       viewBox=[left,top,Math.max(...points.map(p=>p.x))-left+140,Math.max(...points.map(p=>p.y))-top+110];
     }
   }
-  const rail = map.regional ? {segments:[],labels:[]} : railContinuations(map, selection, trams);
+  // The rapid-transit reference already draws its own dotted exits.
+  const rail = trams && !map.regional ? railContinuations(map, selection) : {segments:[],labels:[]};
   segments = segments.concat(rail.segments);
   continuations.push(...rail.labels);
   if (trams) {

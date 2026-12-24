@@ -25,11 +25,18 @@ test('Vienna crops the Badner Bahn to one short boundary continuation and frames
   assert.ok(all.segments.filter(s=>s.routeIds.includes(bb)).length>city.segments.filter(s=>s.routeIds.includes(bb)).length+10);
   assert.ok(!all.continuations.some(c=>c.label.startsWith('BB')));
 });
-test('regional exits are dotted, and railway exits remain in both map layouts',()=>{
+test('regional exits are dotted exactly once in both map layouts',()=>{
   for(const includeTrams of [false,true]) {
     const selection=selectRapidNetwork(network,{regionId:'at-vienna',includeTrams});
     const view=mapView(network,selection,'at-vienna');
     const exits=view.segments.filter(s=>s.id.startsWith('exit-'));
+    if (!includeTrams) {
+      // The rapid-transit reference already contains its own dotted exits.
+      assert.equal(exits.length,0);
+      for (const name of ['S1','S2','S3','S7','S40','S50','S60'])
+        assert.ok(view.segments.some(s=>s.dash && s.routeIds.includes('at-vienna:route:'+name)),name);
+      continue;
+    }
     assert.equal(exits.length,8);
     assert.ok(exits.every(s=>s.continuation && s.dash[0]===.1));
     assert.ok(exits.some(s=>s.routeIds.includes('at-vienna:route:S7')));

@@ -1,4 +1,4 @@
-# U-Bahn Quiz
+# Öffi-Quiz
 
 Ein Kartenquiz für Wien und das Umland, gebaut mit Vue 3 und Vite.
 
@@ -15,7 +15,7 @@ Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.
 
 ## Spielen
 
-- **Gebiet:** Wien oder Wien und Umland (Ostregion: Wien, Niederösterreich, Burgenland samt Endpunkten jenseits der Grenze).
+- **Gebiet:** Wien oder Wien und Umland (Ostregion laut VOR-Bahnnetzplan, nur Stationen im VOR-Tarifgebiet).
 - **Netz:** Schnellverbindungen oder Schnellverbindungen + Bims. Im Umland gehören Regionalzüge und die Badner Bahn zu den Schnellverbindungen, in Wien kommt die Badner Bahn mit den Bims dazu.
 - Karte zoomen und verschieben; Stationen anklicken oder per Tab und Enter auswählen.
 - Standard: 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. Schwer: doppelte Punkte. Lernen: ohne Punkte.
@@ -61,7 +61,7 @@ Jeder Push auf `main` wird getestet, gebaut und über GitHub Pages veröffentlic
 ## Copyright und Lizenz
 
 Ursprüngliches Projekt: Copyright © 2026 Mathias Fontain, [fontainm/ubahnquiz](https://github.com/fontainm/ubahnquiz).
-Dies ist eine stark veränderte Version (seit September 2026, r7d9Y): neue Oberfläche und Quizlogik, S-Bahn, Straßenbahnen, Badner Bahn und Regionalzüge der Ostregion.
+Öffi-Quiz ist eine stark veränderte Version davon (seit September 2026, r7d9Y): neue Oberfläche und Quizlogik, S-Bahn, Straßenbahnen, Badner Bahn und Regionalzüge der Ostregion.
 
 Der Code steht unter der GNU General Public License v3, siehe [LICENSE](LICENSE).
 

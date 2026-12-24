@@ -25,13 +25,6 @@
           ]
         },
         {
-          "name": "St. Pölten Porschestraße",
-          "point": [
-            770.3752,
-            1366.6156999999998
-          ]
-        },
-        {
           "name": "Ober-Grafendorf",
           "point": [
             716.901,
@@ -446,30 +439,86 @@
       ]
     }
   ],
-  "badnerAnchors": {
-    "at-vienna:tram-stop:vösendorfsiebenhirten": [
-      1491.6866,
-      1554.7138
+  "outsideVor": [
+    "Asten-Fisching",
+    "Linz/Donau Pichling",
+    "Linz/Donau Ebelsberg",
+    "České Velenice",
+    "Šatov, železniční stanice",
+    "Znojmo Nový Šaldorf",
+    "Znojmo",
+    "Břeclav",
+    "Devínska Nová Ves",
+    "Bratislava hlavná stanica",
+    "Bratislava Nové Mesto",
+    "Bratislava-Petržalka stanica",
+    "Hegyeshalom pályaudvar",
+    "Fertőszentmiklós pályaudvar",
+    "Fehring",
+    "Szentgotthárd"
+  ],
+  "planStops": {
+    "S2": [
+      "Laa/Thaya",
+      "Kottingneusiedl",
+      "Staatz",
+      "Enzersdorf bei Staatz",
+      "Frättingsdorf",
+      "Hörersdorf",
+      "Siebenhirten (NÖ) Haltestelle",
+      "Mistelbach Stadt"
     ],
-    "at-vienna:tram-stop:vösendorfshoppingcitysüd": [
-      1461.4795,
-      1585.9816999999998
-    ],
-    "at-vienna:tram-stop:wienerneudorf": [
-      1446.8036,
-      1600.6659
-    ],
-    "at-vienna:tram-stop:guntramsdorflokalbahn": [
-      1417.5174,
-      1629.9629
-    ],
-    "at-vienna:tram-stop:traiskirchenlokalbahn": [
-      1376.9985,
-      1670.4975
-    ],
-    "at-vienna:tram-stop:badenjosefsplatz": [
-      1217.523,
-      1682.9691999999998
+    "R40": [
+      "Spittelau",
+      "Franz-Josefs-Bahnhof"
     ]
-  }
+  },
+  "planAdditions": [
+    {
+      "route": "S60",
+      "stops": [
+        "Lanzendorf-Rannersdorf",
+        "Himberg",
+        "Gramatneusiedl"
+      ]
+    },
+    {
+      "route": "REX6",
+      "stops": [
+        "Ebenfurth",
+        "Neufeld an der Leitha",
+        "Müllendorf",
+        "Wulkaprodersdorf",
+        "Draßburg",
+        "Baumgarten (Bgld)",
+        "Sopron pályaudvar",
+        "Deutschkreutz"
+      ]
+    },
+    {
+      "route": "REX65",
+      "stops": [
+        "Ebenfurth",
+        "Neufeld an der Leitha",
+        "Müllendorf",
+        "Wulkaprodersdorf",
+        "Wulkaprodersdorf Rathausgasse",
+        "Eisenstadt"
+      ]
+    },
+    {
+      "route": "REX33",
+      "stops": [
+        "St. Valentin",
+        "St. Pantaleon"
+      ]
+    },
+    {
+      "route": "R33",
+      "stops": [
+        "St. Valentin",
+        "St. Pantaleon"
+      ]
+    }
+  ]
 }
