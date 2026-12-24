@@ -1,0 +1,326 @@
+{
+  "stops": 931,
+  "routes": 98,
+  "railRoutes": [
+    {
+      "name": "S1",
+      "id": "at-vienna:route:S1",
+      "stops": 38
+    },
+    {
+      "name": "S2",
+      "id": "at-vienna:route:S2",
+      "stops": 51
+    },
+    {
+      "name": "S3",
+      "id": "at-vienna:route:S3",
+      "stops": 54
+    },
+    {
+      "name": "S4",
+      "id": "at-vienna:route:S4",
+      "stops": 42
+    },
+    {
+      "name": "S7",
+      "id": "at-vienna:route:S7",
+      "stops": 48
+    },
+    {
+      "name": "S40",
+      "id": "at-vienna:route:S40",
+      "stops": 32
+    },
+    {
+      "name": "S45",
+      "id": "at-vienna:route:S45",
+      "stops": 10
+    },
+    {
+      "name": "S50",
+      "id": "at-vienna:route:S50",
+      "stops": 18
+    },
+    {
+      "name": "S60",
+      "id": "at-vienna:route:S60",
+      "stops": 31
+    },
+    {
+      "name": "S80",
+      "id": "at-vienna:route:S80",
+      "stops": 16
+    },
+    {
+      "name": "BB",
+      "id": "at-vienna:route:BB",
+      "stops": 38
+    },
+    {
+      "name": "S1",
+      "id": "at-ostregion:route:S1-OOE",
+      "stops": 14
+    },
+    {
+      "name": "REX41",
+      "id": "at-vienna:route:REX41",
+      "stops": 20
+    },
+    {
+      "name": "REX44",
+      "id": "at-vienna:route:REX44",
+      "stops": 23
+    },
+    {
+      "name": "REX50",
+      "id": "at-vienna:route:REX50",
+      "stops": 10
+    },
+    {
+      "name": "REX51",
+      "id": "at-vienna:route:REX51",
+      "stops": 14
+    },
+    {
+      "name": "REX53",
+      "id": "at-vienna:route:REX53",
+      "stops": 2
+    },
+    {
+      "name": "REX57",
+      "id": "at-vienna:route:REX57",
+      "stops": 15
+    },
+    {
+      "name": "REX62",
+      "id": "at-vienna:route:REX62",
+      "stops": 10
+    },
+    {
+      "name": "REX63",
+      "id": "at-vienna:route:REX63",
+      "stops": 15
+    },
+    {
+      "name": "REX64",
+      "id": "at-vienna:route:REX64",
+      "stops": 17
+    },
+    {
+      "name": "REX65",
+      "id": "at-vienna:route:REX65",
+      "stops": 4
+    },
+    {
+      "name": "REX81",
+      "id": "at-vienna:route:REX81",
+      "stops": 11
+    },
+    {
+      "name": "REX92",
+      "id": "at-vienna:route:REX92",
+      "stops": 25
+    },
+    {
+      "name": "REX93",
+      "id": "at-vienna:route:REX93",
+      "stops": 9
+    },
+    {
+      "name": "REX97",
+      "id": "at-vienna:route:REX97",
+      "stops": 17
+    },
+    {
+      "name": "REX4",
+      "id": "at-vienna:route:REX4",
+      "stops": 14
+    },
+    {
+      "name": "REX1",
+      "id": "at-vienna:route:REX1",
+      "stops": 53
+    },
+    {
+      "name": "REX1",
+      "id": "at-ostregion:route:REX1-OOE",
+      "stops": 10
+    },
+    {
+      "name": "REX2",
+      "id": "at-vienna:route:REX2",
+      "stops": 45
+    },
+    {
+      "name": "REX3",
+      "id": "at-vienna:route:REX3",
+      "stops": 45
+    },
+    {
+      "name": "REX6",
+      "id": "at-vienna:route:REX6",
+      "stops": 14
+    },
+    {
+      "name": "REX7",
+      "id": "at-vienna:route:REX7",
+      "stops": 47
+    },
+    {
+      "name": "REX8",
+      "id": "at-vienna:route:REX8",
+      "stops": 9
+    },
+    {
+      "name": "REX9",
+      "id": "at-vienna:route:REX9",
+      "stops": 3
+    },
+    {
+      "name": "R3",
+      "id": "at-vienna:route:R3",
+      "stops": 45
+    },
+    {
+      "name": "R40",
+      "id": "at-vienna:route:R40",
+      "stops": 8
+    },
+    {
+      "name": "R41",
+      "id": "at-vienna:route:R41",
+      "stops": 2
+    },
+    {
+      "name": "R44",
+      "id": "at-vienna:route:R44",
+      "stops": 28
+    },
+    {
+      "name": "R4",
+      "id": "at-vienna:route:R4",
+      "stops": 20
+    },
+    {
+      "name": "R52",
+      "id": "at-vienna:route:R52",
+      "stops": 13
+    },
+    {
+      "name": "R53",
+      "id": "at-vienna:route:R53",
+      "stops": 8
+    },
+    {
+      "name": "R54",
+      "id": "at-vienna:route:R54",
+      "stops": 13
+    },
+    {
+      "name": "R55",
+      "id": "at-vienna:route:R55",
+      "stops": 13
+    },
+    {
+      "name": "R57",
+      "id": "at-vienna:route:R57",
+      "stops": 17
+    },
+    {
+      "name": "R58",
+      "id": "at-vienna:route:R58",
+      "stops": 13
+    },
+    {
+      "name": "R5",
+      "id": "at-vienna:route:R5",
+      "stops": 13
+    },
+    {
+      "name": "R62",
+      "id": "at-vienna:route:R62",
+      "stops": 6
+    },
+    {
+      "name": "R81",
+      "id": "at-vienna:route:R81",
+      "stops": 13
+    },
+    {
+      "name": "R91",
+      "id": "at-vienna:route:R91",
+      "stops": 7
+    },
+    {
+      "name": "R92",
+      "id": "at-vienna:route:R92",
+      "stops": 16
+    },
+    {
+      "name": "R93",
+      "id": "at-vienna:route:R93",
+      "stops": 11
+    },
+    {
+      "name": "R95",
+      "id": "at-vienna:route:R95",
+      "stops": 16
+    },
+    {
+      "name": "R96",
+      "id": "at-vienna:route:R96",
+      "stops": 11
+    },
+    {
+      "name": "R97",
+      "id": "at-vienna:route:R97",
+      "stops": 25
+    },
+    {
+      "name": "R98",
+      "id": "at-vienna:route:R98",
+      "stops": 18
+    },
+    {
+      "name": "R1",
+      "id": "at-vienna:route:R1",
+      "stops": 13
+    },
+    {
+      "name": "CJX5",
+      "id": "at-vienna:route:CJX5",
+      "stops": 16
+    },
+    {
+      "name": "CJX9",
+      "id": "at-vienna:route:CJX9",
+      "stops": 24
+    },
+    {
+      "name": "R56",
+      "id": "at-ostregion:route:R56",
+      "stops": 27
+    },
+    {
+      "name": "R59",
+      "id": "at-ostregion:route:R59",
+      "stops": 6
+    },
+    {
+      "name": "REX",
+      "id": "at-ostregion:route:REX-Jennersdorf",
+      "stops": 4
+    },
+    {
+      "name": "R",
+      "id": "at-ostregion:route:R-Jennersdorf",
+      "stops": 4
+    },
+    {
+      "name": "R8",
+      "id": "at-vienna:route:R8",
+      "stops": 3
+    }
+  ]
+}

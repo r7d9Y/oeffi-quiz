@@ -1,56 +1,74 @@
 # U-Bahn Quiz
 
-Lerne die U-Bahn-Stationen aus Wien kennen.
+Ein Kartenquiz für Wien und das Umland, gebaut mit Vue 3 und Vite.
 
-https://www.ubahnquiz.at
+**Spielen: https://r7d9y.github.io/ubahnquiz/**
 
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
+**Neu hier? → [Anleitung zum lokalen Starten](LOKAL-STARTEN.md)**
 
 ```sh
+npm ci
 npm run dev
 ```
 
-### Compile and Minify for Production
+Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.0.0.1:5173/. Node.js mit npm wird benötigt; empfohlen ist eine unterstützte LTS-Version. Kein Backend, Benutzerkonto oder API-Schlüssel erforderlich.
+
+## Spielen
+
+- **Gebiet:** Wien oder Wien und Umland (Ostregion: Wien, Niederösterreich, Burgenland samt Endpunkten jenseits der Grenze).
+- **Netz:** Schnellverbindungen oder Schnellverbindungen + Bims. Im Umland gehören Regionalzüge und die Badner Bahn zu den Schnellverbindungen, in Wien kommt die Badner Bahn mit den Bims dazu.
+- Karte zoomen und verschieben; Stationen anklicken oder per Tab und Enter auswählen.
+- Standard: 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. Schwer: doppelte Punkte. Lernen: ohne Punkte.
+- Hinweise und Überspringen ergeben keine Punkte. Einstellungen und die letzten 20 abgeschlossenen Runden bleiben lokal im Browser gespeichert.
+
+## Prüfen und bauen
 
 ```sh
+npm test
+npm run validate:data
 npm run build
+npm run preview
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+Der Build liegt anschließend in `dist`. Für Änderungen an den Netzwerkdaten stehen Python-Generatoren bereit; Python ist zum normalen Spielen nicht nötig.
 
-```sh
-npm run lint
-```
+## Projektstruktur
 
-# Tools
+- `src/App.vue`: Spieloberfläche, Einstellungen und Ergebnisse.
+- `src/components/TransitMap.vue`: SVG-Karte, Zoom und Stationsauswahl.
+- `src/domain/`: Quizregeln, Netzvalidierung, Filter und Speicherung.
+- `src/data/networks/`: Netzpakete mit Stationen, Linien und Kartengeometrie.
+- `src/data/catalog.js`: registrierte Netze.
+- `scripts/`: Datenimport, Kartengeneratoren und Prüfwerkzeuge.
+- `tests/`: automatisierte Tests.
+- `docs/`: Quellen, Datenstände und technische Erläuterungen.
 
-- https://github.com/anvaka/panzoom
-- https://icons.lightvue.org/
+## Quellen und Erweiterungen
 
-# TODO
+- [Regionales Bahnnetz und Erzeugung](docs/OSTREGION.md)
+- [Wiener Schnellverbindungsplan für 2025](docs/VIENNA-2025.md)
+- [Straßenbahn-Linienprüfung und Quellen](docs/BIM-LINIENPRUEFUNG.md)
+- [Datenmodell für zusätzliche Verkehrsmittel und Regionen](docs/NETWORKS.md)
 
-- Fix touchend on scroll
-- Health Check
-- local storage
-- E2E Tests
+Das Quiz stellt ein schematisches Netz dar, keine Live-Fahrplanauskunft. Die Stadtkarte basiert auf dem Plan für 2025 (ergänzt um Lina-Loos-Platz und die S1 bis Liesing nach dem Plan vom September 2026); das Umland verwendet den VOR-Plan mit Aufdruck Jänner 2026 und ÖBB-Haltemuster aus dem Jahresdatensatz 2026. Details und Quellenangaben stehen in den verlinkten Dokumenten.
 
-# Feature Requests
+Die mitgelieferte `package-lock.json` hält die Abhängigkeiten für eine reproduzierbare Installation fest. `node_modules` wird durch `npm ci` lokal erzeugt.
 
-- Ranking
-- Straßenbahn-Linien
-- Bus-Linien
+## Veröffentlichung
 
-# Copyright & License
+Jeder Push auf `main` wird getestet, gebaut und über GitHub Pages veröffentlicht (`.github/workflows/deployment.yml`).
 
-Copyright © 2026 Mathias Fontain
+## Copyright und Lizenz
 
-This project is licensed under the GNU General Public License v3.
-See [LICENSE](LICENSE) for the full license text.
+Ursprüngliches Projekt: Copyright © 2026 Mathias Fontain, [fontainm/ubahnquiz](https://github.com/fontainm/ubahnquiz).
+Dies ist eine stark veränderte Version (seit September 2026, r7d9Y): neue Oberfläche und Quizlogik, S-Bahn, Straßenbahnen, Badner Bahn und Regionalzüge der Ostregion.
 
-Modified fork of [fontainm/ubahnquiz](https://github.com/fontainm/ubahnquiz): station data, line routing and map rendering were revised against the official Wiener Linien Schnellverbindungsplan (Stand September 2026), the donation banner and contact details of the original were removed. This fork is not affiliated with the original project or with Wiener Linien.
+Der Code steht unter der GNU General Public License v3, siehe [LICENSE](LICENSE).
+
+Daten (bearbeitet, vereinfacht und schematisiert):
+
+- Haltestellen und Haltefolgen der Straßenbahnen und der Badner Bahn: Datenquelle Stadt Wien – Wiener Linien und Wiener Lokalbahnen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- Haltestellen und Haltefolgen der Bahn: [ÖBB Sollfahrplan GTFS](https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- Die schematische Anordnung orientiert sich an den Netzplänen von Wiener Linien (© Wiener Linien) und VOR. Diese Pläne sind nicht Teil der GPL-Lizenz.
+
+Inoffizielles Projekt ohne Verbindung zu Mathias Fontain, Wiener Linien, Wiener Lokalbahnen, ÖBB oder VOR.

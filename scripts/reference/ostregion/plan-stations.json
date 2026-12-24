@@ -1,0 +1,3882 @@
+{
+  "Wien Floridsdorf": {
+    "point": [
+      1853.6729,
+      770.0928999999999
+    ],
+    "glyph": 1680,
+    "label": "Floridsdorf",
+    "distance": 13.3
+  },
+  "Wien Meidling": {
+    "point": [
+      1519.9362,
+      1306.2578999999996
+    ],
+    "glyph": 1850,
+    "label": "Meidling",
+    "distance": 13.7
+  },
+  "Wien Mitte-Landstraße": {
+    "point": [
+      1914.6725999999999,
+      1170.0681
+    ],
+    "glyph": 1871,
+    "label": "Wien Mitte- Landstraße",
+    "distance": 43.0
+  },
+  "Wien Praterkai": {
+    "point": [
+      2156.7864,
+      1225.1767
+    ],
+    "glyph": 1889,
+    "label": "Praterkai",
+    "distance": 24.8
+  },
+  "Wien Haidestraße": {
+    "point": [
+      2072.2727,
+      1309.4379999999996
+    ],
+    "glyph": 1892,
+    "label": "Haidestraße",
+    "distance": 23.8
+  },
+  "Wien Praterstern": {
+    "point": [
+      1900.2539000000002,
+      957.5245999999999
+    ],
+    "glyph": 1943,
+    "label": "Praterstern",
+    "distance": 15.0
+  },
+  "Wien Franz-Josefs-Bahnhof": {
+    "point": [
+      1704.3207000000002,
+      953.8679999999998
+    ],
+    "glyph": 1970,
+    "label": "Franz-Josefs-Bahnhof",
+    "distance": 18.7
+  },
+  "Wien Hauptbahnhof": {
+    "point": [
+      1728.0754000000002,
+      1449.7363999999998
+    ],
+    "glyph": 1994,
+    "label": "Hauptbahnhof",
+    "distance": 15.0
+  },
+  "Wien Hetzendorf": {
+    "point": [
+      1320.291,
+      1436.7482999999997
+    ],
+    "glyph": 2003,
+    "label": "Hetzendorf",
+    "distance": 15.2
+  },
+  "Wien Atzgersdorf": {
+    "point": [
+      1299.113,
+      1457.9266999999998
+    ],
+    "glyph": 2006,
+    "label": "Atzgersdorf",
+    "distance": 20.1
+  },
+  "Wien Speising": {
+    "point": [
+      1357.6,
+      1332.3381
+    ],
+    "glyph": 2069,
+    "label": "Speising",
+    "distance": 6.9
+  },
+  "Wien Nußdorf": {
+    "point": [
+      1616.2739,
+      770.0228999999998
+    ],
+    "glyph": 2095,
+    "label": "Nußdorf",
+    "distance": 10.4
+  },
+  "Oberolberndorf Bahnhof": {
+    "point": [
+      1406.3935999999999,
+      586.6616999999998
+    ],
+    "glyph": 2098,
+    "label": "Ober Olberndorf",
+    "distance": 8.8
+  },
+  "Sierndorf bei Stockerau Bahnhof": {
+    "point": [
+      1406.3935999999999,
+      569.7311999999998
+    ],
+    "glyph": 2101,
+    "label": "Sierndorf*",
+    "distance": 8.8
+  },
+  "Höbersdorf Bahnhof": {
+    "point": [
+      1406.3935999999999,
+      552.8002999999998
+    ],
+    "glyph": 2104,
+    "label": "Höbersdorf",
+    "distance": 8.8
+  },
+  "Schönborn-Mallebarn Bahnhof": {
+    "point": [
+      1406.3935999999999,
+      535.8705999999999
+    ],
+    "glyph": 2107,
+    "label": "Schönborn-Mallebarn",
+    "distance": 8.8
+  },
+  "Göllersdorf Bahnhof": {
+    "point": [
+      1406.3935999999999,
+      518.9386999999998
+    ],
+    "glyph": 2110,
+    "label": "Göllersdorf*",
+    "distance": 8.8
+  },
+  "Breitenwaida Bahnhof": {
+    "point": [
+      1406.3935999999999,
+      502.0089999999999
+    ],
+    "glyph": 2113,
+    "label": "Breitenwaida",
+    "distance": 8.8
+  },
+  "Kapellerfeld Bahnhof": {
+    "point": [
+      2129.4119,
+      669.2624
+    ],
+    "glyph": 2116,
+    "label": "Kapellerfeld",
+    "distance": 9.4
+  },
+  "Gerasdorf Bahnhof": {
+    "point": [
+      2124.3553,
+      709.3751999999998
+    ],
+    "glyph": 2119,
+    "label": "Gerasdorf",
+    "distance": 8.5
+  },
+  "Seyring Bahnhof": {
+    "point": [
+      2115.1155,
+      651.3687999999999
+    ],
+    "glyph": 2122,
+    "label": "Seyring",
+    "distance": 9.1
+  },
+  "Ulrichskirchen Bahnhof": {
+    "point": [
+      2062.5101,
+      598.8495999999999
+    ],
+    "glyph": 2125,
+    "label": "Ulrichskirchen",
+    "distance": 8.9
+  },
+  "Schleinbach Bahnhof": {
+    "point": [
+      2045.3949,
+      581.6539999999999
+    ],
+    "glyph": 2128,
+    "label": "Schleinbach*",
+    "distance": 9.7
+  },
+  "Hautzendorf Bahnhof": {
+    "point": [
+      2028.2803,
+      564.4599
+    ],
+    "glyph": 2131,
+    "label": "Hautzendorf",
+    "distance": 9.6
+  },
+  "Niederkreuzstetten Bahnhof": {
+    "point": [
+      2011.1634,
+      547.2643999999999
+    ],
+    "glyph": 2134,
+    "label": "Niederkreuzstetten*",
+    "distance": 9.3
+  },
+  "Neubau-Kreuzstetten Bahnhof": {
+    "point": [
+      1994.0486,
+      530.0701999999998
+    ],
+    "glyph": 2137,
+    "label": "Neubau-Kreuzstetten*",
+    "distance": 8.2
+  },
+  "Ladendorf Bahnhof": {
+    "point": [
+      1976.9338000000002,
+      512.8749999999999
+    ],
+    "glyph": 2140,
+    "label": "Ladendorf*",
+    "distance": 9.7
+  },
+  "Paasdorf Bahnhof": {
+    "point": [
+      1962.0837000000001,
+      497.87119999999993
+    ],
+    "glyph": 2143,
+    "label": "Paasdorf",
+    "distance": 10.9
+  },
+  "Breiteneich bei Horn Bahnhof": {
+    "point": [
+      767.8501,
+      371.88499999999954
+    ],
+    "glyph": 2155,
+    "label": "Breiteneich b. Horn",
+    "distance": 8.6
+  },
+  "Rosenburg Bahnhof": {
+    "point": [
+      799.036,
+      409.8182999999998
+    ],
+    "glyph": 2161,
+    "label": "Rosenburg",
+    "distance": 13.2
+  },
+  "Horn Bahnhof": {
+    "point": [
+      781.0213,
+      391.8036999999997
+    ],
+    "glyph": 2164,
+    "label": "Horn",
+    "distance": 12.1
+  },
+  "Gars-Thunau Bahnhof": {
+    "point": [
+      832.9753999999999,
+      443.89559999999994
+    ],
+    "glyph": 2167,
+    "label": "Gars-Thunau",
+    "distance": 10.8
+  },
+  "Buchberg/Kamp Bahnhof": {
+    "point": [
+      852.7659,
+      463.68709999999976
+    ],
+    "glyph": 2170,
+    "label": "Buchberg",
+    "distance": 14.3
+  },
+  "Plank am Kamp Bahnhof": {
+    "point": [
+      872.2529,
+      483.2737999999998
+    ],
+    "glyph": 2173,
+    "label": "Plank am Kamp",
+    "distance": 13.7
+  },
+  "Altenhof/Kamp Bahnhof": {
+    "point": [
+      891.6429999999999,
+      502.6638999999999
+    ],
+    "glyph": 2176,
+    "label": "Altenhof",
+    "distance": 11.1
+  },
+  "Stiefern Bahnhof": {
+    "point": [
+      911.1641999999999,
+      522.1852999999998
+    ],
+    "glyph": 2179,
+    "label": "Stiefern",
+    "distance": 8.5
+  },
+  "Schönberg/Kamp Bahnhof": {
+    "point": [
+      929.7131999999999,
+      540.7345999999999
+    ],
+    "glyph": 2182,
+    "label": "Schönberg am Kamp",
+    "distance": 8.4
+  },
+  "Zöbing Bahnhof": {
+    "point": [
+      949.1293999999999,
+      560.1506999999998
+    ],
+    "glyph": 2185,
+    "label": "Zöbing",
+    "distance": 8.0
+  },
+  "Langenlois Bahnhof": {
+    "point": [
+      967.8874,
+      578.9083999999999
+    ],
+    "glyph": 2188,
+    "label": "Langenlois",
+    "distance": 8.1
+  },
+  "Gobelsburg Bahnhof": {
+    "point": [
+      984.5867999999999,
+      596.1299999999998
+    ],
+    "glyph": 2191,
+    "label": "Gobelsburg",
+    "distance": 10.2
+  },
+  "Ziersdorf Bahnhof": {
+    "point": [
+      1068.2000000000003,
+      445.9281
+    ],
+    "glyph": 2194,
+    "label": "Ziersdorf",
+    "distance": 11.8
+  },
+  "Limberg-Maissau Bahnhof": {
+    "point": [
+      1000.4702,
+      378.20479999999975
+    ],
+    "glyph": 2197,
+    "label": "Limberg-Maissau",
+    "distance": 12.2
+  },
+  "Sigmundsherberg Bahnhof": {
+    "point": [
+      763.7343,
+      349.63159999999993
+    ],
+    "glyph": 2200,
+    "label": "Sigmunds- herberg",
+    "distance": 8.6
+  },
+  "Gmünd Bahnhof": {
+    "point": [
+      317.8986,
+      592.8738999999999
+    ],
+    "glyph": 2203,
+    "label": "Gmünd",
+    "distance": 8.6
+  },
+  "Pürbach-Schrems Bahnhof": {
+    "point": [
+      395.4566,
+      577.9106999999998
+    ],
+    "glyph": 2209,
+    "label": "Pürbach-Schrems",
+    "distance": 8.9
+  },
+  "Hirschbach bei Gmünd Bahnhof": {
+    "point": [
+      424.6432,
+      548.7253
+    ],
+    "glyph": 2212,
+    "label": "Hirschbach b. Gmünd",
+    "distance": 8.9
+  },
+  "Vitis Bahnhof": {
+    "point": [
+      453.8291,
+      519.5401999999998
+    ],
+    "glyph": 2215,
+    "label": "Vitis",
+    "distance": 9.8
+  },
+  "Schwarzenau Bahnhof": {
+    "point": [
+      483.0135,
+      490.35389999999995
+    ],
+    "glyph": 2218,
+    "label": "Schwarzenau",
+    "distance": 9.1
+  },
+  "Allentsteig Bahnhof": {
+    "point": [
+      512.201,
+      461.16719999999975
+    ],
+    "glyph": 2221,
+    "label": "Allentsteig",
+    "distance": 9.2
+  },
+  "Göpfritz an der Wild Bahnhof": {
+    "point": [
+      541.3872,
+      431.9821999999998
+    ],
+    "glyph": 2224,
+    "label": "Göpfritz",
+    "distance": 9.2
+  },
+  "Irnfritz Bahnhof": {
+    "point": [
+      570.5713,
+      402.7955999999998
+    ],
+    "glyph": 2227,
+    "label": "Irnfritz",
+    "distance": 9.3
+  },
+  "Hötzelsdorf-Geras Bahnhof": {
+    "point": [
+      599.7579999999999,
+      373.6105999999995
+    ],
+    "glyph": 2230,
+    "label": "Hötzelsdorf-Geras",
+    "distance": 9.7
+  },
+  "Eggenburg Bahnhof": {
+    "point": [
+      867.4259,
+      349.63159999999993
+    ],
+    "glyph": 2233,
+    "label": "Eggenburg",
+    "distance": 9.2
+  },
+  "Helmahof Bahnhof": {
+    "point": [
+      2258.3059999999996,
+      740.6525999999998
+    ],
+    "glyph": 2236,
+    "label": "Helmahof",
+    "distance": 6.2
+  },
+  "Wien Süßenbrunn": {
+    "point": [
+      2154.6243,
+      747.3032
+    ],
+    "glyph": 2239,
+    "label": "Süßenbrunn",
+    "distance": 4.2
+  },
+  "Silberwald Bahnhof": {
+    "point": [
+      2288.3562,
+      711.9043999999998
+    ],
+    "glyph": 2242,
+    "label": "Silberwald",
+    "distance": 6.4
+  },
+  "Tallesbrunn Bahnhof": {
+    "point": [
+      2370.3152,
+      602.3917999999998
+    ],
+    "glyph": 2245,
+    "label": "Tallesbrunn",
+    "distance": 9.4
+  },
+  "Oberweiden Bahnhof": {
+    "point": [
+      2355.9533999999994,
+      812.1749999999998
+    ],
+    "glyph": 2248,
+    "label": "Oberweiden",
+    "distance": 10.1
+  },
+  "Raasdorf Bahnhof": {
+    "point": [
+      2445.8133,
+      1105.9971999999998
+    ],
+    "glyph": 2251,
+    "label": "Raasdorf",
+    "distance": 18.8
+  },
+  "Glinzendorf Bahnhof": {
+    "point": [
+      2445.8133,
+      1129.1682
+    ],
+    "glyph": 2254,
+    "label": "Glinzendorf",
+    "distance": 20.8
+  },
+  "Siebenbrunn-Leopoldsdorf Bahnhof": {
+    "point": [
+      2440.9778,
+      1152.3402999999998
+    ],
+    "glyph": 2257,
+    "label": "Siebenbrunn- Leopoldsdorf",
+    "distance": 15.6
+  },
+  "Schönfeld-Lassee Bahnhof": {
+    "point": [
+      2440.9778,
+      1198.6826
+    ],
+    "glyph": 2260,
+    "label": "Schönfeld-Lassee",
+    "distance": 13.6
+  },
+  "Marchegg Bahnhof": {
+    "point": [
+      2440.9778,
+      1245.0259
+    ],
+    "glyph": 2263,
+    "label": "Marchegg",
+    "distance": 13.7
+  },
+  "Untersiebenbrunn Bahnhof": {
+    "point": [
+      2445.8133,
+      1175.5112999999997
+    ],
+    "glyph": 2266,
+    "label": "Untersiebenbrunn",
+    "distance": 18.4
+  },
+  "Breitensee Bahnhof": {
+    "point": [
+      2445.8133,
+      1221.8546999999999
+    ],
+    "glyph": 2269,
+    "label": "Breitensee NÖ",
+    "distance": 18.9
+  },
+  "Stillfried Bahnhof": {
+    "point": [
+      2370.3152,
+      552.5714999999999
+    ],
+    "glyph": 2272,
+    "label": "Stillfried",
+    "distance": 9.5
+  },
+  "Jedenspeigen Bahnhof": {
+    "point": [
+      2370.3152,
+      502.7526999999999
+    ],
+    "glyph": 2275,
+    "label": "Jedenspeigen",
+    "distance": 9.5
+  },
+  "Weikendorf-Dörfles Bahnhof": {
+    "point": [
+      2370.3152,
+      627.3018999999998
+    ],
+    "glyph": 2278,
+    "label": "Weikendorf-Dörﬂes",
+    "distance": 9.4
+  },
+  "Angern/March Bahnhof": {
+    "point": [
+      2370.3152,
+      577.4814999999998
+    ],
+    "glyph": 2281,
+    "label": "Angern",
+    "distance": 9.5
+  },
+  "Dürnkrut Bahnhof": {
+    "point": [
+      2370.3152,
+      527.6615999999998
+    ],
+    "glyph": 2284,
+    "label": "Dürnkrut",
+    "distance": 9.5
+  },
+  "Sierndorf an der March Bahnhof": {
+    "point": [
+      2370.3152,
+      477.84299999999996
+    ],
+    "glyph": 2287,
+    "label": "Sierndorf a. d. March",
+    "distance": 9.5
+  },
+  "Drösing Bahnhof": {
+    "point": [
+      2370.3152,
+      452.93269999999995
+    ],
+    "glyph": 2290,
+    "label": "Drösing",
+    "distance": 9.5
+  },
+  "Hohenau/March Bahnhof": {
+    "point": [
+      2370.3152,
+      428.0226999999999
+    ],
+    "glyph": 2293,
+    "label": "Hohenau",
+    "distance": 9.5
+  },
+  "Rabensburg Bahnhof": {
+    "point": [
+      2370.3152,
+      403.11279999999977
+    ],
+    "glyph": 2296,
+    "label": "Rabensburg",
+    "distance": 9.5
+  },
+  "Bernhardsthal Bahnhof": {
+    "point": [
+      2370.3152,
+      378.2023999999999
+    ],
+    "glyph": 2299,
+    "label": "Bernhardsthal",
+    "distance": 9.6
+  },
+  "Wien St. Marx": {
+    "point": [
+      1898.8517000000002,
+      1342.2273
+    ],
+    "glyph": 2305,
+    "label": "St. Marx",
+    "distance": 10.3
+  },
+  "Wien Geiselbergstraße": {
+    "point": [
+      1920.8418000000001,
+      1364.7390999999998
+    ],
+    "glyph": 2308,
+    "label": "Geiselberg-",
+    "distance": 4.6
+  },
+  "Wien Zentralfriedhof": {
+    "point": [
+      1997.0666999999999,
+      1440.9642
+    ],
+    "glyph": 2311,
+    "label": "Zentralfriedhof",
+    "distance": 14.6
+  },
+  "Mannswörth Bahnhof": {
+    "point": [
+      2123.8747999999996,
+      1449.7975
+    ],
+    "glyph": 2314,
+    "label": "Mannswörth",
+    "distance": 2.2
+  },
+  "Wien Blumental": {
+    "point": [
+      1671.3671,
+      1538.6182999999999
+    ],
+    "glyph": 2317,
+    "label": "Blumental",
+    "distance": 7.8
+  },
+  "Hennersdorf Bahnhof": {
+    "point": [
+      1671.3671,
+      1577.5801999999999
+    ],
+    "glyph": 2320,
+    "label": "Hennersdorf",
+    "distance": 7.8
+  },
+  "Achau Bahnhof": {
+    "point": [
+      1671.3671,
+      1612.6462
+    ],
+    "glyph": 2323,
+    "label": "Achau",
+    "distance": 7.8
+  },
+  "Münchendorf Bahnhof": {
+    "point": [
+      1671.3671,
+      1647.7119999999998
+    ],
+    "glyph": 2326,
+    "label": "Münchendorf",
+    "distance": 7.8
+  },
+  "Ebreichsdorf Bahnhof": {
+    "point": [
+      1666.6206,
+      1682.7800999999997
+    ],
+    "glyph": 2329,
+    "label": "Ebreichsdorf",
+    "distance": 12.5
+  },
+  "Ebenfurth Bahnhof": {
+    "point": [
+      1624.5372,
+      1844.1075999999998
+    ],
+    "glyph": 2332,
+    "label": "Ebenfurth",
+    "distance": 2.5
+  },
+  "Semmering Bahnhof": {
+    "point": [
+      1059.3795,
+      2061.772
+    ],
+    "glyph": 2335,
+    "label": "Semmering",
+    "distance": 14.3
+  },
+  "Pottendorf-Landegg Bahnhof": {
+    "point": [
+      1671.3671,
+      1787.9774999999997
+    ],
+    "glyph": 2341,
+    "label": "Pottendorf-Landegg",
+    "distance": 7.8
+  },
+  "Wampersdorf Bahnhof": {
+    "point": [
+      1671.3671,
+      1733.9606999999999
+    ],
+    "glyph": 2344,
+    "label": "Wampersdorf",
+    "distance": 9.2
+  },
+  "Wien Breitensee": {
+    "point": [
+      1388.0263,
+      1081.0846999999999
+    ],
+    "glyph": 2347,
+    "label": "Breitensee",
+    "distance": 8.5
+  },
+  "Wien Hernals": {
+    "point": [
+      1388.0263,
+      967.9635
+    ],
+    "glyph": 2350,
+    "label": "Hernals",
+    "distance": 10.6
+  },
+  "Wien Gersthof": {
+    "point": [
+      1415.1371,
+      925.5934999999998
+    ],
+    "glyph": 2353,
+    "label": "Gersthof",
+    "distance": 14.0
+  },
+  "Wien Krottenbachstraße": {
+    "point": [
+      1464.243,
+      876.4889999999999
+    ],
+    "glyph": 2356,
+    "label": "Krottenbach-",
+    "distance": 14.6
+  },
+  "Wien Oberdöbling": {
+    "point": [
+      1513.3464,
+      827.3842999999998
+    ],
+    "glyph": 2359,
+    "label": "Oberdöbling",
+    "distance": 7.9
+  },
+  "Herzogenburg Stadt": {
+    "point": [
+      799.0187999999999,
+      938.7830999999998
+    ],
+    "glyph": 2362,
+    "label": "Herzogenburg Stadt",
+    "distance": 12.4
+  },
+  "Herzogenburg Bahnhof": {
+    "point": [
+      770.3752,
+      938.5651999999999
+    ],
+    "glyph": 2365,
+    "label": "Herzogenburg-",
+    "distance": 8.5
+  },
+  "Unterradlberg Bahnhof": {
+    "point": [
+      780.1401999999999,
+      1031.4020999999998
+    ],
+    "glyph": 2368,
+    "label": "Unterradlberg",
+    "distance": 9.8
+  },
+  "Oberradlberg Bahnhof": {
+    "point": [
+      780.1401999999999,
+      1077.0016
+    ],
+    "glyph": 2371,
+    "label": "Oberradlberg",
+    "distance": 9.8
+  },
+  "Viehofen Bahnhof": {
+    "point": [
+      780.1401999999999,
+      1117.0785
+    ],
+    "glyph": 2374,
+    "label": "Viehofen",
+    "distance": 8.3
+  },
+  "St. Pölten Traisenpark/P+R Nord": {
+    "point": [
+      780.1401999999999,
+      1162.3826999999997
+    ],
+    "glyph": 2377,
+    "label": "St. Pölten Traisenpark",
+    "distance": 37.9
+  },
+  "Furth-Göttweig Bahnhof": {
+    "point": [
+      770.3752,
+      761.4152999999998
+    ],
+    "glyph": 2380,
+    "label": "Furth-Göttweig",
+    "distance": 10.7
+  },
+  "Paudorf Bahnhof": {
+    "point": [
+      770.3752,
+      820.4082999999999
+    ],
+    "glyph": 2383,
+    "label": "Paudorf",
+    "distance": 10.9
+  },
+  "Statzendorf Bahnhof": {
+    "point": [
+      770.3752,
+      879.3369999999999
+    ],
+    "glyph": 2386,
+    "label": "Statzendorf",
+    "distance": 10.9
+  },
+  "Furth-Palt Bahnhof": {
+    "point": [
+      770.3752,
+      701.6965999999999
+    ],
+    "glyph": 2389,
+    "label": "Furth-Palt",
+    "distance": 11.2
+  },
+  "Krems Bahnhof": {
+    "point": [
+      815.6524999999999,
+      634.0834999999998
+    ],
+    "glyph": 2392,
+    "label": "Krems",
+    "distance": 26.9
+  },
+  "Hadersdorf/Kamp Bahnhof": {
+    "point": [
+      961.8155999999999,
+      633.4390999999997
+    ],
+    "glyph": 2395,
+    "label": "Hadersdorf am Kamp",
+    "distance": 2.6
+  },
+  "Etsdorf-Straß Bahnhof": {
+    "point": [
+      1022.006,
+      628.7140999999998
+    ],
+    "glyph": 2398,
+    "label": "Etsdorf-Straß*",
+    "distance": 6.1
+  },
+  "Rohrendorf bei Krems Bahnhof": {
+    "point": [
+      863.7802999999999,
+      638.1892999999999
+    ],
+    "glyph": 2401,
+    "label": "Rohrendorf",
+    "distance": 3.7
+  },
+  "Gedersdorf Bahnhof": {
+    "point": [
+      911.9562999999999,
+      638.1892999999999
+    ],
+    "glyph": 2404,
+    "label": "Gedersdorf",
+    "distance": 3.7
+  },
+  "Wagram-Grafenegg Bahnhof": {
+    "point": [
+      1070.1578,
+      628.7140999999998
+    ],
+    "glyph": 2407,
+    "label": "Wagram-Grafenegg*",
+    "distance": 6.0
+  },
+  "Fels am Wagram Bahnhof": {
+    "point": [
+      1118.3074000000001,
+      628.7140999999998
+    ],
+    "glyph": 2410,
+    "label": "Fels",
+    "distance": 6.0
+  },
+  "Kirchberg am Wagram Bhf.": {
+    "point": [
+      1166.4571,
+      628.7140999999998
+    ],
+    "glyph": 2413,
+    "label": "Kirchberg am Wagram",
+    "distance": 5.9
+  },
+  "Getzersdorf/Traisen Bahnhof": {
+    "point": [
+      818.7622,
+      919.0396999999999
+    ],
+    "glyph": 2416,
+    "label": "Getzersdorf",
+    "distance": 12.5
+  },
+  "Traismauer Bahnhof": {
+    "point": [
+      838.5056999999999,
+      899.2964999999998
+    ],
+    "glyph": 2419,
+    "label": "Traismauer",
+    "distance": 12.2
+  },
+  "Gemeinlebarn Bahnhof": {
+    "point": [
+      858.2468,
+      879.5520999999998
+    ],
+    "glyph": 2422,
+    "label": "Gemeinlebarn",
+    "distance": 11.8
+  },
+  "Sitzenberg-Reidling Bahnhof": {
+    "point": [
+      877.9901,
+      859.8085
+    ],
+    "glyph": 2425,
+    "label": "Sitzenberg-Reidling",
+    "distance": 11.4
+  },
+  "Trasdorf Bahnhof": {
+    "point": [
+      897.7334,
+      840.0652999999999
+    ],
+    "glyph": 2428,
+    "label": "Trasdorf",
+    "distance": 11.1
+  },
+  "Moosbierbaum-Heiligeneich Bahnhof": {
+    "point": [
+      929.4303,
+      818.8376999999999
+    ],
+    "glyph": 2431,
+    "label": "Moosbierbaum- Heiligeneich",
+    "distance": 8.2
+  },
+  "Atzenbrugg Bahnhof": {
+    "point": [
+      977.1881,
+      817.2230999999998
+    ],
+    "glyph": 2434,
+    "label": "Atzenbrugg",
+    "distance": 3.6
+  },
+  "Michelhausen Bahnhof": {
+    "point": [
+      1024.9434999999999,
+      817.2230999999998
+    ],
+    "glyph": 2437,
+    "label": "Michelhausen",
+    "distance": 2.9
+  },
+  "Markersdorf an der Pielach Bf.": {
+    "point": [
+      719.107,
+      1226.6571
+    ],
+    "glyph": 2440,
+    "label": "Markersdorf a. d. Pielach",
+    "distance": 1.7
+  },
+  "Groß Sierning Bahnhof": {
+    "point": [
+      696.8157,
+      1226.6571
+    ],
+    "glyph": 2443,
+    "label": "Groß Sierning",
+    "distance": 2.1
+  },
+  "Säusenstein Bahnhof": {
+    "point": [
+      585.3724,
+      1216.1886
+    ],
+    "glyph": 2446,
+    "label": "Säusenstein*",
+    "distance": 5.6
+  },
+  "Neumarkt/Ybbs-Karlsbach Bf.": {
+    "point": [
+      540.7897999999999,
+      1216.1886
+    ],
+    "glyph": 2449,
+    "label": "Neumarkt a. d. Ybbs-Karlsbach",
+    "distance": 5.6
+  },
+  "Blindenmarkt Bahnhof": {
+    "point": [
+      518.4984999999999,
+      1216.1886
+    ],
+    "glyph": 2452,
+    "label": "Blindenmarkt",
+    "distance": 5.6
+  },
+  "Ybbs/Donau Bahnhof": {
+    "point": [
+      563.0811,
+      1216.1886
+    ],
+    "glyph": 2455,
+    "label": "Ybbs a. d. Donau",
+    "distance": 5.6
+  },
+  "Krummnußbaum Bahnhof": {
+    "point": [
+      607.6592999999999,
+      1216.1886
+    ],
+    "glyph": 2458,
+    "label": "Krummnußbaum",
+    "distance": 5.6
+  },
+  "Mauer-Öhling Bahnhof": {
+    "point": [
+      472.8747,
+      1225.3292999999999
+    ],
+    "glyph": 2461,
+    "label": "Mauer-Öhling",
+    "distance": 2.2
+  },
+  "Aschbach Bahnhof": {
+    "point": [
+      447.40160000000003,
+      1225.3292999999999
+    ],
+    "glyph": 2464,
+    "label": "Aschbach",
+    "distance": 3.7
+  },
+  "Krenstetten-Biberbach Bahnhof": {
+    "point": [
+      421.9277,
+      1225.3292999999999
+    ],
+    "glyph": 2467,
+    "label": "Krenstetten-Biberbach",
+    "distance": 3.7
+  },
+  "St. Peter-Seitenstetten Bhf.": {
+    "point": [
+      396.4546,
+      1225.3292999999999
+    ],
+    "glyph": 2470,
+    "label": "St. Peter-Seitenstetten",
+    "distance": 3.7
+  },
+  "St. Johann-Weistrach Bahnhof": {
+    "point": [
+      370.9806,
+      1225.3292999999999
+    ],
+    "glyph": 2473,
+    "label": "St. Johann-Weistrach",
+    "distance": 3.7
+  },
+  "Stadt Haag Bahnhof": {
+    "point": [
+      345.5076,
+      1225.3292999999999
+    ],
+    "glyph": 2476,
+    "label": "Stadt Haag",
+    "distance": 3.7
+  },
+  "Ennsdorf Bahnhof": {
+    "point": [
+      272.5509,
+      1234.4863999999998
+    ],
+    "glyph": 2479,
+    "label": "Ennsdorf",
+    "distance": 4.1
+  },
+  "St. Pölten Alpenbahnhof-Kaiserwald": {
+    "point": [
+      770.3752,
+      1307.1749999999997
+    ],
+    "glyph": 2482,
+    "label": "St. Pölten Alpenbahnhof-Kaiserwald",
+    "distance": 9.8
+  },
+  "Traisen Bahnhof": {
+    "point": [
+      770.3752,
+      1484.5123999999998
+    ],
+    "glyph": 2485,
+    "label": "Traisen",
+    "distance": 10.0
+  },
+  "Traisen Markt Bahnhof": {
+    "point": [
+      770.3752,
+      1515.8674999999998
+    ],
+    "glyph": 2488,
+    "label": "Traisen Markt",
+    "distance": 8.5
+  },
+  "Marktl Bahnhof": {
+    "point": [
+      770.3752,
+      1547.2244999999998
+    ],
+    "glyph": 2491,
+    "label": "Marktl",
+    "distance": 9.8
+  },
+  "Lilienfeld Bahnhof": {
+    "point": [
+      770.3752,
+      1578.5819999999999
+    ],
+    "glyph": 2494,
+    "label": "Lilienfeld",
+    "distance": 9.8
+  },
+  "Lilienfeld Krankenhaus Bahnhof": {
+    "point": [
+      770.3752,
+      1609.9369
+    ],
+    "glyph": 2497,
+    "label": "Lilienfeld Krankenhaus",
+    "distance": 9.8
+  },
+  "Schrambach Bahnhof": {
+    "point": [
+      770.3752,
+      1641.2939
+    ],
+    "glyph": 2500,
+    "label": "Schrambach",
+    "distance": 9.8
+  },
+  "Wiesenfeld-Schwarzenbach Bf.": {
+    "point": [
+      839.2309,
+      1529.3082999999997
+    ],
+    "glyph": 2503,
+    "label": "Wiesenfeld-Schwarzenbach",
+    "distance": 3.5
+  },
+  "St. Veit an der Gölsen Bahnhof": {
+    "point": [
+      870.5883,
+      1529.3082999999997
+    ],
+    "glyph": 2506,
+    "label": "St. Veit a. d. Gölsen",
+    "distance": 3.6
+  },
+  "Rainfeld-Kleinzell Bahnhof": {
+    "point": [
+      901.9455,
+      1529.3082999999997
+    ],
+    "glyph": 2509,
+    "label": "Rainfeld-Kleinzell",
+    "distance": 3.7
+  },
+  "Rohrbach an der Gölsen Bahnhof": {
+    "point": [
+      933.3003,
+      1529.3082999999997
+    ],
+    "glyph": 2512,
+    "label": "Rohrbach a. d. Gölsen",
+    "distance": 3.9
+  },
+  "Hainfeld Bahnhof": {
+    "point": [
+      964.6575,
+      1529.3082999999997
+    ],
+    "glyph": 2515,
+    "label": "Hainfeld",
+    "distance": 4.9
+  },
+  "Neusiedl am See Bahnhof": {
+    "point": [
+      2437.7488,
+      1645.6799999999998
+    ],
+    "glyph": 2518,
+    "label": "Neusiedl am See",
+    "distance": 10.7
+  },
+  "Jois Bahnhof": {
+    "point": [
+      2420.0505999999996,
+      1663.3784999999998
+    ],
+    "glyph": 2521,
+    "label": "Jois",
+    "distance": 8.7
+  },
+  "Winden am See Bahnhof": {
+    "point": [
+      2402.3519,
+      1681.0768999999998
+    ],
+    "glyph": 2524,
+    "label": "Winden",
+    "distance": 8.0
+  },
+  "Neusiedl am See Bad Bahnhof": {
+    "point": [
+      2462.9998,
+      1689.2717999999998
+    ],
+    "glyph": 2527,
+    "label": "Bad Neusiedl am See",
+    "distance": 9.6
+  },
+  "Weiden am See Bahnhof": {
+    "point": [
+      2592.4397,
+      1693.7164999999998
+    ],
+    "glyph": 2542,
+    "label": "Weiden am See",
+    "distance": 8.0
+  },
+  "Gols Bahnhof": {
+    "point": [
+      2501.1799999999994,
+      1727.456
+    ],
+    "glyph": 2548,
+    "label": "Gols",
+    "distance": 8.9
+  },
+  "Mönchhof-Halbturn Bahnhof": {
+    "point": [
+      2518.9763999999996,
+      1746.5484
+    ],
+    "glyph": 2551,
+    "label": "Mönchhof Halbturn",
+    "distance": 8.0
+  },
+  "Frauenkirchen Bahnhof": {
+    "point": [
+      2526.1603999999998,
+      1769.3013999999998
+    ],
+    "glyph": 2554,
+    "label": "Frauenkirchen",
+    "distance": 6.9
+  },
+  "St. Andrä am Zicksee Bahnhof": {
+    "point": [
+      2526.1603999999998,
+      1791.4204999999997
+    ],
+    "glyph": 2557,
+    "label": "St. Andrä am Zicksee",
+    "distance": 6.9
+  },
+  "Breitenbrunn Bahnhof": {
+    "point": [
+      2384.6536,
+      1698.7731999999999
+    ],
+    "glyph": 2560,
+    "label": "Breitenbrunn",
+    "distance": 6.1
+  },
+  "Purbach am Neusiedler See Bf.": {
+    "point": [
+      2366.9554,
+      1716.4716999999998
+    ],
+    "glyph": 2563,
+    "label": "Purbach am Neusiedlersee",
+    "distance": 8.4
+  },
+  "Donnerskirchen Bahnhof": {
+    "point": [
+      2349.2566,
+      1734.1699999999998
+    ],
+    "glyph": 2566,
+    "label": "Donnerskirchen",
+    "distance": 8.0
+  },
+  "Schützen am Gebirge Ruster Straße Bahnhof": {
+    "point": [
+      2331.5584,
+      1751.8685999999998
+    ],
+    "glyph": 2569,
+    "label": "Schützen Ruster Straße",
+    "distance": 7.5
+  },
+  "Eisenstadt Schule": {
+    "point": [
+      2296.9480999999996,
+      1785.2734999999998
+    ],
+    "glyph": 2572,
+    "label": "Eisenstadt Schule",
+    "distance": 7.5
+  },
+  "Schützen am Gebirge Bahnhof": {
+    "point": [
+      2313.8597,
+      1769.5668999999998
+    ],
+    "glyph": 2573,
+    "label": "Schützen am Gebirge",
+    "distance": 8.2
+  },
+  "Deutschkreutz Bahnhof": {
+    "point": [
+      2290.5994,
+      1977.8932999999997
+    ],
+    "glyph": 2582,
+    "label": "Deutschkreutz",
+    "distance": 12.6
+  },
+  "Sopron pályaudvar": {
+    "point": [
+      2327.4183,
+      1915.8008999999997
+    ],
+    "glyph": 2588,
+    "label": "Sopron",
+    "distance": 11.1
+  },
+  "Wulkaprodersdorf Bahnhof": {
+    "point": [
+      2250.4566000000004,
+      1841.5899999999997
+    ],
+    "glyph": 2591,
+    "label": "Wulkaprodersdorf",
+    "distance": 14.9
+  },
+  "Zurndorf Bahnhof": {
+    "point": [
+      2516.3159000000005,
+      1607.1762999999999
+    ],
+    "glyph": 2597,
+    "label": "Zurndorf",
+    "distance": 11.9
+  },
+  "Nickelsdorf Bahnhof": {
+    "point": [
+      2546.2456,
+      1637.1057999999998
+    ],
+    "glyph": 2600,
+    "label": "Nickelsdorf",
+    "distance": 12.2
+  },
+  "Loipersbach-Schattendorf Bhf.": {
+    "point": [
+      2179.3431,
+      1915.8008999999997
+    ],
+    "glyph": 2603,
+    "label": "Loipersbach- Schattendorf",
+    "distance": 3.1
+  },
+  "Marz-Rohrbach Bahnhof": {
+    "point": [
+      2067.5623,
+      1915.8008999999997
+    ],
+    "glyph": 2606,
+    "label": "Rohrbach",
+    "distance": 4.3
+  },
+  "Mattersburg Nord Bahnhof": {
+    "point": [
+      1844.0439999999999,
+      1910.9498999999998
+    ],
+    "glyph": 2612,
+    "label": "Nord",
+    "distance": 12.5
+  },
+  "Wiesen-Sigleß Bahnhof": {
+    "point": [
+      1732.2655,
+      1910.9498999999998
+    ],
+    "glyph": 2615,
+    "label": "Wiesen- Sigleß",
+    "distance": 7.2
+  },
+  "Ausschlag-Zöbern Bahnhof": {
+    "point": [
+      1623.4970000000003,
+      2026.5016999999998
+    ],
+    "glyph": 2618,
+    "label": "Ausschlag-Zöbern",
+    "distance": 4.9
+  },
+  "Tauchen-Schaueregg Bahnhof": {
+    "point": [
+      1660.8629,
+      2026.5016999999998
+    ],
+    "glyph": 2621,
+    "label": "Schaueregg",
+    "distance": 3.7
+  },
+  "Pinggau Markt Bahnhof": {
+    "point": [
+      1701.5579,
+      2026.5016999999998
+    ],
+    "glyph": 2624,
+    "label": "Pinggau Markt",
+    "distance": 5.1
+  },
+  "Friedberg Bahnhof": {
+    "point": [
+      1739.1794,
+      2026.5016999999998
+    ],
+    "glyph": 2627,
+    "label": "Friedberg",
+    "distance": 4.0
+  },
+  "Bad Sauerbrunn Bahnhof": {
+    "point": [
+      1620.48,
+      1910.9498999999998
+    ],
+    "glyph": 2630,
+    "label": "Sauerbrunn",
+    "distance": 10.4
+  },
+  "Neudörfl Bahnhof": {
+    "point": [
+      1484.0602,
+      1910.9498999999998
+    ],
+    "glyph": 2633,
+    "label": "Neudörﬂ",
+    "distance": 3.4
+  },
+  "Katzelsdorf Bahnhof": {
+    "point": [
+      1391.4194000000002,
+      1910.9498999999998
+    ],
+    "glyph": 2636,
+    "label": "Katzels- dorf",
+    "distance": 6.7
+  },
+  "Lanzenkirchen Bahnhof": {
+    "point": [
+      1266.8793,
+      1943.2522
+    ],
+    "glyph": 2639,
+    "label": "Lanzenkirchen",
+    "distance": 16.7
+  },
+  "Kottingbrunn Bahnhof": {
+    "point": [
+      1267.4278,
+      1723.0612999999998
+    ],
+    "glyph": 2642,
+    "label": "Kottingbrunn",
+    "distance": 19.2
+  },
+  "Theresienfeld Bahnhof": {
+    "point": [
+      1267.4278,
+      1807.2025999999998
+    ],
+    "glyph": 2645,
+    "label": "Theresienfeld",
+    "distance": 20.1
+  },
+  "Perchtoldsdorf Bahnhof": {
+    "point": [
+      1267.4278,
+      1557.9221999999997
+    ],
+    "glyph": 2648,
+    "label": "Perchtoldsdorf",
+    "distance": 20.1
+  },
+  "Brunn-Maria Enzersdorf Bahnhof": {
+    "point": [
+      1267.4278,
+      1577.9888999999998
+    ],
+    "glyph": 2651,
+    "label": "Brunn-Maria Enzersdorf",
+    "distance": 19.9
+  },
+  "Guntramsdorf Thallern Bahnhof": {
+    "point": [
+      1267.4278,
+      1620.4382999999998
+    ],
+    "glyph": 2654,
+    "label": "Guntramsdorf-Thallern",
+    "distance": 20.0
+  },
+  "Gumpoldskirchen Bahnhof": {
+    "point": [
+      1267.4278,
+      1640.5054999999998
+    ],
+    "glyph": 2657,
+    "label": "Gumpoldskirchen",
+    "distance": 19.6
+  },
+  "Wiener Neustadt Nord": {
+    "point": [
+      1267.4278,
+      1827.9083999999998
+    ],
+    "glyph": 2663,
+    "label": "Wiener Neustadt Nord",
+    "distance": 19.7
+  },
+  "Pitten Bahnhof": {
+    "point": [
+      1309.728,
+      2017.3211999999999
+    ],
+    "glyph": 2669,
+    "label": "Pitten",
+    "distance": 4.5
+  },
+  "Wolfsbergkogel Bahnhof": {
+    "point": [
+      1115.1104,
+      2048.3779999999997
+    ],
+    "glyph": 2678,
+    "label": "Wolfsbergkogel",
+    "distance": 6.2
+  },
+  "Breitenstein Bahnhof": {
+    "point": [
+      1128.4577,
+      2035.0307999999998
+    ],
+    "glyph": 2681,
+    "label": "Breitenstein",
+    "distance": 7.0
+  },
+  "Klamm-Schottwien Bahnhof": {
+    "point": [
+      1141.8051,
+      2021.6832999999997
+    ],
+    "glyph": 2684,
+    "label": "Klamm-Schottwien",
+    "distance": 7.0
+  },
+  "Eichberg am Semmering Bahnhof": {
+    "point": [
+      1155.1523000000002,
+      2008.3360999999998
+    ],
+    "glyph": 2687,
+    "label": "Eichberg",
+    "distance": 7.2
+  },
+  "Küb Bahnhof": {
+    "point": [
+      1168.4998,
+      1994.9886999999999
+    ],
+    "glyph": 2690,
+    "label": "Küb",
+    "distance": 7.1
+  },
+  "Sautern-Schiltern Bahnhof": {
+    "point": [
+      1350.6216,
+      2017.3211999999999
+    ],
+    "glyph": 2693,
+    "label": "Sautern-Schiltern",
+    "distance": 3.4
+  },
+  "Seebenstein Bahnhof": {
+    "point": [
+      1389.2852000000003,
+      2017.3211999999999
+    ],
+    "glyph": 2696,
+    "label": "Seebenstein",
+    "distance": 3.4
+  },
+  "Gleißenfeld Bahnhof": {
+    "point": [
+      1427.9487,
+      2017.3211999999999
+    ],
+    "glyph": 2699,
+    "label": "Gleißenfeld",
+    "distance": 3.4
+  },
+  "Scheiblingkirchen-Warth Bhf.": {
+    "point": [
+      1466.6124,
+      2017.3211999999999
+    ],
+    "glyph": 2702,
+    "label": "Scheiblingkirchen-",
+    "distance": 3.8
+  },
+  "Petersbaumgarten Bahnhof": {
+    "point": [
+      1505.2758,
+      2017.3211999999999
+    ],
+    "glyph": 2705,
+    "label": "Petersbaumgarten",
+    "distance": 3.4
+  },
+  "Edlitz-Grimmenstein Bahnhof": {
+    "point": [
+      1543.9389999999999,
+      2022.1231999999998
+    ],
+    "glyph": 2708,
+    "label": "Grimmenstein",
+    "distance": 4.7
+  },
+  "Aspang Markt Bahnhof": {
+    "point": [
+      1582.6025,
+      2022.1231999999998
+    ],
+    "glyph": 2711,
+    "label": "Aspang",
+    "distance": 1.6
+  },
+  "Pamhagen Bahnhof": {
+    "point": [
+      2526.1603999999998,
+      1835.6566999999998
+    ],
+    "glyph": 2729,
+    "label": "Pamhagen",
+    "distance": 8.9
+  },
+  "Untereggendorf Bahnhof": {
+    "point": [
+      1560.1612,
+      1848.4247999999998
+    ],
+    "glyph": 2738,
+    "label": "Untereggendorf",
+    "distance": 3.6
+  },
+  "Obereggendorf Bahnhof": {
+    "point": [
+      1487.0654,
+      1848.4247999999998
+    ],
+    "glyph": 2741,
+    "label": "Obereggendorf",
+    "distance": 3.7
+  },
+  "Wiener Neustadt Civitas Nova": {
+    "point": [
+      1413.9697999999999,
+      1848.4247999999998
+    ],
+    "glyph": 2744,
+    "label": "Civitas Nova",
+    "distance": 8.9
+  },
+  "Bad Fischau-Brunn Bahnhof": {
+    "point": [
+      937.2344999999999,
+      1919.9791999999998
+    ],
+    "glyph": 2747,
+    "label": "Bad Fischau-Brunn",
+    "distance": 9.7
+  },
+  "Bad Fischau Bahnhof": {
+    "point": [
+      962.9371,
+      1874.6492999999998
+    ],
+    "glyph": 2750,
+    "label": "Bad Fischau",
+    "distance": 6.4
+  },
+  "Wiener Neustadt Anemonensee": {
+    "point": [
+      963.2047,
+      1893.9144999999999
+    ],
+    "glyph": 2753,
+    "label": "Wiener Neustadt Anemonensee",
+    "distance": 9.5
+  },
+  "Feuerwerksanstalt Bahnhof": {
+    "point": [
+      940.6370999999999,
+      1874.6492999999998
+    ],
+    "glyph": 2756,
+    "label": "Feuerwerksanstalt",
+    "distance": 6.4
+  },
+  "Wöllersdorf Marchgraben Bf": {
+    "point": [
+      896.0371,
+      1874.6492999999998
+    ],
+    "glyph": 2759,
+    "label": "Wöllersdorf-Marchgraben",
+    "distance": 6.4
+  },
+  "Piesting Harzwerk": {
+    "point": [
+      873.737,
+      1874.6492999999998
+    ],
+    "glyph": 2762,
+    "label": "Piesting Harzwerk",
+    "distance": 6.4
+  },
+  "Dreistetten Bahnhof": {
+    "point": [
+      829.1370999999999,
+      1874.6492999999998
+    ],
+    "glyph": 2765,
+    "label": "Dreistetten",
+    "distance": 6.4
+  },
+  "Wopfing Bahnhof": {
+    "point": [
+      784.5371,
+      1874.6492999999998
+    ],
+    "glyph": 2768,
+    "label": "Wopﬁng",
+    "distance": 6.4
+  },
+  "Waldegg-Dürnbach Bahnhof": {
+    "point": [
+      739.9371,
+      1874.6492999999998
+    ],
+    "glyph": 2771,
+    "label": "Waldegg-Dürnbach",
+    "distance": 6.4
+  },
+  "Oed/Piesting Bahnhof": {
+    "point": [
+      717.6370999999999,
+      1874.6492999999998
+    ],
+    "glyph": 2774,
+    "label": "Oed",
+    "distance": 6.4
+  },
+  "Pernitz Ortmann Bahnhof": {
+    "point": [
+      673.0371,
+      1874.6492999999998
+    ],
+    "glyph": 2777,
+    "label": "Ortmann",
+    "distance": 6.4
+  },
+  "Scheibbs Bahnhof": {
+    "point": [
+      541.4561,
+      1592.9134
+    ],
+    "glyph": 2852,
+    "label": "Scheibbs",
+    "distance": 11.0
+  },
+  "Sölling Bahnhof": {
+    "point": [
+      541.4561,
+      1543.7446999999997
+    ],
+    "glyph": 2858,
+    "label": "Sölling",
+    "distance": 9.5
+  },
+  "Purgstall/Erlauf Bahnhof": {
+    "point": [
+      541.4561,
+      1519.1602999999998
+    ],
+    "glyph": 2861,
+    "label": "Purgstall",
+    "distance": 9.2
+  },
+  "Schauboden Bahnhof": {
+    "point": [
+      541.4561,
+      1494.5757999999998
+    ],
+    "glyph": 2864,
+    "label": "Schauboden",
+    "distance": 9.1
+  },
+  "Mühling-Plaika Bahnhof": {
+    "point": [
+      541.4561,
+      1469.9913999999999
+    ],
+    "glyph": 2867,
+    "label": "Mühling-Plaika",
+    "distance": 9.5
+  },
+  "Mühling Bahnhof": {
+    "point": [
+      541.4561,
+      1445.4066999999998
+    ],
+    "glyph": 2870,
+    "label": "Mühling",
+    "distance": 9.6
+  },
+  "Wieselburg Bahnhof": {
+    "point": [
+      541.4561,
+      1420.8222
+    ],
+    "glyph": 2873,
+    "label": "Wieselburg",
+    "distance": 10.0
+  },
+  "Petzenkirchen Bahnhof": {
+    "point": [
+      541.4561,
+      1396.2377999999999
+    ],
+    "glyph": 2876,
+    "label": "Petzenkirchen",
+    "distance": 9.2
+  },
+  "Erlauf Bahnhof": {
+    "point": [
+      541.4561,
+      1368.1538999999998
+    ],
+    "glyph": 2879,
+    "label": "Erlauf",
+    "distance": 8.8
+  },
+  "Waidhofen/Ybbs Bahnhof": {
+    "point": [
+      367.2329,
+      1541.5144
+    ],
+    "glyph": 2882,
+    "label": "Waidhofen/Ybbs",
+    "distance": 10.1
+  },
+  "Weyer/Enns Bahnhof": {
+    "point": [
+      281.2747,
+      1668.5245999999997
+    ],
+    "glyph": 2891,
+    "label": "Weyer",
+    "distance": 7.8
+  },
+  "Gaflenz Bahnhst": {
+    "point": [
+      306.24670000000003,
+      1643.5522999999998
+    ],
+    "glyph": 2894,
+    "label": "Gaﬂenz",
+    "distance": 7.4
+  },
+  "Oberland OÖ Bahnhof": {
+    "point": [
+      331.21770000000004,
+      1618.5825999999997
+    ],
+    "glyph": 2897,
+    "label": "Oberland",
+    "distance": 7.6
+  },
+  "Waidhofen/Ybbs Stadt": {
+    "point": [
+      356.1897,
+      1593.6102999999998
+    ],
+    "glyph": 2900,
+    "label": "Stadt Waidhofen",
+    "distance": 14.5
+  },
+  "Ramingdorf-Haidershofen Bf.": {
+    "point": [
+      205.50240000000002,
+      1351.3982
+    ],
+    "glyph": 2903,
+    "label": "Ramingdorf- Haidershofen",
+    "distance": 17.7
+  },
+  "Dorf an der Enns Bahnhof": {
+    "point": [
+      231.854,
+      1325.0256999999997
+    ],
+    "glyph": 2906,
+    "label": "Dorf a. d. Enns",
+    "distance": 15.6
+  },
+  "Böhlerwerk an der Ybbs Bahnhof": {
+    "point": [
+      367.23290000000003,
+      1519.1602999999998
+    ],
+    "glyph": 2912,
+    "label": "Böhlerwerk a. d. Ybbs",
+    "distance": 9.6
+  },
+  "Sonntagberg Bahnhof": {
+    "point": [
+      367.23290000000003,
+      1494.5757999999998
+    ],
+    "glyph": 2921,
+    "label": "Sonntagberg",
+    "distance": 10.1
+  },
+  "Rosenau am Sonntagberg Bahnhof": {
+    "point": [
+      367.23290000000003,
+      1469.9913999999999
+    ],
+    "glyph": 2924,
+    "label": "Rosenau",
+    "distance": 9.8
+  },
+  "Hilm-Kematen Bahnhof": {
+    "point": [
+      367.23290000000003,
+      1445.4066999999998
+    ],
+    "glyph": 2927,
+    "label": "Hilm-Kematen",
+    "distance": 10.1
+  },
+  "Kröllendorf Bahnhof": {
+    "point": [
+      367.23290000000003,
+      1420.8222
+    ],
+    "glyph": 2930,
+    "label": "Kröllendorf",
+    "distance": 9.8
+  },
+  "Ulmerfeld-Hausmening Bahnhof": {
+    "point": [
+      375.4322,
+      1393.5809999999997
+    ],
+    "glyph": 2933,
+    "label": "Ulmerfeld-Hausmening",
+    "distance": 9.7
+  },
+  "Greinsfurth Bahnhof": {
+    "point": [
+      398.1601,
+      1370.6189999999997
+    ],
+    "glyph": 2936,
+    "label": "Greinsfurth",
+    "distance": 10.8
+  },
+  "Wittmannsdorf Bahnhof": {
+    "point": [
+      1029.8718999999999,
+      1683.7009999999998
+    ],
+    "glyph": 2939,
+    "label": "Wittmannsdorf",
+    "distance": 3.2
+  },
+  "Enzesfeld-Lindabrunn Bahnhof": {
+    "point": [
+      1007.5717999999999,
+      1683.7009999999998
+    ],
+    "glyph": 2942,
+    "label": "Enzesfeld-Lindabrunn",
+    "distance": 3.2
+  },
+  "Hirtenberg Bahnhof": {
+    "point": [
+      985.2719,
+      1683.7009999999998
+    ],
+    "glyph": 2945,
+    "label": "Hirtenberg",
+    "distance": 3.2
+  },
+  "St. Veit an der Triesting Bhf.": {
+    "point": [
+      962.9717999999999,
+      1683.7009999999998
+    ],
+    "glyph": 2948,
+    "label": "Sankt Veit a. d. Triesting",
+    "distance": 3.2
+  },
+  "Berndorf/Triesting Fabrik Bahnhof": {
+    "point": [
+      940.6718,
+      1683.7009999999998
+    ],
+    "glyph": 2951,
+    "label": "Berndorf Fabrik",
+    "distance": 3.2
+  },
+  "Berndorf Stadt Bahnhof": {
+    "point": [
+      918.3718,
+      1683.7009999999998
+    ],
+    "glyph": 2954,
+    "label": "Berndorf Stadt",
+    "distance": 3.2
+  },
+  "Pottenstein an der Triesting Bhf.": {
+    "point": [
+      896.0718999999999,
+      1683.7009999999998
+    ],
+    "glyph": 2957,
+    "label": "Pottenstein a. d. Triesting",
+    "distance": 3.2
+  },
+  "Weissenbach-Neuhaus Bahnhof": {
+    "point": [
+      873.7719,
+      1683.7009999999998
+    ],
+    "glyph": 2960,
+    "label": "Weissenbach-Neuhaus",
+    "distance": 4.1
+  },
+  "Brunn an der Schneebergbahn Bhf.": {
+    "point": [
+      903.2142,
+      1931.9888999999998
+    ],
+    "glyph": 2963,
+    "label": "Brunn a. d. Schneebergbahn",
+    "distance": 4.6
+  },
+  "Winzendorf Bahnhof": {
+    "point": [
+      878.1971,
+      1931.9888999999998
+    ],
+    "glyph": 2966,
+    "label": "Winzendorf",
+    "distance": 3.3
+  },
+  "Urschendorf Bahnhof": {
+    "point": [
+      853.6671,
+      1931.9888999999998
+    ],
+    "glyph": 2969,
+    "label": "Urschendorf",
+    "distance": 4.6
+  },
+  "Willendorf Bahnhof": {
+    "point": [
+      831.3670999999999,
+      1931.9888999999998
+    ],
+    "glyph": 2972,
+    "label": "Willendorf",
+    "distance": 4.2
+  },
+  "Rothengrub Bahnhof": {
+    "point": [
+      809.0671,
+      1931.9888999999998
+    ],
+    "glyph": 2975,
+    "label": "Rothengrub",
+    "distance": 4.6
+  },
+  "Unterhöflein Bahnhof": {
+    "point": [
+      786.7669999999999,
+      1931.9888999999998
+    ],
+    "glyph": 2978,
+    "label": "Unter Höﬂein",
+    "distance": 4.3
+  },
+  "Grünbach/Schneeberg Bahnhof": {
+    "point": [
+      764.4671,
+      1931.9888999999998
+    ],
+    "glyph": 2981,
+    "label": "Grünbach a. Schneeberg",
+    "distance": 4.6
+  },
+  "Grünbach/Schneeberg Schule": {
+    "point": [
+      742.1671,
+      1931.9888999999998
+    ],
+    "glyph": 2984,
+    "label": "Grünbach Schule",
+    "distance": 4.4
+  },
+  "Grünbach/Schneeberg Kohlenwerk": {
+    "point": [
+      719.8670999999999,
+      1931.9888999999998
+    ],
+    "glyph": 2987,
+    "label": "Grünbach Kohlenwerk",
+    "distance": 4.6
+  },
+  "Pfennigbach Bahnhof": {
+    "point": [
+      697.5671,
+      1931.9888999999998
+    ],
+    "glyph": 2990,
+    "label": "Pfennigbach",
+    "distance": 4.6
+  },
+  "Puchberg am Schneeberg Bahnhof": {
+    "point": [
+      673.0371,
+      1931.9888999999998
+    ],
+    "glyph": 2993,
+    "label": "Puchberg a. Schneeberg",
+    "distance": 1.6
+  },
+  "Maria Lanzendorf Bahnhof": {
+    "point": [
+      1860.1069000000002,
+      1595.4919999999997
+    ],
+    "glyph": 2996,
+    "label": "Maria Lanzendorf",
+    "distance": 9.8
+  },
+  "Laxenburg-Biedermannsdorf Bhf.": {
+    "point": [
+      1575.5337,
+      1595.4919999999997
+    ],
+    "glyph": 2999,
+    "label": "Laxenburg- Biedermannsdorf",
+    "distance": 7.8
+  },
+  "Guntramsdorf Kaiserau Bahnhof": {
+    "point": [
+      1530.7354,
+      1614.2007999999998
+    ],
+    "glyph": 3002,
+    "label": "Guntramsdorf- Kaiserau",
+    "distance": 12.3
+  },
+  "Möllersdorf Aspangbahn": {
+    "point": [
+      1503.0043,
+      1641.9321999999997
+    ],
+    "glyph": 3005,
+    "label": "Möllersdorf Aspangbahn",
+    "distance": 11.8
+  },
+  "Wien Liesing": {
+    "point": [
+      1272.1614,
+      1478.7843999999998
+    ],
+    "glyph": 3008,
+    "label": "Liesing*",
+    "distance": 16.0
+  },
+  "Baden Bahnhof": {
+    "point": [
+      1263.667,
+      1701.9284999999998
+    ],
+    "glyph": 3011,
+    "label": "Baden",
+    "distance": 13.6
+  },
+  "Sollenau Bahnhof": {
+    "point": [
+      1263.667,
+      1745.4094999999998
+    ],
+    "glyph": 3014,
+    "label": "Sollenau",
+    "distance": 21.5
+  },
+  "Payerbach-Reichenau Bahnhof": {
+    "point": [
+      1175.1095,
+      1978.4870999999998
+    ],
+    "glyph": 3017,
+    "label": "Payerbach-Reichenau",
+    "distance": 13.1
+  },
+  "Schlöglmühl Bahnhof": {
+    "point": [
+      1188.4723999999999,
+      1967.3538999999998
+    ],
+    "glyph": 3020,
+    "label": "Schlöglmühl",
+    "distance": 15.0
+  },
+  "Gloggnitz Bahnhof": {
+    "point": [
+      1199.3462,
+      1956.4804
+    ],
+    "glyph": 3023,
+    "label": "Gloggnitz",
+    "distance": 13.8
+  },
+  "Pottschach Bahnhof": {
+    "point": [
+      1211.3945999999999,
+      1944.4316999999996
+    ],
+    "glyph": 3026,
+    "label": "Pottschach",
+    "distance": 10.9
+  },
+  "Ternitz Bahnhof": {
+    "point": [
+      1223.4534999999998,
+      1932.3727999999996
+    ],
+    "glyph": 3029,
+    "label": "Ternitz",
+    "distance": 11.5
+  },
+  "Neunkirchen Bahnhof": {
+    "point": [
+      1236.3541,
+      1919.4721
+    ],
+    "glyph": 3032,
+    "label": "Neunkirchen",
+    "distance": 10.9
+  },
+  "St. Egyden/Stfd Bahnhof": {
+    "point": [
+      1246.7797,
+      1906.8166999999999
+    ],
+    "glyph": 3035,
+    "label": "St. Egyden",
+    "distance": 9.0
+  },
+  "Felixdorf Bahnhof": {
+    "point": [
+      1267.2998,
+      1783.7142999999996
+    ],
+    "glyph": 3038,
+    "label": "Felixdorf*",
+    "distance": 21.7
+  },
+  "Leobersdorf Bahnhof": {
+    "point": [
+      1273.9126,
+      1766.1063999999997
+    ],
+    "glyph": 3041,
+    "label": "Leobersdorf*",
+    "distance": 15.4
+  },
+  "Bad Vöslau Bahnhof": {
+    "point": [
+      1258.6452,
+      1682.9595
+    ],
+    "glyph": 3044,
+    "label": "Bad Vöslau*",
+    "distance": 21.4
+  },
+  "Wöllersdorf Bahnhof": {
+    "point": [
+      918.3385000000001,
+      1869.8431999999998
+    ],
+    "glyph": 3047,
+    "label": "Wöllersdorf",
+    "distance": 1.6
+  },
+  "Markt Piesting Bahnhof": {
+    "point": [
+      851.4385,
+      1869.8431999999998
+    ],
+    "glyph": 3050,
+    "label": "Piesting",
+    "distance": 1.6
+  },
+  "Oberpiesting Bahnhof": {
+    "point": [
+      806.8385000000001,
+      1869.8431999999998
+    ],
+    "glyph": 3053,
+    "label": "Ober Piesting",
+    "distance": 1.6
+  },
+  "Waldegg Bahnhof": {
+    "point": [
+      762.2385,
+      1869.8431999999998
+    ],
+    "glyph": 3056,
+    "label": "Waldegg",
+    "distance": 1.6
+  },
+  "Miesenbach-Waidmannsfeld Bhf.": {
+    "point": [
+      695.3385000000001,
+      1869.8431999999998
+    ],
+    "glyph": 3059,
+    "label": "Miesenbach-Waidmannsfeld",
+    "distance": 1.6
+  },
+  "Pernitz Wipfelhofstraße/Bf.": {
+    "point": [
+      650.7385,
+      1869.8431999999998
+    ],
+    "glyph": 3062,
+    "label": "Pernitz Wipfelhofstraße",
+    "distance": 1.6
+  },
+  "Pernitz-Muggendorf Bahnhof": {
+    "point": [
+      628.4385,
+      1869.8431999999998
+    ],
+    "glyph": 3065,
+    "label": "Pernitz-Muggendorf",
+    "distance": 1.6
+  },
+  "Pernitz Raimundviertel Bahnhof": {
+    "point": [
+      606.1385,
+      1869.8431999999998
+    ],
+    "glyph": 3068,
+    "label": "Pernitz Raimundviertel",
+    "distance": 1.6
+  },
+  "Gutenstein Bahnhof": {
+    "point": [
+      583.8385000000001,
+      1869.8431999999998
+    ],
+    "glyph": 3071,
+    "label": "Gutenstein",
+    "distance": 1.2
+  },
+  "Wiener Neustadt Hauptbahnhof": {
+    "point": [
+      1267.4771,
+      1846.1367999999998
+    ],
+    "glyph": 3074,
+    "label": "Wiener Neustadt Hbf",
+    "distance": 23.8
+  },
+  "Traiskirchen Aspangbahn": {
+    "point": [
+      1475.2730999999999,
+      1669.6634
+    ],
+    "glyph": 3077,
+    "label": "Traiskirchen Aspangbahn",
+    "distance": 12.0
+  },
+  "Trumau Bahnhof": {
+    "point": [
+      1447.5418,
+      1697.3947999999998
+    ],
+    "glyph": 3080,
+    "label": "Trumau",
+    "distance": 11.5
+  },
+  "Oberwaltersdorf Bahnhof": {
+    "point": [
+      1419.8106000000002,
+      1725.1257999999998
+    ],
+    "glyph": 3083,
+    "label": "Ober Waltersdorf",
+    "distance": 11.0
+  },
+  "Tattendorf Bahnhof": {
+    "point": [
+      1392.0791,
+      1752.8573
+    ],
+    "glyph": 3086,
+    "label": "Tattendorf",
+    "distance": 11.2
+  },
+  "Teesdorf Bahnhof": {
+    "point": [
+      1341.0767,
+      1761.3328999999999
+    ],
+    "glyph": 3089,
+    "label": "Teesdorf",
+    "distance": 7.8
+  },
+  "Spillern Bahnhof": {
+    "point": [
+      1511.3078,
+      625.6542999999998
+    ],
+    "glyph": 3092,
+    "label": "Spillern",
+    "distance": 3.9
+  },
+  "Gaisruck Bahnhof": {
+    "point": [
+      1293.136,
+      630.4919999999998
+    ],
+    "glyph": 3095,
+    "label": "Gaisruck",
+    "distance": 5.3
+  },
+  "Hausleiten Bahnhof": {
+    "point": [
+      1330.7020000000002,
+      630.4919999999998
+    ],
+    "glyph": 3098,
+    "label": "Hausleiten",
+    "distance": 4.3
+  },
+  "Wien Aspern Nord": {
+    "point": [
+      2354.0386,
+      961.9661999999998
+    ],
+    "glyph": 3101,
+    "label": "Aspern Nord",
+    "distance": 13.2
+  },
+  "Gänserndorf Bahnhof": {
+    "point": [
+      2307.241,
+      700.9298999999997
+    ],
+    "glyph": 3107,
+    "label": "Gänserndorf",
+    "distance": 19.2
+  },
+  "Strasshof Bahnhof": {
+    "point": [
+      2277.6365,
+      730.5347999999998
+    ],
+    "glyph": 3110,
+    "label": "Strasshof*",
+    "distance": 23.2
+  },
+  "Deutsch-Wagram Bahnhof": {
+    "point": [
+      2243.6771,
+      756.7764999999999
+    ],
+    "glyph": 3113,
+    "label": "Deutsch- Wagram",
+    "distance": 20.2
+  },
+  "Wien Siemensstraße": {
+    "point": [
+      1964.2086,
+      756.2234999999998
+    ],
+    "glyph": 3116,
+    "label": "Siemensstraße",
+    "distance": 19.1
+  },
+  "Wien Handelskai": {
+    "point": [
+      1766.6707000000001,
+      836.4639999999998
+    ],
+    "glyph": 3122,
+    "label": "Handelskai",
+    "distance": 28.7
+  },
+  "Wien Stadlau": {
+    "point": [
+      2169.6804999999995,
+      1063.4817999999998
+    ],
+    "glyph": 3125,
+    "label": "Stadlau",
+    "distance": 25.5
+  },
+  "Wien Spittelau": {
+    "point": [
+      1634.8707000000002,
+      873.0234999999999
+    ],
+    "glyph": 3134,
+    "label": "Spittelau",
+    "distance": 24.3
+  },
+  "Wien Heiligenstadt": {
+    "point": [
+      1634.8707000000002,
+      807.2569999999997
+    ],
+    "glyph": 3137,
+    "label": "Heiligenstadt",
+    "distance": 10.3
+  },
+  "Wien Rennweg": {
+    "point": [
+      1868.2829000000002,
+      1298.3633999999997
+    ],
+    "glyph": 3167,
+    "label": "Rennweg",
+    "distance": 15.2
+  },
+  "Wien Westbahnhof": {
+    "point": [
+      1519.9387,
+      1150.4389999999999
+    ],
+    "glyph": 3170,
+    "label": "Westbahnhof",
+    "distance": 29.0
+  },
+  "Wien Simmering": {
+    "point": [
+      1992.9233,
+      1393.3712999999998
+    ],
+    "glyph": 3179,
+    "label": "Simmering",
+    "distance": 14.6
+  },
+  "Wien Traisengasse": {
+    "point": [
+      1804.3417,
+      900.8054999999998
+    ],
+    "glyph": 3182,
+    "label": "Traisengasse",
+    "distance": 19.1
+  },
+  "Klosterneuburg-Weidling Bhf.": {
+    "point": [
+      1584.067,
+      747.5216999999999
+    ],
+    "glyph": 3201,
+    "label": "Weidling",
+    "distance": 12.4
+  },
+  "St. Valentin Bahnhof": {
+    "point": [
+      320.9918,
+      1234.8719999999998
+    ],
+    "glyph": 3204,
+    "label": "St. Valentin",
+    "distance": 9.7
+  },
+  "Linz/Donau Hauptbahnhof": {
+    "point": [
+      176.8994,
+      1127.1816999999999
+    ],
+    "glyph": 3207,
+    "label": "Linz Hbf",
+    "distance": 19.8
+  },
+  "Mödling Bahnhof": {
+    "point": [
+      1263.667,
+      1599.2133999999996
+    ],
+    "glyph": 3210,
+    "label": "Mödling*",
+    "distance": 19.6
+  },
+  "Bisamberg Bahnhof": {
+    "point": [
+      1694.5691000000002,
+      620.9760999999997
+    ],
+    "glyph": 3213,
+    "label": "Bisamberg",
+    "distance": 0.9
+  },
+  "Langenzersdorf Bahnhof": {
+    "point": [
+      1747.1687000000002,
+      620.9760999999997
+    ],
+    "glyph": 3216,
+    "label": "Langenzersdorf",
+    "distance": 1.1
+  },
+  "Wien Strebersdorf": {
+    "point": [
+      1803.3931000000002,
+      662.9424999999999
+    ],
+    "glyph": 3219,
+    "label": "Strebersdorf",
+    "distance": 14.2
+  },
+  "Wien Jedlersdorf": {
+    "point": [
+      1829.8067999999998,
+      689.3559999999998
+    ],
+    "glyph": 3222,
+    "label": "Jedlersdorf",
+    "distance": 16.4
+  },
+  "Wien Brünner Straße": {
+    "point": [
+      1850.9984,
+      710.5478999999998
+    ],
+    "glyph": 3225,
+    "label": "Brünner Straße",
+    "distance": 10.3
+  },
+  "Eisenstadt Bahnhof": {
+    "point": [
+      2280.4708,
+      1802.2849999999999
+    ],
+    "glyph": 3230,
+    "label": "Eisenstadt",
+    "distance": 9.0
+  },
+  "Wulkaprodersdorf Rathausgasse": {
+    "point": [
+      2263.5296,
+      1819.5892
+    ],
+    "glyph": 3231,
+    "label": "Wulkaprodersdorf Rathausgasse",
+    "distance": 9.6
+  },
+  "Wien Quartier Belvedere": {
+    "point": [
+      1828.8456,
+      1359.1814999999997
+    ],
+    "glyph": 3305,
+    "label": "Quartier Belvedere*",
+    "distance": 7.8
+  },
+  "Bruck/Leitha Bahnhof": {
+    "point": [
+      2349.4484999999995,
+      1555.4978999999998
+    ],
+    "glyph": 3308,
+    "label": "Bruck a. d. Leitha",
+    "distance": 9.9
+  },
+  "Parndorf Ort Bahnhof": {
+    "point": [
+      2396.6268,
+      1555.4978999999998
+    ],
+    "glyph": 3311,
+    "label": "Parndorf Ort",
+    "distance": 6.7
+  },
+  "Parndorf Bahnhof": {
+    "point": [
+      2440.6794999999997,
+      1555.4978999999998
+    ],
+    "glyph": 3314,
+    "label": "Parndorf",
+    "distance": 5.2
+  },
+  "Götzendorf Bahnhof": {
+    "point": [
+      2173.0232,
+      1560.1650999999997
+    ],
+    "glyph": 3317,
+    "label": "Götzendorf*",
+    "distance": 1.9
+  },
+  "Gramatneusiedl Bahnhof": {
+    "point": [
+      2128.9178,
+      1560.1650999999997
+    ],
+    "glyph": 3320,
+    "label": "Gramatneusiedl",
+    "distance": 2.0
+  },
+  "Trautmannsdorf/Leitha Bhf.": {
+    "point": [
+      2217.1292,
+      1564.9340999999997
+    ],
+    "glyph": 3323,
+    "label": "Trautmannsdorf a. d. Leitha",
+    "distance": 5.7
+  },
+  "Lanzendorf-Rannersdorf Bahnhof": {
+    "point": [
+      2032.7732,
+      1547.2681999999998
+    ],
+    "glyph": 3329,
+    "label": "Lanzendorf- Rannersdorf",
+    "distance": 9.4
+  },
+  "Sarasdorf Bahnhof": {
+    "point": [
+      2261.2347,
+      1564.9340999999997
+    ],
+    "glyph": 3332,
+    "label": "Sarasdorf",
+    "distance": 5.8
+  },
+  "Wilfleinsdorf Bahnhof": {
+    "point": [
+      2305.3405999999995,
+      1564.9340999999997
+    ],
+    "glyph": 3335,
+    "label": "Wilﬂeinsdorf",
+    "distance": 5.7
+  },
+  "Schwechat Bahnhof": {
+    "point": [
+      2091.1316,
+      1446.1273999999999
+    ],
+    "glyph": 3338,
+    "label": "Schwechat",
+    "distance": 3.6
+  },
+  "Fischamend Bahnhof": {
+    "point": [
+      2189.3586999999998,
+      1446.1273999999999
+    ],
+    "glyph": 3341,
+    "label": "Fischamend",
+    "distance": 3.0
+  },
+  "Flughafen Wien Bahnhof": {
+    "point": [
+      2156.616,
+      1451.8988999999997
+    ],
+    "glyph": 3344,
+    "label": "Flughafen Wien (VIE)",
+    "distance": 8.4
+  },
+  "Maria Ellend Bahnhof": {
+    "point": [
+      2222.1013999999996,
+      1446.1273999999999
+    ],
+    "glyph": 3347,
+    "label": "Maria Ellend a. d. Donau",
+    "distance": 3.6
+  },
+  "Regelsbrunn Bahnhof": {
+    "point": [
+      2287.5833,
+      1446.1273999999999
+    ],
+    "glyph": 3350,
+    "label": "Regelsbrunn",
+    "distance": 4.5
+  },
+  "Wildungsmauer Bahnhof": {
+    "point": [
+      2321.035,
+      1446.1273999999999
+    ],
+    "glyph": 3353,
+    "label": "Wildungsmauer",
+    "distance": 3.2
+  },
+  "Haslau an der Donau Bahnhof": {
+    "point": [
+      2256.0755,
+      1446.1273999999999
+    ],
+    "glyph": 3356,
+    "label": "Haslau",
+    "distance": 3.8
+  },
+  "Petronell-Carnuntum Bahnhof": {
+    "point": [
+      2353.0677,
+      1446.1273999999999
+    ],
+    "glyph": 3359,
+    "label": "Petronell-Carnuntum",
+    "distance": 3.5
+  },
+  "Bad Deutsch-Altenburg Bahnhof": {
+    "point": [
+      2385.8098999999997,
+      1446.1273999999999
+    ],
+    "glyph": 3362,
+    "label": "Bad Deutsch-Altenburg",
+    "distance": 3.6
+  },
+  "Hainburg/Donau Kulturfabrik Bhf.": {
+    "point": [
+      2418.552,
+      1446.1273999999999
+    ],
+    "glyph": 3365,
+    "label": "Hainburg Kulturfabrik",
+    "distance": 3.6
+  },
+  "Hainburg/Donau Personenbhf.": {
+    "point": [
+      2452.5900999999994,
+      1446.1273999999999
+    ],
+    "glyph": 3368,
+    "label": "Hainburg Personenbf",
+    "distance": 3.0
+  },
+  "Hainburg/Donau Ungartor/B9": {
+    "point": [
+      2484.0369,
+      1446.1273999999999
+    ],
+    "glyph": 3371,
+    "label": "Hainburg Ungartor",
+    "distance": 3.6
+  },
+  "Wolfsthal Bahnhof": {
+    "point": [
+      2516.7790999999997,
+      1446.1273999999999
+    ],
+    "glyph": 3374,
+    "label": "Wolfsthal",
+    "distance": 3.9
+  },
+  "Wien Kaiserebersdorf": {
+    "point": [
+      2058.3899,
+      1446.1273999999999
+    ],
+    "glyph": 3377,
+    "label": "Kaiserebersdorf",
+    "distance": 3.2
+  },
+  "Wien Matzleinsdorfer Platz": {
+    "point": [
+      1616.7762000000002,
+      1373.0270999999998
+    ],
+    "glyph": 3380,
+    "label": "Matzleinsdorfer",
+    "distance": 30.0
+  },
+  "Bad Erlach Bahnhof": {
+    "point": [
+      1261.2322,
+      1974.2041
+    ],
+    "glyph": 3383,
+    "label": "Bad Erlach",
+    "distance": 12.6
+  },
+  "Neudorf bei Parndorf Bahnhof": {
+    "point": [
+      2488.4119,
+      1555.3975999999998
+    ],
+    "glyph": 3386,
+    "label": "Neudorf",
+    "distance": 3.8
+  },
+  "Gattendorf Bahnhof": {
+    "point": [
+      2525.8709,
+      1555.3975999999998
+    ],
+    "glyph": 3389,
+    "label": "Gattendorf",
+    "distance": 3.8
+  },
+  "Pama Bahnhof": {
+    "point": [
+      2569.9764,
+      1555.3975999999998
+    ],
+    "glyph": 3392,
+    "label": "Pama",
+    "distance": 3.9
+  },
+  "Kittsee Bahnhof": {
+    "point": [
+      2607.3615999999997,
+      1537.8735
+    ],
+    "glyph": 3395,
+    "label": "Kittsee",
+    "distance": 11.0
+  },
+  "Wien Erzherzog-Karl-Straße": {
+    "point": [
+      2167.3658,
+      979.4877999999998
+    ],
+    "glyph": 3398,
+    "label": "Erzherzog- Karl-Straße",
+    "distance": 13.4
+  },
+  "Wien Hirschstetten": {
+    "point": [
+      2232.9724,
+      948.6254999999999
+    ],
+    "glyph": 3401,
+    "label": "Hirschstetten",
+    "distance": 11.0
+  },
+  "Korneuburg Bahnhof": {
+    "point": [
+      1642.0286,
+      626.0044999999999
+    ],
+    "glyph": 3404,
+    "label": "Korneuburg",
+    "distance": 4.6
+  },
+  "Leobendorf-Burg Kreuzenstein Bhf.": {
+    "point": [
+      1577.7451999999998,
+      620.9758999999998
+    ],
+    "glyph": 3407,
+    "label": "Leobendorf-Burg Kreuzenstein",
+    "distance": 0.8
+  },
+  "Stockerau Bahnhof": {
+    "point": [
+      1445.9478,
+      624.8894999999999
+    ],
+    "glyph": 3410,
+    "label": "Stockerau",
+    "distance": 10.0
+  },
+  "Tulln Bahnhof": {
+    "point": [
+      1277.7634000000003,
+      732.9871999999999
+    ],
+    "glyph": 3413,
+    "label": "Tulln a. d. Donau",
+    "distance": 6.9
+  },
+  "Absdorf-Hippersdorf Bahnhof": {
+    "point": [
+      1253.5754,
+      632.4103999999999
+    ],
+    "glyph": 3416,
+    "label": "Absdorf-Hippersdorf",
+    "distance": 2.7
+  },
+  "Höflein/Donau Bahnhof": {
+    "point": [
+      1460.8368,
+      742.5460999999999
+    ],
+    "glyph": 3419,
+    "label": "Höﬂein a. d. Donau",
+    "distance": 3.1
+  },
+  "St. Andrä-Wördern Bahnhof": {
+    "point": [
+      1396.813,
+      742.5460999999999
+    ],
+    "glyph": 3422,
+    "label": "St. Andrä-Wördern",
+    "distance": 5.1
+  },
+  "Kritzendorf Bahnhof": {
+    "point": [
+      1493.4506000000001,
+      742.5460999999999
+    ],
+    "glyph": 3425,
+    "label": "Kritzendorf",
+    "distance": 8.8
+  },
+  "Klosterneuburg-Kierling Bhf.": {
+    "point": [
+      1557.5726,
+      742.5460999999999
+    ],
+    "glyph": 3428,
+    "label": "Kierling",
+    "distance": 8.9
+  },
+  "Tulln Stadt Bahnhof": {
+    "point": [
+      1233.2605,
+      732.9871999999999
+    ],
+    "glyph": 3431,
+    "label": "Tulln Stadt",
+    "distance": 10.8
+  },
+  "Tullnerfeld Bahnhof": {
+    "point": [
+      1086.0815,
+      822.0941999999998
+    ],
+    "glyph": 3434,
+    "label": "Tullnerfeld",
+    "distance": 9.2
+  },
+  "Ollersbach Bahnhof": {
+    "point": [
+      883.4955,
+      1226.1437999999998
+    ],
+    "glyph": 3437,
+    "label": "Ollersbach",
+    "distance": 7.2
+  },
+  "Rekawinkel Bahnhof": {
+    "point": [
+      1016.7602999999999,
+      1235.5776999999998
+    ],
+    "glyph": 3440,
+    "label": "Rekawinkel",
+    "distance": 4.4
+  },
+  "Dürrwien Bahnhof": {
+    "point": [
+      1038.7096000000001,
+      1235.5776999999998
+    ],
+    "glyph": 3443,
+    "label": "Dürrwien",
+    "distance": 3.8
+  },
+  "Unterpurkersdorf Bahnhof": {
+    "point": [
+      1148.455,
+      1235.5776999999998
+    ],
+    "glyph": 3446,
+    "label": "Unter Purkersdorf",
+    "distance": 4.4
+  },
+  "Untertullnerbach Bahnhof": {
+    "point": [
+      1104.5567,
+      1235.5776999999998
+    ],
+    "glyph": 3449,
+    "label": "Untertullnerbach",
+    "distance": 5.0
+  },
+  "Purkersdorf Sanatorium Bhf.": {
+    "point": [
+      1184.7670000000003,
+      1235.5776999999998
+    ],
+    "glyph": 3452,
+    "label": "Purkersdorf Sanatorium",
+    "distance": 7.5
+  },
+  "Wien Weidlingau Bahnhof": {
+    "point": [
+      1202.7223,
+      1235.5776999999998
+    ],
+    "glyph": 3455,
+    "label": "Weidlingau",
+    "distance": 2.9
+  },
+  "Wien Hadersdorf": {
+    "point": [
+      1220.6752999999999,
+      1235.5776999999998
+    ],
+    "glyph": 3458,
+    "label": "Hadersdorf",
+    "distance": 0.4
+  },
+  "Wien Wolf in der Au": {
+    "point": [
+      1238.6312000000003,
+      1235.5776999999998
+    ],
+    "glyph": 3461,
+    "label": "Wolf in der Au",
+    "distance": 6.2
+  },
+  "Eichgraben-Altlengbach Bahnhof": {
+    "point": [
+      994.8109,
+      1230.8602999999998
+    ],
+    "glyph": 3464,
+    "label": "Eichgraben-Altlengbach",
+    "distance": 0.4
+  },
+  "Pressbaum Bahnhof": {
+    "point": [
+      1060.6586000000002,
+      1230.8602999999998
+    ],
+    "glyph": 3467,
+    "label": "Pressbaum",
+    "distance": 0.4
+  },
+  "Tullnerbach-Pressbaum Bahnhof": {
+    "point": [
+      1082.6076000000003,
+      1230.8602999999998
+    ],
+    "glyph": 3470,
+    "label": "Tullnerbach-Pressbaum",
+    "distance": 0.5
+  },
+  "Purkersdorf Zentrum Bahnhof": {
+    "point": [
+      1126.5059999999999,
+      1230.8602999999998
+    ],
+    "glyph": 3473,
+    "label": "Purkersdorf Zentrum",
+    "distance": 1.4
+  },
+  "Wien Penzing": {
+    "point": [
+      1393.2233999999999,
+      1165.6796999999997
+    ],
+    "glyph": 3476,
+    "label": "Penzing",
+    "distance": 25.9
+  },
+  "Kirchstetten Bahnhof": {
+    "point": [
+      857.3951999999999,
+      1226.1437999999998
+    ],
+    "glyph": 3479,
+    "label": "Kirchstetten",
+    "distance": 7.1
+  },
+  "Neulengbach Bahnhof": {
+    "point": [
+      909.7279,
+      1226.7116999999998
+    ],
+    "glyph": 3482,
+    "label": "Neulengbach",
+    "distance": 6.7
+  },
+  "Neulengbach Stadt Bahnhof": {
+    "point": [
+      937.2706,
+      1226.7116999999998
+    ],
+    "glyph": 3485,
+    "label": "Neulengbach Stadt",
+    "distance": 6.2
+  },
+  "Maria Anzbach Bahnhof": {
+    "point": [
+      961.977,
+      1226.7116999999998
+    ],
+    "glyph": 3488,
+    "label": "Maria Anzbach",
+    "distance": 4.1
+  },
+  "Böheimkirchen Bahnhof": {
+    "point": [
+      826.8352,
+      1226.1437999999998
+    ],
+    "glyph": 3491,
+    "label": "Böheimkirchen",
+    "distance": 9.3
+  },
+  "Pottenbrunn Bahnhof": {
+    "point": [
+      798.5051,
+      1226.1437999999998
+    ],
+    "glyph": 3494,
+    "label": "Pottenbrunn",
+    "distance": 10.5
+  },
+  "Prinzersdorf Bahnhof": {
+    "point": [
+      741.3937999999999,
+      1222.9433
+    ],
+    "glyph": 3497,
+    "label": "Prinzersdorf",
+    "distance": 8.2
+  },
+  "Herzogenburg-Wielandsthal": {
+    "point": [
+      774.9857000000001,
+      986.6590999999997
+    ],
+    "glyph": 3500,
+    "label": "Herzogenburg- Wielandsthal",
+    "distance": 38.1
+  },
+  "Pöchlarn Bahnhof": {
+    "point": [
+      629.8515,
+      1222.5079999999998
+    ],
+    "glyph": 3503,
+    "label": "Pöchlarn",
+    "distance": 1.5
+  },
+  "Melk Bahnhof": {
+    "point": [
+      655.6886,
+      1222.5079999999998
+    ],
+    "glyph": 3506,
+    "label": "Melk",
+    "distance": 8.1
+  },
+  "Enns Bahnhof": {
+    "point": [
+      229.99599999999998,
+      1181.7752
+    ],
+    "glyph": 3509,
+    "label": "Enns",
+    "distance": 12.8
+  },
+  "Loosdorf/Melk Bahnhof": {
+    "point": [
+      674.939,
+      1222.5079999999998
+    ],
+    "glyph": 3512,
+    "label": "Loosdorf",
+    "distance": 9.6
+  },
+  "St. Pölten Hauptbahnhof": {
+    "point": [
+      770.3533,
+      1226.9577
+    ],
+    "glyph": 3515,
+    "label": "St. Pölten Hbf",
+    "distance": 19.8
+  },
+  "Garsten Bahnhof": {
+    "point": [
+      182.77749999999997,
+      1441.5914999999998
+    ],
+    "glyph": 3518,
+    "label": "Garsten",
+    "distance": 15.5
+  },
+  "Steyr-Münichholz Bahnhst": {
+    "point": [
+      182.77749999999997,
+      1413.0411999999997
+    ],
+    "glyph": 3521,
+    "label": "Münichholz",
+    "distance": 25.5
+  },
+  "Steyr Bahnhof": {
+    "point": [
+      186.6799,
+      1380.9245999999998
+    ],
+    "glyph": 3524,
+    "label": "Steyr-",
+    "distance": 19.5
+  },
+  "Ernsthofen Bahnhof": {
+    "point": [
+      260.54859999999996,
+      1303.1533999999997
+    ],
+    "glyph": 3527,
+    "label": "Ernsthofen",
+    "distance": 18.4
+  },
+  "Herzograd Bahnhof": {
+    "point": [
+      282.7093,
+      1280.9926999999998
+    ],
+    "glyph": 3530,
+    "label": "Herzograd",
+    "distance": 15.9
+  },
+  "Amstetten Bahnhof": {
+    "point": [
+      496.2136,
+      1229.1886999999997
+    ],
+    "glyph": 3605,
+    "label": "Amstetten",
+    "distance": 6.8
+  },
+  "Wallern im Bgld Bahnhof": {
+    "point": [
+      2526.1603999999998,
+      1813.5375999999999
+    ],
+    "glyph": 3621,
+    "label": "Wallern im Bgld.",
+    "distance": 7.2
+  },
+  "Obersdorf Bahnhof": {
+    "point": [
+      2095.3347,
+      624.6881999999999
+    ],
+    "glyph": 3630,
+    "label": "Obersdorf",
+    "distance": 13.9
+  },
+  "Wolkersdorf Bahnhof": {
+    "point": [
+      2080.095,
+      609.4493999999999
+    ],
+    "glyph": 3633,
+    "label": "Wolkersdorf",
+    "distance": 13.4
+  },
+  "Mistelbach Bahnhof": {
+    "point": [
+      1954.1893,
+      473.5175999999998
+    ],
+    "glyph": 3636,
+    "label": "Mistelbach",
+    "distance": 13.4
+  },
+  "Mistelbach Stadt": {
+    "point": [
+      1954.1893,
+      454.7098
+    ],
+    "glyph": 3639,
+    "label": "Mistelbach Stadt",
+    "distance": 13.1
+  },
+  "Siebenhirten (NÖ) Haltestelle": {
+    "point": [
+      1954.1893,
+      435.9016999999998
+    ],
+    "glyph": 3642,
+    "label": "Siebenhirten NÖ",
+    "distance": 12.3
+  },
+  "Hörersdorf Bahnhof": {
+    "point": [
+      1954.1893,
+      417.09399999999994
+    ],
+    "glyph": 3645,
+    "label": "Hörersdorf",
+    "distance": 13.8
+  },
+  "Frättingsdorf Bahnhof": {
+    "point": [
+      1954.1893,
+      398.28679999999974
+    ],
+    "glyph": 3648,
+    "label": "Frättingsdorf",
+    "distance": 13.8
+  },
+  "Enzersdorf bei Staatz Bahnhof": {
+    "point": [
+      1954.1893,
+      379.4786999999999
+    ],
+    "glyph": 3651,
+    "label": "Enzersdorf b. Staatz",
+    "distance": 13.5
+  },
+  "Staatz Bahnhof": {
+    "point": [
+      1954.1893,
+      360.6705999999997
+    ],
+    "glyph": 3654,
+    "label": "Staatz",
+    "distance": 13.2
+  },
+  "Kottingneusiedl Bahnhof": {
+    "point": [
+      1954.1893,
+      341.8629999999996
+    ],
+    "glyph": 3657,
+    "label": "Kottingneusiedl",
+    "distance": 13.6
+  },
+  "Laa/Thaya Bahnhof": {
+    "point": [
+      1954.1893,
+      323.05489999999986
+    ],
+    "glyph": 3660,
+    "label": "Laa a. d. Thaya",
+    "distance": 13.5
+  },
+  "Großweikersdorf Bahnhof": {
+    "point": [
+      1135.9297000000001,
+      513.6511999999999
+    ],
+    "glyph": 3663,
+    "label": "Großweikersdorf",
+    "distance": 11.5
+  },
+  "Hollabrunn Bahnhof": {
+    "point": [
+      1401.6786,
+      485.0781999999998
+    ],
+    "glyph": 3666,
+    "label": "Hollabrunn",
+    "distance": 13.6
+  },
+  "Hetzmannsdorf-Wullersdorf Bhf.": {
+    "point": [
+      1396.9618,
+      468.1473
+    ],
+    "glyph": 3669,
+    "label": "Hetzmannsdorf-Wullersdorf",
+    "distance": 9.2
+  },
+  "Guntersdorf Bahnhof": {
+    "point": [
+      1396.9618,
+      451.2164999999999
+    ],
+    "glyph": 3672,
+    "label": "Guntersdorf",
+    "distance": 9.2
+  },
+  "Platt Bahnhof": {
+    "point": [
+      1396.9618,
+      434.28599999999994
+    ],
+    "glyph": 3675,
+    "label": "Platt",
+    "distance": 9.2
+  },
+  "Zellerndorf Bahnhof": {
+    "point": [
+      1396.9618,
+      417.3550999999999
+    ],
+    "glyph": 3678,
+    "label": "Zellerndorf",
+    "distance": 9.2
+  },
+  "Retz Bahnhof": {
+    "point": [
+      1396.9618,
+      400.42410000000007
+    ],
+    "glyph": 3681,
+    "label": "Retz",
+    "distance": 9.3
+  },
+  "Unterretzbach Bahnhof": {
+    "point": [
+      1396.9618,
+      383.4933999999996
+    ],
+    "glyph": 3684,
+    "label": "Unterretzbach",
+    "distance": 9.3
+  },
+  "Langenlebarn Bahnhof": {
+    "point": [
+      1301.2168,
+      737.8261999999999
+    ],
+    "glyph": 3687,
+    "label": "Langenlebarn",
+    "distance": 3.3
+  },
+  "Muckendorf-Wipfing Bahnhof": {
+    "point": [
+      1333.2206,
+      737.8261999999999
+    ],
+    "glyph": 3690,
+    "label": "Muckendorf-Wipﬁng",
+    "distance": 3.3
+  },
+  "Zeiselmauer-Königstetten Bhf.": {
+    "point": [
+      1365.2269000000001,
+      737.8261999999999
+    ],
+    "glyph": 3693,
+    "label": "Zeiselmauer-Königstetten",
+    "distance": 3.3
+  },
+  "Greifenstein-Altenberg Bahnhof": {
+    "point": [
+      1429.2348,
+      737.8261999999999
+    ],
+    "glyph": 3696,
+    "label": "Greifenstein-Altenberg",
+    "distance": 2.0
+  },
+  "Unterkritzendorf Bahnhof": {
+    "point": [
+      1525.2491,
+      737.8261999999999
+    ],
+    "glyph": 3699,
+    "label": "Unterkritzendorf",
+    "distance": 5.9
+  },
+  "Kledering Bahnhof": {
+    "point": [
+      1968.5621,
+      1491.2412999999997
+    ],
+    "glyph": 3702,
+    "label": "Kledering",
+    "distance": 10.2
+  },
+  "St. Georgen am Steinfelde Bahnhof": {
+    "point": [
+      770.3752,
+      1395.4067
+    ],
+    "glyph": 13720,
+    "label": "St. Georgen am Steinfelde",
+    "distance": 9.9
+  },
+  "St. Pölten Porschestraße": {
+    "point": [
+      770.3752,
+      1366.6156999999998
+    ],
+    "glyph": 13772,
+    "label": "St. Pölten Porschestraße",
+    "distance": 9.9
+  },
+  "St. Pölten Bildungscampus Bahnhof": {
+    "point": [
+      770.3752,
+      1338.3916999999997
+    ],
+    "glyph": 13803,
+    "label": "St. Pölten Bildungscampus",
+    "distance": 10.9
+  },
+  "Wilhelmsburg/Traisen Bahnhof": {
+    "point": [
+      770.3752,
+      1426.2605999999998
+    ],
+    "glyph": 13806,
+    "label": "Wilhelmsburg a. d. Traisen",
+    "distance": 10.0
+  },
+  "Kreisbach Bahnhof": {
+    "point": [
+      770.3752,
+      1455.3856999999998
+    ],
+    "glyph": 13833,
+    "label": "Kreisbach",
+    "distance": 9.9
+  },
+  "Wien Leopoldau": {
+    "point": [
+      2067.6143,
+      721.8685999999999
+    ],
+    "glyph": 14022,
+    "label": "Leopoldau",
+    "distance": 12.0
+  },
+  "Wien Ottakring": {
+    "point": [
+      1361.0237000000002,
+      1024.1770999999999
+    ],
+    "glyph": 14061,
+    "label": "Ottakring",
+    "distance": 10.4
+  },
+  "Wien Hütteldorf": {
+    "point": [
+      1269.6183999999998,
+      1249.4989999999998
+    ],
+    "glyph": 14062,
+    "label": "Hütteldorf",
+    "distance": 24.1
+  },
+  "Wien Grillgasse": {
+    "point": [
+      1862.2368000000001,
+      1506.8489999999997
+    ],
+    "glyph": 14070,
+    "label": "Grillgasse",
+    "distance": 40.9
+  },
+  "Hegyeshalom pályaudvar": {
+    "point": [
+      2570.2861,
+      1659.0431979999998
+    ],
+    "label": "Hegyeshalom",
+    "boundary": true
+  },
+  "Břeclav": {
+    "point": [
+      2370.3152,
+      293.2023999999999
+    ],
+    "label": "Bˇeclav",
+    "boundary": true
+  },
+  "Devínska Nová Ves": {
+    "point": [
+      2510.9778,
+      1267.0259
+    ],
+    "label": "Devínska Nová Ves",
+    "boundary": true
+  },
+  "Bratislava-Petržalka stanica": {
+    "point": [
+      2618.955154000001,
+      1383.5004760000002
+    ],
+    "label": "Bratislava Petržalka",
+    "boundary": true
+  },
+  "Šatov, železniční stanice": {
+    "point": [
+      1396.9618,
+      357.4933999999996
+    ],
+    "label": "Satov",
+    "boundary": true
+  },
+  "České Velenice": {
+    "point": [
+      247.8986,
+      627.8738999999999
+    ],
+    "label": "Ceské Velenice",
+    "boundary": true
+  },
+  "Fertőszentmiklós pályaudvar": {
+    "point": [
+      2457.8359,
+      1937.0284979999997
+    ],
+    "label": "Fertőszentmiklós",
+    "boundary": true
+  },
+  "Mattersburg Bahnhof": {
+    "point": [
+      1955.7792,
+      1915.8008999999997
+    ],
+    "glyph": 2609,
+    "label": "Mattersburg"
+  }
+}

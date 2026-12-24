@@ -1,6 +1,17 @@
-node_modules
+node_modules/
+dist/
 .DS_Store
-dist
-.vscode
-.claude
-Claude outputs
+tmp/
+
+# Generated exports and local tooling
+exports/
+__pycache__/
+*.pyc
+.codex/
+.agents/
+.aws/
+
+# Local working files
+.claude/
+Claude outputs/
+public/linienpruefung.html

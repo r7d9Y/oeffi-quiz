@@ -1,325 +1,371 @@
 <script setup>
-import UndergroundMap from '@/components/UndergroundMap.vue'
-import StationName from '@/components/StationName.vue'
-import GameOverModal from '@/components/GameOverModal.vue'
-import SettingsModal from '@/components/SettingsModal.vue'
-import stations from '@/data/stations.json'
+import { computed, ref, watch, onMounted } from "vue";
+import TransitMap from "./components/TransitMap.vue";
+import { cityNetwork, regionalNetwork } from "./data/catalog.js";
+import { selectRapidNetwork } from "./domain/network.js";
+import { DIFFICULTIES } from "./domain/game.js";
+import { readSaved, writeSaved } from "./domain/storage.js";
+import { useQuiz } from "./composables/useQuiz.js";
+let storage;
+try {
+  storage = window.localStorage;
+} catch {
+  /* Storage is optional. */
+}
+const saved = readSaved(storage);
+// "at-vienna" restricts the quiz to the city; an empty ID is Vienna plus surroundings.
+// New visitors start in the city; an explicitly saved empty ID keeps the larger area.
+const regionId = ref(saved.settings.regionId === "" ? "" : "at-vienna");
+const network = computed(() =>
+  regionId.value ? cityNetwork : regionalNetwork,
+);
+const includeTrams = ref(saved.settings.includeTrams === true);
+const difficulty = ref(
+  DIFFICULTIES[saved.settings.difficulty]
+    ? saved.settings.difficulty
+    : "standard",
+);
+const draftDifficulty = ref(difficulty.value),
+  draftTrams = ref(includeTrams.value);
+const draftRegion = ref(regionId.value);
+const REGIONS = { "at-vienna": "Wien", "": "Wien und Umland" };
+const POOLS = [
+  { trams: false, name: "Schnellverbindungen" },
+  { trams: true, name: "Schnellverbindungen + Bims" },
+];
+const poolDescription = computed(() => {
+  const rail = draftRegion.value
+    ? "U-Bahn und S-Bahn"
+    : "U-Bahn, S-Bahn, Regionalzüge und Badner Bahn";
+  if (!draftTrams.value) return `${rail}.`;
+  return draftRegion.value
+    ? `${rail}, dazu alle Straßenbahnen und die Badner Bahn in Wien.`
+    : `${rail}, dazu alle Wiener Straßenbahnen.`;
+});
+const dark = ref(
+  saved.settings.theme
+    ? saved.settings.theme === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches,
+);
+const settingsDialog = ref(null),
+  resultDialog = ref(null),
+  storageFailed = ref(false);
+const results = ref(saved.results);
+const selection = computed(() =>
+  selectRapidNetwork(network.value, {
+    regionId: regionId.value,
+    includeTrams: includeTrams.value,
+  }),
+);
+function persist() {
+  storageFailed.value = !writeSaved(storage, {
+    settings: {
+      regionId: regionId.value,
+      includeTrams: includeTrams.value,
+      difficulty: difficulty.value,
+      theme: dark.value ? "dark" : "light",
+    },
+    results: results.value,
+  });
+}
+watch(
+  dark,
+  (value) => {
+    document.documentElement.classList.toggle("dark", value);
+    persist();
+  },
+  { immediate: true },
+);
+const {
+  game,
+  target,
+  elapsed,
+  feedback,
+  award,
+  start,
+  choose,
+  skipQuestion,
+  showHint,
+} = useQuiz((finished, seconds) => {
+  results.value = [
+    {
+      id: `${Date.now()}`,
+      networkName: REGIONS[regionId.value],
+      difficulty: difficulty.value,
+      includeTrams: includeTrams.value,
+      score: finished.score,
+      total: finished.queue.length,
+      solved: finished.solved.length,
+      skipped: finished.skipped.length,
+      seconds,
+      date: new Date().toISOString(),
+    },
+    ...results.value,
+  ].slice(0, 20);
+  persist();
+  resultDialog.value.showModal();
+});
+const question = computed(() =>
+  network.value.stops.find((s) => s.id === target.value),
+);
+const questionRoutes = computed(() =>
+  selection.value.routes.filter((r) => r.stopIds.includes(target.value)),
+);
+const time = computed(
+  () =>
+    `${Math.floor(elapsed.value / 60)
+      .toString()
+      .padStart(2, "0")}:${(elapsed.value % 60).toString().padStart(2, "0")}`,
+);
+const progress = computed(() =>
+  game.value?.queue.length
+    ? (game.value.index / game.value.queue.length) * 100
+    : 0,
+);
+function begin() {
+  resultDialog.value?.close();
+  start(
+    selection.value.stops.map((s) => s.id),
+    difficulty.value,
+  );
+}
+function openSettings() {
+  draftRegion.value = regionId.value;
+  draftDifficulty.value = difficulty.value;
+  draftTrams.value = includeTrams.value;
+  settingsDialog.value.showModal();
+}
+function applySettings() {
+  regionId.value = draftRegion.value;
+  includeTrams.value = draftTrams.value;
+  difficulty.value = draftDifficulty.value;
+  persist();
+  settingsDialog.value.close();
+  begin();
+}
+onMounted(begin);
 </script>
 
 <template>
-  <main>
-    <div class="page">
-      <div class="wrapper">
-        <div class="header">
-          <div class="header-left">
-            <div class="timer">{{ mainStore.timer.value }}</div>
-          </div>
-
-          <div v-if="mainStore.question" class="question">
-            <span class="where">Wo ist</span>
-            <StationName
-              v-if="mainStore.question"
-              :station="mainStore.question"
-              :showLines="difficultySettings.showLines"
-            />?
-          </div>
-          <i
-            v-else
-            class="question trophy light-icon-trophy"
-            @click="mainStore.setGameOver(true)"
-          ></i>
-
-          <div class="header-right">
-            <div v-if="difficultySettings.showScore" class="score">
-              <span>
-                {{ mainStore.score }}
-              </span>
-              <span class="score-text">Punkte</span>
-              <span class="score-points" :class="{ show: pointAnimation }">+{{ points }} </span>
-            </div>
-
-            <div class="settings">
-              <i class="light-icon-adjustments-horizontal" @click="showSettingsModal = true"></i>
-            </div>
-          </div>
-        </div>
-
-        <div class="progress">
-          <div :style="`width: ${mainStore.progress}%`"></div>
-        </div>
+  <main class="quiz-page">
+    <div class="game-header">
+      <div class="timer">{{ time }}</div>
+      <div v-if="question" class="question" aria-live="polite">
+        <span>Wo ist</span>
+        <span v-if="difficulty !== 'expert'" class="question-lines"
+          ><span
+            v-for="route in questionRoutes"
+            :key="route.id"
+            class="line-badge"
+            :style="{ background: route.color }"
+            >{{ route.name }}</span
+          ></span
+        >
+        <strong>{{ question.name }}?</strong>
       </div>
-
-      <div class="map">
-        <UndergroundMap
-          :stations="mainStore.allStations"
-          :showColors="difficultySettings.showLineColor"
-          :showSolved="difficultySettings.showSolved || !mainStore.question"
-          :showInitialHint="difficultySettings.showInitialHint"
-          @overStation="setHoveredStation"
-          @leaveStation="hoveredStation = null"
-          @clickStation="handleClickStation"
-        />
+      <button
+        v-else
+        class="finished-button"
+        @click="resultDialog.showModal()"
+        aria-label="Ergebnis anzeigen"
+      >
+        ✓
+      </button>
+      <div class="header-actions">
+        <span v-if="difficulty !== 'learn'" class="score"
+          >{{ game?.score ?? 0 }} <small>Punkte</small
+          ><span
+            v-if="award"
+            :key="award.sequence"
+            class="score-award"
+            aria-hidden="true"
+            >+{{ award.points }}</span
+          ></span
+        ><button
+          class="settings-button"
+          @click="openSettings"
+          aria-label="Einstellungen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h7m4 0h5M4 17h2m4 0h10M11 4v6M6 14v6" />
+          </svg>
+        </button>
       </div>
     </div>
-
-    <transition name="fade" mode="out-in">
-      <div
-        v-if="hoveredStation"
-        class="info"
-        :style="`left: ${mousePosition.x}px; top: ${mousePosition.y}px`"
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Quizfortschritt"
+      :aria-valuenow="Math.round(progress)"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div :style="{ width: `${progress}%` }"></div>
+    </div>
+    <TransitMap
+      :network="network"
+      :region-id="regionId"
+      :selection="selection"
+      :game="game"
+      :target="target"
+      @choose="choose"
+    />
+    <p class="sr-only" role="status">{{ feedback }}</p>
+    <div v-if="game && !game.done" class="quiz-tools">
+      <button
+        @click="showHint"
+        :disabled="game.hintUsed"
+        aria-label="Hinweis anzeigen (0 Punkte für diese Station)"
       >
-        <StationName :station="hoveredStation" />
-      </div>
-    </transition>
+        Hinweis</button
+      ><button @click="skipQuestion">Überspringen</button>
+    </div>
 
-    <SettingsModal :showModal="showSettingsModal" @close="showSettingsModal = false" />
-
-    <GameOverModal />
+    <dialog
+      ref="settingsDialog"
+      class="settings-dialog"
+      aria-labelledby="settings-title"
+      @click="
+        (event) => {
+          if (event.target === settingsDialog) settingsDialog.close();
+        }
+      "
+    >
+      <button
+        class="close-button"
+        aria-label="Einstellungen schließen"
+        @click="settingsDialog.close()"
+      >
+        ×
+      </button>
+      <h2 id="settings-title">Einstellungen</h2>
+      <button @click="dark = !dark">
+        {{ dark ? "☀ Light Mode" : "☾ Dark Mode" }}
+      </button>
+      <hr />
+      <fieldset>
+        <legend>Schwierigkeit ändern:</legend>
+        <div class="difficulty-switch">
+          <label
+            v-for="(level, key) in DIFFICULTIES"
+            :key="key"
+            :class="{ active: draftDifficulty === key }"
+            :title="level.description"
+            ><input
+              type="radio"
+              v-model="draftDifficulty"
+              :value="key"
+              name="difficulty"
+            /><span>{{ level.name }}</span></label
+          >
+        </div>
+        <p class="setting-description">
+          {{ DIFFICULTIES[draftDifficulty].description }}
+        </p>
+      </fieldset>
+      <p class="setting-description scoring-rules">
+        Standard: 3 / 2 / 1 Punkte, abhängig von den Fehlversuchen. Schwierig: 6
+        / 4 / 2 Punkte. Ab 3 Fehlversuchen wird die Station markiert und es gibt
+        0 Punkte. Lernmodus ohne Wertung.
+      </p>
+      <hr />
+      <fieldset>
+        <legend>Gebiet:</legend>
+        <div class="option-switch">
+          <label
+            v-for="(name, id) in REGIONS"
+            :key="id"
+            :class="{ active: draftRegion === id }"
+            ><input
+              type="radio"
+              v-model="draftRegion"
+              :value="id"
+              name="region"
+            /><span>{{ name }}</span></label
+          >
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Netz:</legend>
+        <div class="option-switch">
+          <label
+            v-for="pool in POOLS"
+            :key="pool.name"
+            :class="{ active: draftTrams === pool.trams }"
+            ><input
+              type="radio"
+              v-model="draftTrams"
+              :value="pool.trams"
+              name="pool"
+            /><span>{{ pool.name }}</span></label
+          >
+        </div>
+        <p class="setting-description">{{ poolDescription }}</p>
+      </fieldset>
+      <hr />
+      <button class="restart-button" @click="applySettings">
+        {{
+          draftDifficulty !== difficulty ||
+          draftTrams !== includeTrams ||
+          draftRegion !== regionId
+            ? "Anwenden und Neustarten"
+            : "Neustarten"
+        }}
+      </button>
+      <details class="data-note">
+        <summary>Quellen und Lizenz</summary>
+        <p>
+          Geänderte Version des
+          <a href="https://github.com/fontainm/ubahnquiz" target="_blank" rel="noopener noreferrer">U-Bahn Quiz</a>
+          von Mathias Fontain (© 2026), lizenziert unter der GNU GPL v3.
+          <a href="https://github.com/r7d9Y/ubahnquiz" target="_blank" rel="noopener noreferrer">Quellcode dieser Version</a>
+          · ohne Gewähr.
+        </p>
+        <p>
+          Haltestellen- und Fahrplandaten, bearbeitet:
+          <a href="https://www.data.gv.at/katalog/dataset/wiener-linien-fahrplandaten-gtfs-wien" target="_blank" rel="noopener noreferrer">Stadt Wien – Wiener Linien und Wiener Lokalbahnen</a>
+          und
+          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~" target="_blank" rel="noopener noreferrer">ÖBB</a>,
+          jeweils
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+        </p>
+        <p>
+          Schematische Anordnung nach Netzplänen von Wiener Linien und VOR.
+          Inoffizielles Projekt, kein aktueller Fahrplan.
+        </p>
+      </details>
+      <p v-if="storageFailed" role="status" class="setting-description">
+        Dein Browser erlaubt gerade kein Speichern.
+      </p>
+    </dialog>
+    <dialog
+      ref="resultDialog"
+      class="settings-dialog"
+      aria-labelledby="result-title"
+    >
+      <button
+        class="close-button"
+        aria-label="Ergebnis schließen"
+        @click="resultDialog.close()"
+      >
+        ×
+      </button>
+      <h2 id="result-title">Geschafft!</h2>
+      <p>
+        {{ game?.solved.length }} von {{ game?.queue.length }} Stationen
+        gefunden.
+      </p>
+      <p v-if="difficulty !== 'learn'">{{ game?.score }} Punkte</p>
+      <p>Zeit: {{ time }}</p>
+      <button @click="begin">Neustarten</button
+      ><button
+        @click="
+          resultDialog.close();
+          openSettings();
+        "
+      >
+        Einstellungen ändern
+      </button>
+    </dialog>
   </main>
 </template>
-
-<script>
-import { useMainStore } from '@/stores/main'
-
-export default {
-  components: {
-    StationName
-  },
-
-  data() {
-    return {
-      hoveredStation: null,
-      mousePosition: { x: 0, y: 0 },
-      points: 0,
-      pointAnimation: false,
-      showSettingsModal: false
-    }
-  },
-
-  mounted() {
-    this.mainStore.setStations(stations)
-    this.mainStore.newQuestion()
-    this.mainStore.confetti = this.$confetti
-  },
-
-  computed: {
-    mainStore: () => useMainStore(),
-
-    difficultySettings() {
-      return this.mainStore.selectedDifficulty.settings
-    }
-  },
-
-  methods: {
-    setHoveredStation(station, event) {
-      if (!station.solved && !this.difficultySettings.showNames) {
-        return
-      }
-      this.hoveredStation = station
-      if (event) {
-        let position = {}
-        if (event.pageX) {
-          position = {
-            x: event.pageX,
-            y: event.pageY
-          }
-        } else if (event.changedTouches[0]) {
-          position = {
-            x: event.changedTouches[0].pageX,
-            y: event.changedTouches[0].pageY
-          }
-        }
-        this.mousePosition = position
-      }
-    },
-
-    handleClickStation(station, event) {
-      if (!this.mainStore.timer.interval) {
-        this.mainStore.startTimer()
-      }
-
-      if (station.solved && (this.difficultySettings.showSolved || !this.mainStore.question)) {
-        this.setHoveredStation(station, event)
-        return
-      }
-
-      if (station.id == this.mainStore.question.id) {
-        this.points =
-          3 * this.difficultySettings.pointFactor -
-          this.mainStore.tries * this.difficultySettings.pointFactor
-        this.mainStore.setSolved(station)
-        if (this.points > 0) {
-          this.mainStore.addScore(this.points)
-          this.pointAnimation = true
-          setTimeout(() => {
-            this.pointAnimation = false
-          }, 2000)
-        }
-      } else {
-        this.mainStore.setWrong(station)
-      }
-    }
-  }
-}
-</script>
-
-<style scoped lang="scss">
-.page {
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.wrapper {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.header {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px;
-  font-size: 2rem;
-  background: var(--background-color);
-
-  .question {
-    display: flex;
-    align-items: center;
-    max-height: 32px;
-    white-space: nowrap;
-
-    .where {
-      margin-right: 8px;
-    }
-
-    .trophy {
-      cursor: pointer;
-    }
-  }
-
-  .header-left,
-  .header-right {
-    display: flex;
-    align-items: center;
-  }
-
-  .header-right {
-    justify-content: flex-end;
-  }
-
-  .score {
-    position: relative;
-    text-align: right;
-    display: flex;
-    align-items: center;
-
-    .score-text {
-      font-size: 1rem;
-      margin-left: 8px;
-    }
-
-    .score-points {
-      pointer-events: none;
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--success-color);
-      opacity: 0;
-
-      &.show {
-        animation: 2s normal ease point-animation;
-      }
-    }
-  }
-
-  .settings {
-    display: flex;
-    margin-left: 16px;
-  }
-
-  i {
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-      color: #999;
-    }
-  }
-}
-
-.progress {
-  background: var(--button-color);
-  height: 10px;
-
-  & > div {
-    transition: width 0.3s ease;
-    height: 100%;
-    background: var(--success-color);
-  }
-}
-
-.map {
-  height: 100%;
-}
-
-.info {
-  pointer-events: none;
-  position: absolute;
-  font-size: 1.5rem;
-  display: flex;
-  margin-left: 16px;
-  padding-right: 8px;
-  align-items: center;
-  white-space: nowrap;
-  background: var(--background-color);
-}
-
-@media screen and (max-width: 767px) {
-  .header {
-    flex-wrap: wrap;
-    row-gap: 12px;
-    font-size: 1.5rem;
-
-    .question {
-      order: -1;
-      width: 100%;
-      max-height: none;
-      flex-wrap: wrap;
-      justify-content: center;
-      white-space: normal;
-      text-align: center;
-      row-gap: 4px;
-    }
-
-    .header-left,
-    .header-right {
-      font-size: 1.25rem;
-    }
-
-    .settings {
-      font-size: 1.5rem;
-    }
-
-    .header-right {
-      .score-text {
-        margin-left: 8px;
-        font-size: 1.25rem;
-      }
-
-      .score-points {
-        left: 8px;
-      }
-    }
-  }
-}
-
-@media screen and (max-width: 576px) {
-  .header {
-    font-size: 1.3rem;
-  }
-}
-</style>

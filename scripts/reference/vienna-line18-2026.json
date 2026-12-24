@@ -1,0 +1,168 @@
+{
+  "route": {
+    "id": "at-vienna:route:18",
+    "name": "18",
+    "mode": "tram",
+    "color": "#c00808",
+    "regionIds": [
+      "at-vienna"
+    ],
+    "stopIds": [
+      "at-vienna:stop:12",
+      "at-vienna:tram-stop:urbanloritzplatz",
+      "at-vienna:stop:13",
+      "at-vienna:tram-stop:mariahilfergürtel",
+      "at-vienna:stop:14",
+      "at-vienna:stop:34",
+      "at-vienna:tram-stop:arbeitergassegürtel",
+      "at-vienna:tram-stop:eichenstraße",
+      "at-vienna:stop:99",
+      "at-vienna:tram-stop:kliebergasse",
+      "at-vienna:tram-stop:blechturmgasse",
+      "at-vienna:stop:90",
+      "at-vienna:stop:100",
+      "at-vienna:tram-stop:fasangasse",
+      "at-vienna:tram-stop:heinrichdrimmelplatz",
+      "at-vienna:tram-stop:wildgansplatz",
+      "at-vienna:stop:2025-16",
+      "at-vienna:tram-stop:viehmarktgasse",
+      "at-vienna:tram-stop:baumgasse",
+      "at-vienna:stop:54",
+      "at-vienna:tram-stop:ludwigkoeßlerplatz",
+      "at-vienna:tram-stop:wasserwiese",
+      "at-vienna:tram-stop:stadionbad",
+      "at-vienna:tram-stop:ernsthappelstadion",
+      "at-vienna:stop:69",
+      "at-vienna:tram-stop:stadionuhandelskai",
+      "at-vienna:tram-stop:drnatterergasse"
+    ],
+    "patterns": [
+      {
+        "direction": "0",
+        "stopIds": [
+          "at-vienna:stop:12",
+          "at-vienna:tram-stop:urbanloritzplatz",
+          "at-vienna:stop:13",
+          "at-vienna:tram-stop:mariahilfergürtel",
+          "at-vienna:stop:14",
+          "at-vienna:stop:34",
+          "at-vienna:tram-stop:arbeitergassegürtel",
+          "at-vienna:tram-stop:eichenstraße",
+          "at-vienna:stop:99",
+          "at-vienna:tram-stop:kliebergasse",
+          "at-vienna:tram-stop:blechturmgasse",
+          "at-vienna:stop:90",
+          "at-vienna:stop:100",
+          "at-vienna:tram-stop:fasangasse",
+          "at-vienna:tram-stop:heinrichdrimmelplatz",
+          "at-vienna:tram-stop:wildgansplatz",
+          "at-vienna:stop:2025-16",
+          "at-vienna:tram-stop:viehmarktgasse",
+          "at-vienna:tram-stop:baumgasse",
+          "at-vienna:stop:54",
+          "at-vienna:tram-stop:ludwigkoeßlerplatz",
+          "at-vienna:tram-stop:wasserwiese",
+          "at-vienna:tram-stop:stadionbad",
+          "at-vienna:tram-stop:ernsthappelstadion",
+          "at-vienna:stop:69",
+          "at-vienna:tram-stop:stadionuhandelskai"
+        ]
+      },
+      {
+        "direction": "1",
+        "stopIds": [
+          "at-vienna:tram-stop:stadionuhandelskai",
+          "at-vienna:tram-stop:drnatterergasse",
+          "at-vienna:stop:69",
+          "at-vienna:tram-stop:ernsthappelstadion",
+          "at-vienna:tram-stop:stadionbad",
+          "at-vienna:tram-stop:wasserwiese",
+          "at-vienna:tram-stop:ludwigkoeßlerplatz",
+          "at-vienna:stop:54",
+          "at-vienna:tram-stop:baumgasse",
+          "at-vienna:tram-stop:viehmarktgasse",
+          "at-vienna:stop:2025-16",
+          "at-vienna:tram-stop:wildgansplatz",
+          "at-vienna:tram-stop:heinrichdrimmelplatz",
+          "at-vienna:tram-stop:fasangasse",
+          "at-vienna:stop:100",
+          "at-vienna:stop:90",
+          "at-vienna:tram-stop:blechturmgasse",
+          "at-vienna:tram-stop:kliebergasse",
+          "at-vienna:stop:99",
+          "at-vienna:tram-stop:eichenstraße",
+          "at-vienna:tram-stop:arbeitergassegürtel",
+          "at-vienna:stop:34",
+          "at-vienna:stop:14",
+          "at-vienna:tram-stop:mariahilfergürtel",
+          "at-vienna:stop:13",
+          "at-vienna:tram-stop:urbanloritzplatz",
+          "at-vienna:stop:12"
+        ]
+      }
+    ],
+    "effectiveFrom": "2026-09-05"
+  },
+  "stops": [
+    {
+      "id": "at-vienna:tram-stop:viehmarktgasse",
+      "name": "Viehmarktgasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:tram-stop:baumgasse",
+      "name": "Baumgasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:tram-stop:ludwigkoeßlerplatz",
+      "name": "Ludwig-Koeßler-Platz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:tram-stop:wasserwiese",
+      "name": "Wasserwiese",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:tram-stop:stadionbad",
+      "name": "Stadionbad",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:tram-stop:ernsthappelstadion",
+      "name": "Ernst-Happel-Stadion",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:tram-stop:stadionuhandelskai",
+      "name": "Stadion U, Handelskai",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:tram-stop:drnatterergasse",
+      "name": "Dr.-Natterer-Gasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    }
+  ],
+  "source": {
+    "effectiveFrom": "2026-09-05",
+    "url": "https://presse.wien.gv.at/presse/2026/08/24/linie-18-ab-5-september-faehrt-die-linie-18-bis-zur-u2-station-stadion"
+  }
+}

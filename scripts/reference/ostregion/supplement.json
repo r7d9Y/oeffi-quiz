@@ -1,0 +1,475 @@
+{
+  "source": {
+    "title": "VOR Bahnnetz Wien – Niederösterreich – Burgenland, Jänner 2026",
+    "url": "https://www.vor.at/fileadmin/CONTENT/Downloads/Plaene/Bahnnetz_Plaene/SCHIENENNETZ_W-N-B_2025_1195x850mm_RZ.pdf",
+    "gtfs": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
+    "gtfsPeriod": "2025-12-14/2026-12-12"
+  },
+  "routes": [
+    {
+      "id": "at-ostregion:route:R56",
+      "name": "R56",
+      "stops": [
+        {
+          "name": "St. Pölten Hauptbahnhof",
+          "point": [
+            770.3533,
+            1226.9577
+          ]
+        },
+        {
+          "name": "St. Pölten Alpenbahnhof-Kaiserwald",
+          "point": [
+            770.3752,
+            1307.1749999999997
+          ]
+        },
+        {
+          "name": "St. Pölten Porschestraße",
+          "point": [
+            770.3752,
+            1366.6156999999998
+          ]
+        },
+        {
+          "name": "Ober-Grafendorf",
+          "point": [
+            716.901,
+            1368.1538999999998
+          ]
+        },
+        {
+          "name": "Klangen",
+          "point": [
+            689.7719,
+            1396.2377999999999
+          ]
+        },
+        {
+          "name": "Weinburg",
+          "point": [
+            681.8023,
+            1420.8222
+          ]
+        },
+        {
+          "name": "Kammerhof",
+          "point": [
+            681.8023,
+            1445.4066999999998
+          ]
+        },
+        {
+          "name": "Hofstetten-Grünau",
+          "point": [
+            681.8023,
+            1469.9913999999999
+          ]
+        },
+        {
+          "name": "Mainburg",
+          "point": [
+            681.8023,
+            1494.5757999999998
+          ]
+        },
+        {
+          "name": "Rabenstein",
+          "point": [
+            681.8023,
+            1519.1602999999998
+          ]
+        },
+        {
+          "name": "Steinklamm",
+          "point": [
+            681.8023,
+            1543.7446999999997
+          ]
+        },
+        {
+          "name": "Steinschal-Tradigist",
+          "point": [
+            681.8023,
+            1568.3289999999997
+          ]
+        },
+        {
+          "name": "Kirchberg an der Pielach",
+          "point": [
+            681.8023,
+            1592.9134
+          ]
+        },
+        {
+          "name": "Schwerbach",
+          "point": [
+            677.8498,
+            1617.2952999999998
+          ]
+        },
+        {
+          "name": "Loich",
+          "point": [
+            661.8991,
+            1637.1172
+          ]
+        },
+        {
+          "name": "Schwarzenbach an der Pielach",
+          "point": [
+            643.1944,
+            1655.8217999999997
+          ]
+        },
+        {
+          "name": "Frankenfels",
+          "point": [
+            624.4898999999999,
+            1674.5262999999998
+          ]
+        },
+        {
+          "name": "Boding",
+          "point": [
+            605.7854,
+            1693.2308999999998
+          ]
+        },
+        {
+          "name": "Laubenbachmühle",
+          "point": [
+            587.0808,
+            1711.9354999999998
+          ]
+        },
+        {
+          "name": "Winterbach",
+          "point": [
+            568.3761,
+            1730.6400999999998
+          ]
+        },
+        {
+          "name": "Puchenstuben",
+          "point": [
+            549.6717,
+            1749.3446
+          ]
+        },
+        {
+          "name": "Gösing",
+          "point": [
+            530.9671,
+            1768.0491999999997
+          ]
+        },
+        {
+          "name": "Annaberg-Reith",
+          "point": [
+            512.2624999999999,
+            1786.7537999999997
+          ]
+        },
+        {
+          "name": "Wienerbruck-Josefsberg",
+          "point": [
+            493.5579,
+            1805.4581999999998
+          ]
+        },
+        {
+          "name": "Erlaufklause",
+          "point": [
+            474.8533,
+            1824.1627999999998
+          ]
+        },
+        {
+          "name": "Mitterbach",
+          "point": [
+            456.1488,
+            1842.8672
+          ]
+        },
+        {
+          "name": "Mariazell",
+          "point": [
+            437.4442,
+            1861.5717999999997
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-ostregion:route:R59",
+      "name": "R59",
+      "stops": [
+        {
+          "name": "Waidhofen/Ybbs Bahnhof",
+          "point": [
+            367.23290000000003,
+            1541.5143999999998
+          ]
+        },
+        {
+          "name": "Waidhofen/Ybbs Kupferschmiedgasse",
+          "point": [
+            387.3029,
+            1573.733
+          ]
+        },
+        {
+          "name": "Waidhofen/Ybbs Schillerpark",
+          "point": [
+            387.3029,
+            1600.9632
+          ]
+        },
+        {
+          "name": "Waidhofen/Ybbs Lokalbahn",
+          "point": [
+            387.3029,
+            1628.1934999999999
+          ]
+        },
+        {
+          "name": "Waidhofen/Ybbs Vogelsang",
+          "point": [
+            387.3029,
+            1655.4236999999998
+          ]
+        },
+        {
+          "name": "Waidhofen/Ybbs Pestalozzistraße",
+          "point": [
+            387.3029,
+            1682.6559999999997
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-vienna:route:REX3",
+      "name": "REX3",
+      "stops": [
+        {
+          "name": "Unterretzbach",
+          "point": [
+            1396.9618,
+            383.4933999999996
+          ]
+        },
+        {
+          "name": "Šatov, železniční stanice",
+          "point": [
+            1396.9618,
+            357.4933999999996
+          ]
+        },
+        {
+          "name": "Znojmo Nový Šaldorf",
+          "point": [
+            1396.9618,
+            331.4933999999996
+          ]
+        },
+        {
+          "name": "Znojmo",
+          "point": [
+            1396.9618,
+            305.4933999999996
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-vienna:route:REX8",
+      "name": "REX8",
+      "stops": [
+        {
+          "name": "Marchegg",
+          "point": [
+            2440.9778,
+            1245.0259
+          ]
+        },
+        {
+          "name": "Devínska Nová Ves",
+          "point": [
+            2510.9778,
+            1267.0259
+          ]
+        },
+        {
+          "name": "Bratislava hlavná stanica",
+          "point": [
+            2585.9778,
+            1267.0259
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-ostregion:route:REX-Jennersdorf",
+      "name": "REX",
+      "stops": [
+        {
+          "name": "Fehring",
+          "point": [
+            1830,
+            2050
+          ]
+        },
+        {
+          "name": "Jennersdorf",
+          "point": [
+            1900,
+            2050
+          ]
+        },
+        {
+          "name": "Mogersdorf",
+          "point": [
+            1970,
+            2050
+          ]
+        },
+        {
+          "name": "Szentgotthárd",
+          "point": [
+            2040,
+            2050
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-ostregion:route:R-Jennersdorf",
+      "name": "R",
+      "stops": [
+        {
+          "name": "Fehring",
+          "point": [
+            1830,
+            2050
+          ]
+        },
+        {
+          "name": "Jennersdorf",
+          "point": [
+            1900,
+            2050
+          ]
+        },
+        {
+          "name": "Mogersdorf",
+          "point": [
+            1970,
+            2050
+          ]
+        },
+        {
+          "name": "Szentgotthárd",
+          "point": [
+            2040,
+            2050
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-vienna:route:R8",
+      "name": "R8",
+      "stops": [
+        {
+          "name": "Marchegg",
+          "point": [
+            2440.9778,
+            1245.0259
+          ]
+        },
+        {
+          "name": "Devínska Nová Ves",
+          "point": [
+            2510.9778,
+            1267.0259
+          ]
+        },
+        {
+          "name": "Bratislava Nové Mesto",
+          "point": [
+            2630.9778,
+            1332.0259
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-vienna:route:REX41",
+      "name": "REX41",
+      "stops": [
+        {
+          "name": "Gmünd",
+          "point": [
+            317.8986,
+            592.8738999999999
+          ]
+        },
+        {
+          "name": "České Velenice",
+          "point": [
+            247.8986,
+            627.8738999999999
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-vienna:route:R41",
+      "name": "R41",
+      "stops": [
+        {
+          "name": "Gmünd",
+          "point": [
+            317.8986,
+            592.8738999999999
+          ]
+        },
+        {
+          "name": "České Velenice",
+          "point": [
+            247.8986,
+            627.8738999999999
+          ]
+        }
+      ]
+    }
+  ],
+  "badnerAnchors": {
+    "at-vienna:tram-stop:vösendorfsiebenhirten": [
+      1491.6866,
+      1554.7138
+    ],
+    "at-vienna:tram-stop:vösendorfshoppingcitysüd": [
+      1461.4795,
+      1585.9816999999998
+    ],
+    "at-vienna:tram-stop:wienerneudorf": [
+      1446.8036,
+      1600.6659
+    ],
+    "at-vienna:tram-stop:guntramsdorflokalbahn": [
+      1417.5174,
+      1629.9629
+    ],
+    "at-vienna:tram-stop:traiskirchenlokalbahn": [
+      1376.9985,
+      1670.4975
+    ],
+    "at-vienna:tram-stop:badenjosefsplatz": [
+      1217.523,
+      1682.9691999999998
+    ]
+  }
+}

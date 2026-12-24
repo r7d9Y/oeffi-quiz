@@ -1,0 +1,3565 @@
+{
+  "schemaVersion": 1,
+  "id": "at-vienna",
+  "name": "Wien",
+  "description": "Schnellverbindungen nach dem 2025 veröffentlichten Wiener Plan, ergänzt um Lina-Loos-Platz (2026)",
+  "dataNote": "Referenzplan: Dezember 2024 (Ausgabe 2025); Lina-Loos-Platz als aktuelle Ergänzung seit Jänner 2026. Kein aktueller Fahrplan.",
+  "source": {
+    "title": "Wiener Linien Schnellverbindungsplan – Dezember 2024",
+    "url": "https://www.wien.info/resource/blob/379792/38f484f6d8bbfa0daace24cecd4b8065/plan-zum-download-en-data.pdf",
+    "sha256": "261af82f2935907c4dca96781d660baba77f204d0306cbc1806c6b8e972650e1",
+    "scope": "Alle im Referenzplan eingezeichneten U- und S-Bahn-Haltestellen. Fernziele ohne Stationssymbol sowie Badner Bahn und CAT sind keine zusätzlichen Quizstationen."
+  },
+  "regions": [
+    {
+      "id": "at-vienna",
+      "name": "Wien"
+    },
+    {
+      "id": "at-surroundings",
+      "name": "Umland im Plan"
+    }
+  ],
+  "stops": [
+    {
+      "id": "at-vienna:stop:2025-0",
+      "name": "Liesing",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-1",
+      "name": "Weidlingau",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-2",
+      "name": "Hadersdorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-3",
+      "name": "Wolf in der Au",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-4",
+      "name": "Purkersdorf-Sanatorium",
+      "regionIds": [
+        "at-surroundings"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-5",
+      "name": "Speising",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-6",
+      "name": "Hetzendorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-7",
+      "name": "Atzgersdorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-8",
+      "name": "Blumental",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-9",
+      "name": "Grillgasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-10",
+      "name": "Kledering",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-11",
+      "name": "Mannswörth",
+      "regionIds": [
+        "at-surroundings"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-12",
+      "name": "Schwechat",
+      "regionIds": [
+        "at-surroundings"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-13",
+      "name": "Kaiserebersdorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-14",
+      "name": "Zentralfriedhof",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-15",
+      "name": "Geiselbergstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-16",
+      "name": "St. Marx (Vienna Biocenter)",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-17",
+      "name": "Haidestraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-18",
+      "name": "Praterkai",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-19",
+      "name": "Erzherzog-Karl-Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-20",
+      "name": "Hirschstetten",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-21",
+      "name": "Süßenbrunn",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-22",
+      "name": "Gerasdorf",
+      "regionIds": [
+        "at-vienna",
+        "at-surroundings"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-23",
+      "name": "Siemensstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-24",
+      "name": "Nußdorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-25",
+      "name": "Franz-Josefs-Bahnhof",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-26",
+      "name": "Brünner Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-27",
+      "name": "Jedlersdorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-28",
+      "name": "Strebersdorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:105",
+      "name": "Hernals",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:108",
+      "name": "Oberdöbling",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:107",
+      "name": "Krottenbachstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:106",
+      "name": "Gersthof",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:87",
+      "name": "Vorgartenstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:86",
+      "name": "Donauinsel",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:85",
+      "name": "Kaisermühlen-VIC",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:84",
+      "name": "Alte Donau",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:83",
+      "name": "Kagran",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:82",
+      "name": "Kagraner Platz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:81",
+      "name": "Rennbahnweg",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:80",
+      "name": "Aderklaaer Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:79",
+      "name": "Großfeldsiedlung",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:71",
+      "name": "Messe Prater",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:70",
+      "name": "Krieau",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:69",
+      "name": "Stadion",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:68",
+      "name": "Donaumarina",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:67",
+      "name": "Donaustadtbrücke",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:65",
+      "name": "Hardeggasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:64",
+      "name": "Donauspital",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:63",
+      "name": "Aspernstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:62",
+      "name": "Hausfeldstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:60",
+      "name": "Seestadt",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:88",
+      "name": "Nestroyplatz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:73",
+      "name": "Taborstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:51",
+      "name": "Stubentor",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:52",
+      "name": "Rochusgasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:53",
+      "name": "Kardinal-Nagl-Platz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:54",
+      "name": "Schlachthausgasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:55",
+      "name": "Erdberg",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:56",
+      "name": "Gasometer",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:57",
+      "name": "Zippererstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:58",
+      "name": "Enkplatz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:30",
+      "name": "Stadtpark",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:49",
+      "name": "Herrengasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:48",
+      "name": "Neubaugasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:47",
+      "name": "Zieglergasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:77",
+      "name": "Museumsquartier",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:1",
+      "name": "Neue Donau",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:3",
+      "name": "Dresdner Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:4",
+      "name": "Jägerstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:25",
+      "name": "Friedensbrücke",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:26",
+      "name": "Roßauer Lände",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:6",
+      "name": "Nußdorfer Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:7",
+      "name": "Währinger Straße Volksoper",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:8",
+      "name": "Michelbeuern-AKH",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:9",
+      "name": "Alser Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:10",
+      "name": "Josefstädter Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:11",
+      "name": "Thaliastraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:12",
+      "name": "Burggasse Stadthalle",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:46",
+      "name": "Schweglerstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:45",
+      "name": "Johnstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:44",
+      "name": "Hütteldorfer Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:43",
+      "name": "Kendlerstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:32",
+      "name": "Kettenbrückengasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:33",
+      "name": "Pilgramgasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:34",
+      "name": "Margaretengürtel",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:35",
+      "name": "Meidling Hauptstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:36",
+      "name": "Schönbrunn",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:37",
+      "name": "Hietzing",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:38",
+      "name": "Braunschweiggasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:39",
+      "name": "Unter St. Veit",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:40",
+      "name": "Ober St. Veit",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:23",
+      "name": "Siebenhirten",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:22",
+      "name": "Perfektastraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:21",
+      "name": "Erlaaer Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:20",
+      "name": "Alterlaa",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:19",
+      "name": "Am Schöpfwerk",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:18",
+      "name": "Tscherttegasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:16",
+      "name": "Niederhofstraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:89",
+      "name": "Taubstummengasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:91",
+      "name": "Keplerplatz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:92",
+      "name": "Reumannplatz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:93",
+      "name": "Troststraße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:94",
+      "name": "Altes Landgut",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:95",
+      "name": "Alaudagasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:96",
+      "name": "Neulaa",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:97",
+      "name": "Oberlaa",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:14",
+      "name": "Gumpendorfer Straße",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:74",
+      "name": "Schottentor",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:75",
+      "name": "Rathaus",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:104",
+      "name": "Breitensee",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:102",
+      "name": "Traisengasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:100",
+      "name": "Quartier Belvedere",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:42",
+      "name": "Ottakring",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:24",
+      "name": "Heiligenstadt",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:5",
+      "name": "Spittelau",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:27",
+      "name": "Schottenring",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:78",
+      "name": "Leopoldau",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:66",
+      "name": "Stadlau",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:59",
+      "name": "Simmering",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:76",
+      "name": "Volkstheater",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:15",
+      "name": "Längenfeldgasse",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:28",
+      "name": "Schwedenplatz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2",
+      "name": "Handelskai",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:41",
+      "name": "Hütteldorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:17",
+      "name": "Bahnhof Meidling",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:13",
+      "name": "Westbahnhof",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:29",
+      "name": "Landstraße (Wien Mitte)",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:72",
+      "name": "Praterstern",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:61",
+      "name": "Aspern Nord",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:31",
+      "name": "Karlsplatz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:103",
+      "name": "Penzing",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:2025-139",
+      "name": "Flughafen Wien",
+      "regionIds": [
+        "at-surroundings"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:0",
+      "name": "Floridsdorf",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:99",
+      "name": "Matzleinsdorfer Platz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:90",
+      "name": "Südtiroler Platz Hauptbahnhof",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:101",
+      "name": "Rennweg",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:50",
+      "name": "Stephansplatz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    },
+    {
+      "id": "at-vienna:stop:lina-loos-platz",
+      "name": "Lina-Loos-Platz",
+      "regionIds": [
+        "at-vienna"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "at-vienna:route:U1",
+      "name": "U1",
+      "mode": "metro",
+      "color": "#ed1c24",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:78",
+        "at-vienna:stop:79",
+        "at-vienna:stop:80",
+        "at-vienna:stop:81",
+        "at-vienna:stop:82",
+        "at-vienna:stop:83",
+        "at-vienna:stop:84",
+        "at-vienna:stop:85",
+        "at-vienna:stop:86",
+        "at-vienna:stop:87",
+        "at-vienna:stop:72",
+        "at-vienna:stop:88",
+        "at-vienna:stop:28",
+        "at-vienna:stop:50",
+        "at-vienna:stop:31",
+        "at-vienna:stop:89",
+        "at-vienna:stop:90",
+        "at-vienna:stop:91",
+        "at-vienna:stop:92",
+        "at-vienna:stop:93",
+        "at-vienna:stop:94",
+        "at-vienna:stop:95",
+        "at-vienna:stop:96",
+        "at-vienna:stop:97"
+      ]
+    },
+    {
+      "id": "at-vienna:route:U2",
+      "name": "U2",
+      "mode": "metro",
+      "color": "#a855b5",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:60",
+        "at-vienna:stop:61",
+        "at-vienna:stop:62",
+        "at-vienna:stop:lina-loos-platz",
+        "at-vienna:stop:63",
+        "at-vienna:stop:64",
+        "at-vienna:stop:65",
+        "at-vienna:stop:66",
+        "at-vienna:stop:67",
+        "at-vienna:stop:68",
+        "at-vienna:stop:69",
+        "at-vienna:stop:70",
+        "at-vienna:stop:71",
+        "at-vienna:stop:72",
+        "at-vienna:stop:73",
+        "at-vienna:stop:27",
+        "at-vienna:stop:74",
+        "at-vienna:stop:75",
+        "at-vienna:stop:76",
+        "at-vienna:stop:77",
+        "at-vienna:stop:31"
+      ]
+    },
+    {
+      "id": "at-vienna:route:U3",
+      "name": "U3",
+      "mode": "metro",
+      "color": "#f47c13",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:42",
+        "at-vienna:stop:43",
+        "at-vienna:stop:44",
+        "at-vienna:stop:45",
+        "at-vienna:stop:46",
+        "at-vienna:stop:13",
+        "at-vienna:stop:47",
+        "at-vienna:stop:48",
+        "at-vienna:stop:76",
+        "at-vienna:stop:49",
+        "at-vienna:stop:50",
+        "at-vienna:stop:51",
+        "at-vienna:stop:29",
+        "at-vienna:stop:52",
+        "at-vienna:stop:53",
+        "at-vienna:stop:54",
+        "at-vienna:stop:55",
+        "at-vienna:stop:56",
+        "at-vienna:stop:57",
+        "at-vienna:stop:58",
+        "at-vienna:stop:59"
+      ]
+    },
+    {
+      "id": "at-vienna:route:U4",
+      "name": "U4",
+      "mode": "metro",
+      "color": "#009e62",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:24",
+        "at-vienna:stop:5",
+        "at-vienna:stop:25",
+        "at-vienna:stop:26",
+        "at-vienna:stop:27",
+        "at-vienna:stop:28",
+        "at-vienna:stop:29",
+        "at-vienna:stop:30",
+        "at-vienna:stop:31",
+        "at-vienna:stop:32",
+        "at-vienna:stop:33",
+        "at-vienna:stop:34",
+        "at-vienna:stop:15",
+        "at-vienna:stop:35",
+        "at-vienna:stop:36",
+        "at-vienna:stop:37",
+        "at-vienna:stop:38",
+        "at-vienna:stop:39",
+        "at-vienna:stop:40",
+        "at-vienna:stop:41"
+      ]
+    },
+    {
+      "id": "at-vienna:route:U6",
+      "name": "U6",
+      "mode": "metro",
+      "color": "#98662f",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:0",
+        "at-vienna:stop:1",
+        "at-vienna:stop:2",
+        "at-vienna:stop:3",
+        "at-vienna:stop:4",
+        "at-vienna:stop:5",
+        "at-vienna:stop:6",
+        "at-vienna:stop:7",
+        "at-vienna:stop:8",
+        "at-vienna:stop:9",
+        "at-vienna:stop:10",
+        "at-vienna:stop:11",
+        "at-vienna:stop:12",
+        "at-vienna:stop:13",
+        "at-vienna:stop:14",
+        "at-vienna:stop:15",
+        "at-vienna:stop:16",
+        "at-vienna:stop:17",
+        "at-vienna:stop:18",
+        "at-vienna:stop:19",
+        "at-vienna:stop:20",
+        "at-vienna:stop:21",
+        "at-vienna:stop:22",
+        "at-vienna:stop:23"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S1",
+      "name": "S1",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:2025-0",
+        "at-vienna:stop:2025-7",
+        "at-vienna:stop:2025-6",
+        "at-vienna:stop:17",
+        "at-vienna:stop:99",
+        "at-vienna:stop:90",
+        "at-vienna:stop:100",
+        "at-vienna:stop:101",
+        "at-vienna:stop:29",
+        "at-vienna:stop:72",
+        "at-vienna:stop:102",
+        "at-vienna:stop:2",
+        "at-vienna:stop:0",
+        "at-vienna:stop:2025-23",
+        "at-vienna:stop:78",
+        "at-vienna:stop:2025-21"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S2",
+      "name": "S2",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-surroundings",
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:2025-0",
+        "at-vienna:stop:2025-7",
+        "at-vienna:stop:2025-6",
+        "at-vienna:stop:17",
+        "at-vienna:stop:99",
+        "at-vienna:stop:90",
+        "at-vienna:stop:100",
+        "at-vienna:stop:101",
+        "at-vienna:stop:29",
+        "at-vienna:stop:72",
+        "at-vienna:stop:102",
+        "at-vienna:stop:2",
+        "at-vienna:stop:0",
+        "at-vienna:stop:2025-23",
+        "at-vienna:stop:78",
+        "at-vienna:stop:2025-22"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S3",
+      "name": "S3",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:2025-0",
+        "at-vienna:stop:2025-7",
+        "at-vienna:stop:2025-6",
+        "at-vienna:stop:17",
+        "at-vienna:stop:99",
+        "at-vienna:stop:90",
+        "at-vienna:stop:100",
+        "at-vienna:stop:101",
+        "at-vienna:stop:29",
+        "at-vienna:stop:72",
+        "at-vienna:stop:102",
+        "at-vienna:stop:2",
+        "at-vienna:stop:0",
+        "at-vienna:stop:2025-26",
+        "at-vienna:stop:2025-27",
+        "at-vienna:stop:2025-28"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S4",
+      "name": "S4",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:2025-0",
+        "at-vienna:stop:2025-7",
+        "at-vienna:stop:2025-6",
+        "at-vienna:stop:17",
+        "at-vienna:stop:99",
+        "at-vienna:stop:90",
+        "at-vienna:stop:100",
+        "at-vienna:stop:101",
+        "at-vienna:stop:29",
+        "at-vienna:stop:72",
+        "at-vienna:stop:102",
+        "at-vienna:stop:2",
+        "at-vienna:stop:0",
+        "at-vienna:stop:2025-26",
+        "at-vienna:stop:2025-27",
+        "at-vienna:stop:2025-28"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S7",
+      "name": "S7",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-surroundings",
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:0",
+        "at-vienna:stop:2",
+        "at-vienna:stop:102",
+        "at-vienna:stop:72",
+        "at-vienna:stop:29",
+        "at-vienna:stop:101",
+        "at-vienna:stop:2025-16",
+        "at-vienna:stop:2025-15",
+        "at-vienna:stop:2025-14",
+        "at-vienna:stop:2025-13",
+        "at-vienna:stop:2025-12",
+        "at-vienna:stop:2025-11",
+        "at-vienna:stop:2025-139"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S40",
+      "name": "S40",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:2025-25",
+        "at-vienna:stop:5",
+        "at-vienna:stop:24",
+        "at-vienna:stop:2025-24"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S45",
+      "name": "S45",
+      "mode": "rail",
+      "color": "#a8c922",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:41",
+        "at-vienna:stop:103",
+        "at-vienna:stop:104",
+        "at-vienna:stop:42",
+        "at-vienna:stop:105",
+        "at-vienna:stop:106",
+        "at-vienna:stop:107",
+        "at-vienna:stop:108",
+        "at-vienna:stop:24",
+        "at-vienna:stop:2"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S50",
+      "name": "S50",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-surroundings",
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:13",
+        "at-vienna:stop:103",
+        "at-vienna:stop:41",
+        "at-vienna:stop:2025-3",
+        "at-vienna:stop:2025-2",
+        "at-vienna:stop:2025-1",
+        "at-vienna:stop:2025-4"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S60",
+      "name": "S60",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:2025-8",
+        "at-vienna:stop:17",
+        "at-vienna:stop:90",
+        "at-vienna:stop:2025-9",
+        "at-vienna:stop:2025-10"
+      ]
+    },
+    {
+      "id": "at-vienna:route:S80",
+      "name": "S80",
+      "mode": "rail",
+      "color": "#00aeef",
+      "regionIds": [
+        "at-vienna"
+      ],
+      "stopIds": [
+        "at-vienna:stop:41",
+        "at-vienna:stop:2025-5",
+        "at-vienna:stop:17",
+        "at-vienna:stop:99",
+        "at-vienna:stop:90",
+        "at-vienna:stop:59",
+        "at-vienna:stop:2025-17",
+        "at-vienna:stop:2025-18",
+        "at-vienna:stop:66",
+        "at-vienna:stop:2025-19",
+        "at-vienna:stop:2025-20",
+        "at-vienna:stop:61"
+      ]
+    }
+  ],
+  "map": {
+    "viewBox": [
+      90,
+      310,
+      2500,
+      1935
+    ],
+    "positions": {
+      "at-vienna:stop:2025-0": {
+        "x": 270.111,
+        "y": 2141.279
+      },
+      "at-vienna:stop:2025-1": {
+        "x": 264.769,
+        "y": 1467.572
+      },
+      "at-vienna:stop:2025-2": {
+        "x": 311.708,
+        "y": 1467.572
+      },
+      "at-vienna:stop:2025-3": {
+        "x": 358.647,
+        "y": 1467.572
+      },
+      "at-vienna:stop:2025-4": {
+        "x": 217.829,
+        "y": 1467.572
+      },
+      "at-vienna:stop:2025-5": {
+        "x": 628.06,
+        "y": 1695.166
+      },
+      "at-vienna:stop:2025-6": {
+        "x": 528.402,
+        "y": 1883.227
+      },
+      "at-vienna:stop:2025-7": {
+        "x": 399.257,
+        "y": 2012.253
+      },
+      "at-vienna:stop:2025-8": {
+        "x": 1172.339,
+        "y": 2141.81
+      },
+      "at-vienna:stop:2025-9": {
+        "x": 1682.477,
+        "y": 1974.662
+      },
+      "at-vienna:stop:2025-10": {
+        "x": 1850.22,
+        "y": 2141.602
+      },
+      "at-vienna:stop:2025-11": {
+        "x": 1962.598,
+        "y": 2080.913
+      },
+      "at-vienna:stop:2025-12": {
+        "x": 1915.696,
+        "y": 2034.296
+      },
+      "at-vienna:stop:2025-13": {
+        "x": 1855.216,
+        "y": 1974.662
+      },
+      "at-vienna:stop:2025-14": {
+        "x": 1792.443,
+        "y": 1911.614
+      },
+      "at-vienna:stop:2025-15": {
+        "x": 1605.095,
+        "y": 1724.573
+      },
+      "at-vienna:stop:2025-16": {
+        "x": 1560.067,
+        "y": 1679.473
+      },
+      "at-vienna:stop:2025-17": {
+        "x": 1928.655,
+        "y": 1637.487
+      },
+      "at-vienna:stop:2025-18": {
+        "x": 2068.276,
+        "y": 1497.753
+      },
+      "at-vienna:stop:2025-19": {
+        "x": 2110.711,
+        "y": 990.447
+      },
+      "at-vienna:stop:2025-20": {
+        "x": 2268.551,
+        "y": 990.447
+      },
+      "at-vienna:stop:2025-21": {
+        "x": 2270.105,
+        "y": 560.261
+      },
+      "at-vienna:stop:2025-22": {
+        "x": 2159.172,
+        "y": 428.901
+      },
+      "at-vienna:stop:2025-23": {
+        "x": 1737.47,
+        "y": 560.261
+      },
+      "at-vienna:stop:2025-24": {
+        "x": 1022.312,
+        "y": 479.251
+      },
+      "at-vienna:stop:2025-25": {
+        "x": 1105.554,
+        "y": 951.306
+      },
+      "at-vienna:stop:2025-26": {
+        "x": 1451.327,
+        "y": 479.251
+      },
+      "at-vienna:stop:2025-27": {
+        "x": 1400.874,
+        "y": 428.901
+      },
+      "at-vienna:stop:2025-28": {
+        "x": 1350.422,
+        "y": 378.552
+      },
+      "at-vienna:stop:105": {
+        "x": 653.565,
+        "y": 967.254
+      },
+      "at-vienna:stop:108": {
+        "x": 892.792,
+        "y": 728.898
+      },
+      "at-vienna:stop:107": {
+        "x": 813.05,
+        "y": 808.35
+      },
+      "at-vienna:stop:106": {
+        "x": 733.308,
+        "y": 887.802
+      },
+      "at-vienna:stop:87": {
+        "x": 1598.811,
+        "y": 999.827
+      },
+      "at-vienna:stop:86": {
+        "x": 1659.228,
+        "y": 939.413
+      },
+      "at-vienna:stop:85": {
+        "x": 1703.84,
+        "y": 894.447
+      },
+      "at-vienna:stop:84": {
+        "x": 1748.451,
+        "y": 849.481
+      },
+      "at-vienna:stop:83": {
+        "x": 1793.061,
+        "y": 804.515
+      },
+      "at-vienna:stop:82": {
+        "x": 1837.673,
+        "y": 759.549
+      },
+      "at-vienna:stop:81": {
+        "x": 1882.284,
+        "y": 714.584
+      },
+      "at-vienna:stop:80": {
+        "x": 1926.895,
+        "y": 669.617
+      },
+      "at-vienna:stop:79": {
+        "x": 1971.506,
+        "y": 624.651
+      },
+      "at-vienna:stop:71": {
+        "x": 1661.336,
+        "y": 1105.117
+      },
+      "at-vienna:stop:70": {
+        "x": 1739.789,
+        "y": 1183.609
+      },
+      "at-vienna:stop:69": {
+        "x": 1818.242,
+        "y": 1262.103
+      },
+      "at-vienna:stop:68": {
+        "x": 1935.469,
+        "y": 1339.957
+      },
+      "at-vienna:stop:67": {
+        "x": 2029.681,
+        "y": 1246.213
+      },
+      "at-vienna:stop:65": {
+        "x": 2149.07,
+        "y": 1148.784
+      },
+      "at-vienna:stop:64": {
+        "x": 2219.594,
+        "y": 1147.732
+      },
+      "at-vienna:stop:63": {
+        "x": 2284.349,
+        "y": 1098.416
+      },
+      "at-vienna:stop:62": {
+        "x": 2333.423,
+        "y": 1050.232
+      },
+      "at-vienna:stop:60": {
+        "x": 2461.337,
+        "y": 1147.94
+      },
+      "at-vienna:stop:88": {
+        "x": 1485.448,
+        "y": 1113.281
+      },
+      "at-vienna:stop:73": {
+        "x": 1431.39,
+        "y": 1060.442
+      },
+      "at-vienna:stop:51": {
+        "x": 1389.894,
+        "y": 1330.729
+      },
+      "at-vienna:stop:52": {
+        "x": 1611.184,
+        "y": 1385.047
+      },
+      "at-vienna:stop:53": {
+        "x": 1643.944,
+        "y": 1418.518
+      },
+      "at-vienna:stop:54": {
+        "x": 1678.947,
+        "y": 1452.838
+      },
+      "at-vienna:stop:55": {
+        "x": 1716.362,
+        "y": 1490.238
+      },
+      "at-vienna:stop:56": {
+        "x": 1753.162,
+        "y": 1526.805
+      },
+      "at-vienna:stop:57": {
+        "x": 1787.712,
+        "y": 1584.001
+      },
+      "at-vienna:stop:58": {
+        "x": 1788.05,
+        "y": 1659.374
+      },
+      "at-vienna:stop:30": {
+        "x": 1439.631,
+        "y": 1482.975
+      },
+      "at-vienna:stop:49": {
+        "x": 1205.357,
+        "y": 1330.645
+      },
+      "at-vienna:stop:48": {
+        "x": 1033.284,
+        "y": 1330.645
+      },
+      "at-vienna:stop:47": {
+        "x": 967.93,
+        "y": 1330.634
+      },
+      "at-vienna:stop:77": {
+        "x": 1152.57,
+        "y": 1452.473
+      },
+      "at-vienna:stop:1": {
+        "x": 1431.09,
+        "y": 644.644
+      },
+      "at-vienna:stop:3": {
+        "x": 1248.172,
+        "y": 822.761
+      },
+      "at-vienna:stop:4": {
+        "x": 1208.701,
+        "y": 823.663
+      },
+      "at-vienna:stop:25": {
+        "x": 1176.39,
+        "y": 914.757
+      },
+      "at-vienna:stop:26": {
+        "x": 1242.076,
+        "y": 980.417
+      },
+      "at-vienna:stop:6": {
+        "x": 1065.246,
+        "y": 866.316
+      },
+      "at-vienna:stop:7": {
+        "x": 1012.457,
+        "y": 918.987
+      },
+      "at-vienna:stop:8": {
+        "x": 963.343,
+        "y": 968.188
+      },
+      "at-vienna:stop:9": {
+        "x": 918.365,
+        "y": 1013.262
+      },
+      "at-vienna:stop:10": {
+        "x": 893.114,
+        "y": 1087.176
+      },
+      "at-vienna:stop:11": {
+        "x": 893.114,
+        "y": 1153.224
+      },
+      "at-vienna:stop:12": {
+        "x": 893.125,
+        "y": 1219.919
+      },
+      "at-vienna:stop:46": {
+        "x": 838.171,
+        "y": 1279.779
+      },
+      "at-vienna:stop:45": {
+        "x": 790.01,
+        "y": 1231.683
+      },
+      "at-vienna:stop:44": {
+        "x": 742.199,
+        "y": 1183.586
+      },
+      "at-vienna:stop:43": {
+        "x": 693.652,
+        "y": 1135.49
+      },
+      "at-vienna:stop:32": {
+        "x": 1177.434,
+        "y": 1531.45
+      },
+      "at-vienna:stop:33": {
+        "x": 1077.85,
+        "y": 1531.45
+      },
+      "at-vienna:stop:34": {
+        "x": 981.393,
+        "y": 1531.45
+      },
+      "at-vienna:stop:35": {
+        "x": 831.187,
+        "y": 1531.669
+      },
+      "at-vienna:stop:36": {
+        "x": 773.467,
+        "y": 1531.45
+      },
+      "at-vienna:stop:37": {
+        "x": 715.747,
+        "y": 1531.45
+      },
+      "at-vienna:stop:38": {
+        "x": 658.027,
+        "y": 1531.45
+      },
+      "at-vienna:stop:39": {
+        "x": 600.307,
+        "y": 1531.45
+      },
+      "at-vienna:stop:40": {
+        "x": 542.587,
+        "y": 1531.45
+      },
+      "at-vienna:stop:23": {
+        "x": 552.317,
+        "y": 2141.759
+      },
+      "at-vienna:stop:22": {
+        "x": 603.824,
+        "y": 2090.053
+      },
+      "at-vienna:stop:21": {
+        "x": 655.331,
+        "y": 2038.346
+      },
+      "at-vienna:stop:20": {
+        "x": 706.839,
+        "y": 1986.64
+      },
+      "at-vienna:stop:19": {
+        "x": 758.346,
+        "y": 1934.934
+      },
+      "at-vienna:stop:18": {
+        "x": 809.853,
+        "y": 1883.227
+      },
+      "at-vienna:stop:16": {
+        "x": 893.105,
+        "y": 1634.741
+      },
+      "at-vienna:stop:89": {
+        "x": 1296.46,
+        "y": 1644.081
+      },
+      "at-vienna:stop:91": {
+        "x": 1296.46,
+        "y": 1872.595
+      },
+      "at-vienna:stop:92": {
+        "x": 1317.306,
+        "y": 1932.878
+      },
+      "at-vienna:stop:93": {
+        "x": 1359.081,
+        "y": 1974.663
+      },
+      "at-vienna:stop:94": {
+        "x": 1400.855,
+        "y": 2016.448
+      },
+      "at-vienna:stop:95": {
+        "x": 1442.629,
+        "y": 2058.232
+      },
+      "at-vienna:stop:96": {
+        "x": 1484.403,
+        "y": 2100.017
+      },
+      "at-vienna:stop:97": {
+        "x": 1526.177,
+        "y": 2141.802
+      },
+      "at-vienna:stop:14": {
+        "x": 893.125,
+        "y": 1435.724
+      },
+      "at-vienna:stop:74": {
+        "x": 1226.559,
+        "y": 1136.386
+      },
+      "at-vienna:stop:75": {
+        "x": 1152.57,
+        "y": 1210.842
+      },
+      "at-vienna:stop:104": {
+        "x": 631.659,
+        "y": 1210.526
+      },
+      "at-vienna:stop:102": {
+        "x": 1399.812,
+        "y": 902.362
+      },
+      "at-vienna:stop:100": {
+        "x": 1431.179,
+        "y": 1707.686
+      },
+      "at-vienna:stop:42": {
+        "x": 631.659,
+        "y": 1084.178
+      },
+      "at-vienna:stop:24": {
+        "x": 1122.837,
+        "y": 707.777
+      },
+      "at-vienna:stop:5": {
+        "x": 1122.837,
+        "y": 823.663
+      },
+      "at-vienna:stop:27": {
+        "x": 1319.357,
+        "y": 1061.044
+      },
+      "at-vienna:stop:78": {
+        "x": 2029.33,
+        "y": 564.398
+      },
+      "at-vienna:stop:66": {
+        "x": 2088.979,
+        "y": 1187.111
+      },
+      "at-vienna:stop:59": {
+        "x": 1788.222,
+        "y": 1769.191
+      },
+      "at-vienna:stop:76": {
+        "x": 1103.798,
+        "y": 1330.645
+      },
+      "at-vienna:stop:15": {
+        "x": 893.159,
+        "y": 1531.45
+      },
+      "at-vienna:stop:28": {
+        "x": 1430.208,
+        "y": 1168.484
+      },
+      "at-vienna:stop:2": {
+        "x": 1323.657,
+        "y": 753.378
+      },
+      "at-vienna:stop:41": {
+        "x": 480.615,
+        "y": 1488.773
+      },
+      "at-vienna:stop:17": {
+        "x": 892.665,
+        "y": 1765.984
+      },
+      "at-vienna:stop:13": {
+        "x": 893.159,
+        "y": 1337.765
+      },
+      "at-vienna:stop:29": {
+        "x": 1521.511,
+        "y": 1330.77
+      },
+      "at-vienna:stop:72": {
+        "x": 1537.582,
+        "y": 1053.803
+      },
+      "at-vienna:stop:61": {
+        "x": 2425.68,
+        "y": 1015.544
+      },
+      "at-vienna:stop:31": {
+        "x": 1296.46,
+        "y": 1519.543
+      },
+      "at-vienna:stop:103": {
+        "x": 619.99,
+        "y": 1363.343
+      },
+      "at-vienna:stop:2025-139": {
+        "x": 1999.203,
+        "y": 2141.784
+      },
+      "at-vienna:stop:0": {
+        "x": 1449.697,
+        "y": 601.675
+      },
+      "at-vienna:stop:99": {
+        "x": 1053.176,
+        "y": 1751.603
+      },
+      "at-vienna:stop:90": {
+        "x": 1296.535,
+        "y": 1772.724
+      },
+      "at-vienna:stop:101": {
+        "x": 1536.976,
+        "y": 1600.546
+      },
+      "at-vienna:stop:50": {
+        "x": 1296.5,
+        "y": 1330.7
+      },
+      "at-vienna:stop:lina-loos-platz": {
+        "x": 2308.886,
+        "y": 1074.324
+      }
+    },
+    "stationShapes": {
+      "at-vienna:stop:2025-0": {
+        "path": "M277.198,2141.279 C277.198,2145.193 274.025,2148.366 270.111,2148.366 C266.198,2148.366 263.025,2145.193 263.025,2141.279 C263.025,2137.365 266.198,2134.192 270.111,2134.192 C274.025,2134.192 277.198,2137.365 277.198,2141.279",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-1": {
+        "path": "M271.855,1467.572 C271.855,1471.486 268.682,1474.659 264.768,1474.659 C260.855,1474.659 257.682,1471.486 257.682,1467.572 C257.682,1463.658 260.855,1460.485 264.768,1460.485 C268.682,1460.485 271.855,1463.658 271.855,1467.572",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-2": {
+        "path": "M318.795,1467.572 C318.795,1471.486 315.622,1474.659 311.708,1474.659 C307.795,1474.659 304.622,1471.486 304.622,1467.572 C304.622,1463.658 307.795,1460.485 311.708,1460.485 C315.622,1460.485 318.795,1463.658 318.795,1467.572",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-3": {
+        "path": "M365.734,1467.572 C365.734,1471.486 362.561,1474.659 358.647,1474.659 C354.734,1474.659 351.561,1471.486 351.561,1467.572 C351.561,1463.658 354.734,1460.485 358.647,1460.485 C362.561,1460.485 365.734,1463.658 365.734,1467.572",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-4": {
+        "path": "M224.916,1467.572 C224.916,1471.486 221.743,1474.659 217.829,1474.659 C213.916,1474.659 210.743,1471.486 210.743,1467.572 C210.743,1463.658 213.916,1460.485 217.829,1460.485 C221.743,1460.485 224.916,1463.658 224.916,1467.572",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-5": {
+        "path": "M635.146,1695.166 C635.146,1699.080 631.973,1702.253 628.059,1702.253 C624.146,1702.253 620.973,1699.080 620.973,1695.166 C620.973,1691.252 624.146,1688.079 628.059,1688.079 C631.973,1688.079 635.146,1691.252 635.146,1695.166",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-6": {
+        "path": "M535.489,1883.227 C535.489,1887.141 532.316,1890.314 528.402,1890.314 C524.489,1890.314 521.316,1887.141 521.316,1883.227 C521.316,1879.313 524.489,1876.140 528.402,1876.140 C532.316,1876.140 535.489,1879.313 535.489,1883.227",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-7": {
+        "path": "M406.343,2012.253 C406.343,2016.167 403.170,2019.340 399.256,2019.340 C395.343,2019.340 392.170,2016.167 392.170,2012.253 C392.170,2008.339 395.343,2005.166 399.256,2005.166 C403.170,2005.166 406.343,2008.339 406.343,2012.253",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-8": {
+        "path": "M1179.426,2141.810 C1179.426,2145.724 1176.253,2148.897 1172.339,2148.897 C1168.426,2148.897 1165.253,2145.724 1165.253,2141.810 C1165.253,2137.896 1168.426,2134.723 1172.339,2134.723 C1176.253,2134.723 1179.426,2137.896 1179.426,2141.810",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-9": {
+        "path": "M1689.564,1974.662 C1689.564,1978.576 1686.391,1981.749 1682.477,1981.749 C1678.564,1981.749 1675.391,1978.576 1675.391,1974.662 C1675.391,1970.748 1678.564,1967.575 1682.477,1967.575 C1686.391,1967.575 1689.564,1970.748 1689.564,1974.662",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-10": {
+        "path": "M1857.307,2141.602 C1857.307,2145.516 1854.134,2148.689 1850.220,2148.689 C1846.307,2148.689 1843.134,2145.516 1843.134,2141.602 C1843.134,2137.688 1846.307,2134.515 1850.220,2134.515 C1854.134,2134.515 1857.307,2137.688 1857.307,2141.602",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-11": {
+        "path": "M1969.685,2080.913 C1969.685,2084.827 1966.512,2088.000 1962.598,2088.000 C1958.685,2088.000 1955.512,2084.827 1955.512,2080.913 C1955.512,2076.999 1958.685,2073.826 1962.598,2073.826 C1966.512,2073.826 1969.685,2076.999 1969.685,2080.913",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-12": {
+        "path": "M1922.783,2034.296 C1922.783,2038.210 1919.610,2041.383 1915.696,2041.383 C1911.783,2041.383 1908.610,2038.210 1908.610,2034.296 C1908.610,2030.382 1911.783,2027.209 1915.696,2027.209 C1919.610,2027.209 1922.783,2030.382 1922.783,2034.296",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-13": {
+        "path": "M1862.303,1974.662 C1862.303,1978.576 1859.130,1981.749 1855.216,1981.749 C1851.303,1981.749 1848.130,1978.576 1848.130,1974.662 C1848.130,1970.748 1851.303,1967.575 1855.216,1967.575 C1859.130,1967.575 1862.303,1970.748 1862.303,1974.662",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-14": {
+        "path": "M1799.530,1911.614 C1799.530,1915.528 1796.357,1918.701 1792.443,1918.701 C1788.530,1918.701 1785.357,1915.528 1785.357,1911.614 C1785.357,1907.700 1788.530,1904.527 1792.443,1904.527 C1796.357,1904.527 1799.530,1907.700 1799.530,1911.614",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-15": {
+        "path": "M1612.181,1724.573 C1612.181,1728.487 1609.008,1731.660 1605.094,1731.660 C1601.181,1731.660 1598.008,1728.487 1598.008,1724.573 C1598.008,1720.659 1601.181,1717.486 1605.094,1717.486 C1609.008,1717.486 1612.181,1720.659 1612.181,1724.573",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-16": {
+        "path": "M1567.153,1679.473 C1567.153,1683.387 1563.980,1686.560 1560.066,1686.560 C1556.153,1686.560 1552.980,1683.387 1552.980,1679.473 C1552.980,1675.559 1556.153,1672.386 1560.066,1672.386 C1563.980,1672.386 1567.153,1675.559 1567.153,1679.473",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-17": {
+        "path": "M1935.742,1637.487 C1935.742,1641.401 1932.569,1644.574 1928.655,1644.574 C1924.742,1644.574 1921.569,1641.401 1921.569,1637.487 C1921.569,1633.573 1924.742,1630.400 1928.655,1630.400 C1932.569,1630.400 1935.742,1633.573 1935.742,1637.487",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-18": {
+        "path": "M2075.362,1497.753 C2075.362,1501.667 2072.189,1504.840 2068.275,1504.840 C2064.362,1504.840 2061.189,1501.667 2061.189,1497.753 C2061.189,1493.839 2064.362,1490.666 2068.275,1490.666 C2072.189,1490.666 2075.362,1493.839 2075.362,1497.753",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-19": {
+        "path": "M2117.797,990.447 C2117.797,994.361 2114.624,997.534 2110.710,997.534 C2106.797,997.534 2103.624,994.361 2103.624,990.447 C2103.624,986.533 2106.797,983.360 2110.710,983.360 C2114.624,983.360 2117.797,986.533 2117.797,990.447",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-20": {
+        "path": "M2275.638,990.447 C2275.638,994.361 2272.465,997.534 2268.551,997.534 C2264.638,997.534 2261.465,994.361 2261.465,990.447 C2261.465,986.533 2264.638,983.360 2268.551,983.360 C2272.465,983.360 2275.638,986.533 2275.638,990.447",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-21": {
+        "path": "M2277.191,560.261 C2277.191,564.175 2274.018,567.348 2270.105,567.348 C2266.191,567.348 2263.018,564.175 2263.018,560.261 C2263.018,556.347 2266.191,553.174 2270.105,553.174 C2274.018,553.174 2277.191,556.347 2277.191,560.261",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-22": {
+        "path": "M2166.258,428.901 C2166.258,432.815 2163.086,435.988 2159.171,435.988 C2155.258,435.988 2152.086,432.815 2152.086,428.901 C2152.086,424.987 2155.258,421.814 2159.171,421.814 C2163.086,421.814 2166.258,424.987 2166.258,428.901",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-23": {
+        "path": "M1744.556,560.261 C1744.556,564.175 1741.383,567.348 1737.469,567.348 C1733.556,567.348 1730.383,564.175 1730.383,560.261 C1730.383,556.347 1733.556,553.174 1737.469,553.174 C1741.383,553.174 1744.556,556.347 1744.556,560.261",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-24": {
+        "path": "M1029.398,479.251 C1029.398,483.165 1026.225,486.338 1022.311,486.338 C1018.398,486.338 1015.225,483.165 1015.225,479.251 C1015.225,475.337 1018.398,472.164 1022.311,472.164 C1026.225,472.164 1029.398,475.337 1029.398,479.251",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-25": {
+        "path": "M1112.641,951.306 C1112.641,955.220 1109.468,958.393 1105.554,958.393 C1101.641,958.393 1098.468,955.220 1098.468,951.306 C1098.468,947.392 1101.641,944.219 1105.554,944.219 C1109.468,944.219 1112.641,947.392 1112.641,951.306",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-26": {
+        "path": "M1458.413,479.251 C1458.413,483.165 1455.240,486.338 1451.326,486.338 C1447.413,486.338 1444.240,483.165 1444.240,479.251 C1444.240,475.337 1447.413,472.164 1451.326,472.164 C1455.240,472.164 1458.413,475.337 1458.413,479.251",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-27": {
+        "path": "M1407.961,428.901 C1407.961,432.815 1404.788,435.988 1400.874,435.988 C1396.961,435.988 1393.788,432.815 1393.788,428.901 C1393.788,424.987 1396.961,421.814 1400.874,421.814 C1404.788,421.814 1407.961,424.987 1407.961,428.901",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:2025-28": {
+        "path": "M1357.508,378.552 C1357.508,382.466 1354.335,385.639 1350.421,385.639 C1346.508,385.639 1343.335,382.466 1343.335,378.552 C1343.335,374.638 1346.508,371.465 1350.421,371.465 C1354.335,371.465 1357.508,374.638 1357.508,378.552",
+        "width": 14.173,
+        "height": 14.174,
+        "interchange": false
+      },
+      "at-vienna:stop:105": {
+        "path": "M653.565,977.085 C648.144,977.085 643.733,972.675 643.733,967.253 C643.733,961.832 648.144,957.422 653.565,957.422 C658.986,957.422 663.397,961.832 663.397,967.253 C663.397,972.675 658.986,977.085 653.565,977.085",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:108": {
+        "path": "M892.792,738.729 C887.371,738.729 882.960,734.319 882.960,728.897 C882.960,723.476 887.371,719.066 892.792,719.066 C898.213,719.066 902.624,723.476 902.624,728.897 C902.624,734.319 898.213,738.729 892.792,738.729",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:107": {
+        "path": "M813.050,818.181 C807.629,818.181 803.218,813.771 803.218,808.349 C803.218,802.928 807.629,798.518 813.050,798.518 C818.471,798.518 822.882,802.928 822.882,808.349 C822.882,813.771 818.471,818.181 813.050,818.181",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:106": {
+        "path": "M733.308,897.633 C727.887,897.633 723.476,893.223 723.476,887.801 C723.476,882.380 727.887,877.970 733.308,877.970 C738.729,877.970 743.140,882.380 743.140,887.801 C743.140,893.223 738.729,897.633 733.308,897.633",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:87": {
+        "path": "M1598.811,1009.658 C1593.389,1009.658 1588.978,1005.248 1588.978,999.826 C1588.978,994.405 1593.389,989.995 1598.811,989.995 C1604.232,989.995 1608.643,994.405 1608.643,999.826 C1608.643,1005.248 1604.232,1009.658 1598.811,1009.658",
+        "width": 19.665,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:86": {
+        "path": "M1659.228,949.245 C1653.807,949.245 1649.396,944.835 1649.396,939.413 C1649.396,933.992 1653.807,929.582 1659.228,929.582 C1664.649,929.582 1669.060,933.992 1669.060,939.413 C1669.060,944.835 1664.649,949.245 1659.228,949.245",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:85": {
+        "path": "M1703.840,904.278 C1698.419,904.278 1694.008,899.868 1694.008,894.446 C1694.008,889.025 1698.419,884.615 1703.840,884.615 C1709.261,884.615 1713.672,889.025 1713.672,894.446 C1713.672,899.868 1709.261,904.278 1703.840,904.278",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:84": {
+        "path": "M1748.451,859.313 C1743.030,859.313 1738.619,854.903 1738.619,849.481 C1738.619,844.060 1743.030,839.650 1748.451,839.650 C1753.872,839.650 1758.283,844.060 1758.283,849.481 C1758.283,854.903 1753.872,859.313 1748.451,859.313",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:83": {
+        "path": "M1793.061,814.347 C1787.640,814.347 1783.229,809.937 1783.229,804.515 C1783.229,799.094 1787.640,794.684 1793.061,794.684 C1798.482,794.684 1802.893,799.094 1802.893,804.515 C1802.893,809.937 1798.482,814.347 1793.061,814.347",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:82": {
+        "path": "M1837.673,769.381 C1832.252,769.381 1827.841,764.971 1827.841,759.549 C1827.841,754.128 1832.252,749.718 1837.673,749.718 C1843.094,749.718 1847.505,754.128 1847.505,759.549 C1847.505,764.971 1843.094,769.381 1837.673,769.381",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:81": {
+        "path": "M1882.284,724.415 C1876.863,724.415 1872.452,720.005 1872.452,714.583 C1872.452,709.162 1876.863,704.752 1882.284,704.752 C1887.705,704.752 1892.116,709.162 1892.116,714.583 C1892.116,720.005 1887.705,724.415 1882.284,724.415",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:80": {
+        "path": "M1926.895,679.449 C1921.474,679.449 1917.063,675.039 1917.063,669.617 C1917.063,664.196 1921.474,659.786 1926.895,659.786 C1932.316,659.786 1936.727,664.196 1936.727,669.617 C1936.727,675.039 1932.316,679.449 1926.895,679.449",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:79": {
+        "path": "M1971.506,634.483 C1966.085,634.483 1961.674,630.073 1961.674,624.651 C1961.674,619.230 1966.085,614.820 1971.506,614.820 C1976.928,614.820 1981.339,619.230 1981.339,624.651 C1981.339,630.073 1976.928,634.483 1971.506,634.483",
+        "width": 19.665,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:71": {
+        "path": "M1661.336,1114.948 C1655.915,1114.948 1651.504,1110.538 1651.504,1105.116 C1651.504,1099.695 1655.915,1095.285 1661.336,1095.285 C1666.757,1095.285 1671.168,1099.695 1671.168,1105.116 C1671.168,1110.538 1666.757,1114.948 1661.336,1114.948",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:70": {
+        "path": "M1739.789,1193.441 C1734.368,1193.441 1729.957,1189.031 1729.957,1183.609 C1729.957,1178.188 1734.368,1173.778 1739.789,1173.778 C1745.210,1173.778 1749.621,1178.188 1749.621,1183.609 C1749.621,1189.031 1745.210,1193.441 1739.789,1193.441",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:69": {
+        "path": "M1818.242,1271.934 C1812.821,1271.934 1808.410,1267.524 1808.410,1262.102 C1808.410,1256.681 1812.821,1252.271 1818.242,1252.271 C1823.663,1252.271 1828.074,1256.681 1828.074,1262.102 C1828.074,1267.524 1823.663,1271.934 1818.242,1271.934",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:68": {
+        "path": "M1935.469,1349.789 C1930.048,1349.789 1925.637,1345.379 1925.637,1339.957 C1925.637,1334.536 1930.048,1330.126 1935.469,1330.126 C1940.890,1330.126 1945.301,1334.536 1945.301,1339.957 C1945.301,1345.379 1940.890,1349.789 1935.469,1349.789",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:67": {
+        "path": "M2029.681,1256.045 C2024.260,1256.045 2019.849,1251.635 2019.849,1246.213 C2019.849,1240.792 2024.260,1236.382 2029.681,1236.382 C2035.102,1236.382 2039.514,1240.792 2039.514,1246.213 C2039.514,1251.635 2035.102,1256.045 2029.681,1256.045",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:65": {
+        "path": "M2149.070,1158.615 C2143.649,1158.615 2139.238,1154.205 2139.238,1148.783 C2139.238,1143.362 2143.649,1138.952 2149.070,1138.952 C2154.491,1138.952 2158.902,1143.362 2158.902,1148.783 C2158.902,1154.205 2154.491,1158.615 2149.070,1158.615",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:64": {
+        "path": "M2219.594,1157.563 C2214.173,1157.563 2209.762,1153.153 2209.762,1147.731 C2209.762,1142.310 2214.173,1137.900 2219.594,1137.900 C2225.015,1137.900 2229.426,1142.310 2229.426,1147.731 C2229.426,1153.153 2225.015,1157.563 2219.594,1157.563",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:63": {
+        "path": "M2284.349,1108.248 C2278.928,1108.248 2274.517,1103.838 2274.517,1098.416 C2274.517,1092.995 2278.928,1088.584 2284.349,1088.584 C2289.770,1088.584 2294.181,1092.995 2294.181,1098.416 C2294.181,1103.838 2289.770,1108.248 2284.349,1108.248",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:62": {
+        "path": "M2333.423,1060.064 C2328.002,1060.064 2323.591,1055.654 2323.591,1050.232 C2323.591,1044.811 2328.002,1040.401 2333.423,1040.401 C2338.844,1040.401 2343.255,1044.811 2343.255,1050.232 C2343.255,1055.654 2338.844,1060.064 2333.423,1060.064",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:60": {
+        "path": "M2461.337,1157.772 C2455.916,1157.772 2451.505,1153.362 2451.505,1147.940 C2451.505,1142.519 2455.916,1138.109 2461.337,1138.109 C2466.758,1138.109 2471.169,1142.519 2471.169,1147.940 C2471.169,1153.362 2466.758,1157.772 2461.337,1157.772",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:88": {
+        "path": "M1485.448,1123.113 C1480.027,1123.113 1475.616,1118.703 1475.616,1113.281 C1475.616,1107.860 1480.027,1103.449 1485.448,1103.449 C1490.869,1103.449 1495.280,1107.860 1495.280,1113.281 C1495.280,1118.703 1490.869,1123.113 1485.448,1123.113",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:73": {
+        "path": "M1431.390,1070.274 C1425.969,1070.274 1421.558,1065.864 1421.558,1060.442 C1421.558,1055.021 1425.969,1050.611 1431.390,1050.611 C1436.812,1050.611 1441.223,1055.021 1441.223,1060.442 C1441.223,1065.864 1436.812,1070.274 1431.390,1070.274",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:51": {
+        "path": "M1389.894,1340.560 C1384.473,1340.560 1380.062,1336.150 1380.062,1330.728 C1380.062,1325.307 1384.473,1320.897 1389.894,1320.897 C1395.315,1320.897 1399.726,1325.307 1399.726,1330.728 C1399.726,1336.150 1395.315,1340.560 1389.894,1340.560",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:52": {
+        "path": "M1611.184,1394.879 C1605.763,1394.879 1601.352,1390.468 1601.352,1385.047 C1601.352,1379.626 1605.763,1375.215 1611.184,1375.215 C1616.605,1375.215 1621.016,1379.626 1621.016,1385.047 C1621.016,1390.468 1616.605,1394.879 1611.184,1394.879",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:53": {
+        "path": "M1643.944,1428.350 C1638.523,1428.350 1634.112,1423.939 1634.112,1418.518 C1634.112,1413.097 1638.523,1408.686 1643.944,1408.686 C1649.365,1408.686 1653.776,1413.097 1653.776,1418.518 C1653.776,1423.939 1649.365,1428.350 1643.944,1428.350",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:54": {
+        "path": "M1678.947,1462.670 C1673.526,1462.670 1669.115,1458.259 1669.115,1452.838 C1669.115,1447.417 1673.526,1443.006 1678.947,1443.006 C1684.368,1443.006 1688.779,1447.417 1688.779,1452.838 C1688.779,1458.259 1684.368,1462.670 1678.947,1462.670",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:55": {
+        "path": "M1716.362,1500.070 C1710.941,1500.070 1706.530,1495.659 1706.530,1490.238 C1706.530,1484.817 1710.941,1480.406 1716.362,1480.406 C1721.783,1480.406 1726.194,1484.817 1726.194,1490.238 C1726.194,1495.659 1721.783,1500.070 1716.362,1500.070",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:56": {
+        "path": "M1753.162,1536.637 C1747.741,1536.637 1743.330,1532.226 1743.330,1526.805 C1743.330,1521.384 1747.741,1516.973 1753.162,1516.973 C1758.583,1516.973 1762.994,1521.384 1762.994,1526.805 C1762.994,1532.226 1758.583,1536.637 1753.162,1536.637",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:57": {
+        "path": "M1787.712,1593.833 C1782.291,1593.833 1777.880,1589.422 1777.880,1584.001 C1777.880,1578.580 1782.291,1574.169 1787.712,1574.169 C1793.133,1574.169 1797.544,1578.580 1797.544,1584.001 C1797.544,1589.422 1793.133,1593.833 1787.712,1593.833",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:58": {
+        "path": "M1788.050,1669.206 C1782.629,1669.206 1778.218,1664.795 1778.218,1659.374 C1778.218,1653.953 1782.629,1649.542 1788.050,1649.542 C1793.471,1649.542 1797.882,1653.953 1797.882,1659.374 C1797.882,1664.795 1793.471,1669.206 1788.050,1669.206",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:30": {
+        "path": "M1439.631,1492.807 C1434.210,1492.807 1429.799,1488.396 1429.799,1482.975 C1429.799,1477.554 1434.210,1473.143 1439.631,1473.143 C1445.053,1473.143 1449.464,1477.554 1449.464,1482.975 C1449.464,1488.396 1445.053,1492.807 1439.631,1492.807",
+        "width": 19.665,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:49": {
+        "path": "M1205.357,1340.477 C1199.936,1340.477 1195.525,1336.067 1195.525,1330.645 C1195.525,1325.224 1199.936,1320.814 1205.357,1320.814 C1210.778,1320.814 1215.189,1325.224 1215.189,1330.645 C1215.189,1336.067 1210.778,1340.477 1205.357,1340.477",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:48": {
+        "path": "M1033.284,1340.477 C1027.863,1340.477 1023.452,1336.067 1023.452,1330.645 C1023.452,1325.224 1027.863,1320.814 1033.284,1320.814 C1038.706,1320.814 1043.117,1325.224 1043.117,1330.645 C1043.117,1336.067 1038.706,1340.477 1033.284,1340.477",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:47": {
+        "path": "M967.930,1340.466 C962.509,1340.466 958.098,1336.056 958.098,1330.634 C958.098,1325.213 962.509,1320.802 967.930,1320.802 C973.351,1320.802 977.762,1325.213 977.762,1330.634 C977.762,1336.056 973.351,1340.466 967.930,1340.466",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:77": {
+        "path": "M1152.570,1462.305 C1147.149,1462.305 1142.738,1457.894 1142.738,1452.473 C1142.738,1447.052 1147.149,1442.641 1152.570,1442.641 C1157.991,1442.641 1162.402,1447.052 1162.402,1452.473 C1162.402,1457.894 1157.991,1462.305 1152.570,1462.305",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:1": {
+        "path": "M1431.090,654.475 C1425.669,654.475 1421.258,650.065 1421.258,644.643 C1421.258,639.222 1425.669,634.812 1431.090,634.812 C1436.511,634.812 1440.922,639.222 1440.922,644.643 C1440.922,650.065 1436.511,654.475 1431.090,654.475",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:3": {
+        "path": "M1248.172,832.592 C1242.751,832.592 1238.340,828.182 1238.340,822.760 C1238.340,817.339 1242.751,812.929 1248.172,812.929 C1253.593,812.929 1258.004,817.339 1258.004,822.760 C1258.004,828.182 1253.593,832.592 1248.172,832.592",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:4": {
+        "path": "M1208.701,833.495 C1203.280,833.495 1198.869,829.085 1198.869,823.663 C1198.869,818.242 1203.280,813.832 1208.701,813.832 C1214.122,813.832 1218.533,818.242 1218.533,823.663 C1218.533,829.085 1214.122,833.495 1208.701,833.495",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:25": {
+        "path": "M1176.390,924.589 C1170.969,924.589 1166.558,920.179 1166.558,914.757 C1166.558,909.336 1170.969,904.926 1176.390,904.926 C1181.811,904.926 1186.222,909.336 1186.222,914.757 C1186.222,920.179 1181.811,924.589 1176.390,924.589",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:26": {
+        "path": "M1242.076,990.248 C1236.655,990.248 1232.244,985.838 1232.244,980.416 C1232.244,974.995 1236.655,970.585 1242.076,970.585 C1247.497,970.585 1251.909,974.995 1251.909,980.416 C1251.909,985.838 1247.497,990.248 1242.076,990.248",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:6": {
+        "path": "M1065.246,876.147 C1059.825,876.147 1055.414,871.737 1055.414,866.315 C1055.414,860.894 1059.825,856.484 1065.246,856.484 C1070.667,856.484 1075.078,860.894 1075.078,866.315 C1075.078,871.737 1070.667,876.147 1065.246,876.147",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:7": {
+        "path": "M1012.457,928.819 C1007.036,928.819 1002.625,924.409 1002.625,918.987 C1002.625,913.566 1007.036,909.155 1012.457,909.155 C1017.878,909.155 1022.289,913.566 1022.289,918.987 C1022.289,924.409 1017.878,928.819 1012.457,928.819",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:8": {
+        "path": "M963.343,978.020 C957.922,978.020 953.511,973.610 953.511,968.188 C953.511,962.767 957.922,958.357 963.343,958.357 C968.764,958.357 973.175,962.767 973.175,968.188 C973.175,973.610 968.764,978.020 963.343,978.020",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:9": {
+        "path": "M918.365,1023.094 C912.944,1023.094 908.533,1018.684 908.533,1013.262 C908.533,1007.841 912.944,1003.431 918.365,1003.431 C923.786,1003.431 928.197,1007.841 928.197,1013.262 C928.197,1018.684 923.786,1023.094 918.365,1023.094",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:10": {
+        "path": "M893.114,1097.008 C887.693,1097.008 883.282,1092.598 883.282,1087.176 C883.282,1081.755 887.693,1077.344 893.114,1077.344 C898.535,1077.344 902.946,1081.755 902.946,1087.176 C902.946,1092.598 898.535,1097.008 893.114,1097.008",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:11": {
+        "path": "M893.114,1163.056 C887.693,1163.056 883.282,1158.646 883.282,1153.224 C883.282,1147.803 887.693,1143.393 893.114,1143.393 C898.535,1143.393 902.946,1147.803 902.946,1153.224 C902.946,1158.646 898.535,1163.056 893.114,1163.056",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:12": {
+        "path": "M893.125,1229.751 C887.704,1229.751 883.293,1225.341 883.293,1219.919 C883.293,1214.498 887.704,1210.088 893.125,1210.088 C898.546,1210.088 902.957,1214.498 902.957,1219.919 C902.957,1225.341 898.546,1229.751 893.125,1229.751",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:46": {
+        "path": "M838.171,1289.610 C832.750,1289.610 828.339,1285.200 828.339,1279.778 C828.339,1274.357 832.750,1269.947 838.171,1269.947 C843.592,1269.947 848.003,1274.357 848.003,1279.778 C848.003,1285.200 843.592,1289.610 838.171,1289.610",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:45": {
+        "path": "M790.010,1241.514 C784.589,1241.514 780.178,1237.104 780.178,1231.682 C780.178,1226.261 784.589,1221.851 790.010,1221.851 C795.431,1221.851 799.842,1226.261 799.842,1231.682 C799.842,1237.104 795.431,1241.514 790.010,1241.514",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:44": {
+        "path": "M742.199,1193.418 C736.778,1193.418 732.367,1189.008 732.367,1183.586 C732.367,1178.165 736.778,1173.755 742.199,1173.755 C747.620,1173.755 752.031,1178.165 752.031,1183.586 C752.031,1189.008 747.620,1193.418 742.199,1193.418",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:43": {
+        "path": "M693.652,1145.322 C688.231,1145.322 683.820,1140.912 683.820,1135.490 C683.820,1130.069 688.231,1125.659 693.652,1125.659 C699.073,1125.659 703.484,1130.069 703.484,1135.490 C703.484,1140.912 699.073,1145.322 693.652,1145.322",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:32": {
+        "path": "M1177.434,1541.282 C1172.013,1541.282 1167.602,1536.871 1167.602,1531.450 C1167.602,1526.029 1172.013,1521.618 1177.434,1521.618 C1182.855,1521.618 1187.266,1526.029 1187.266,1531.450 C1187.266,1536.871 1182.855,1541.282 1177.434,1541.282",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:33": {
+        "path": "M1077.850,1541.282 C1072.429,1541.282 1068.018,1536.871 1068.018,1531.450 C1068.018,1526.029 1072.429,1521.618 1077.850,1521.618 C1083.271,1521.618 1087.682,1526.029 1087.682,1531.450 C1087.682,1536.871 1083.271,1541.282 1077.850,1541.282",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:34": {
+        "path": "M981.393,1541.282 C975.971,1541.282 971.561,1536.871 971.561,1531.450 C971.561,1526.029 975.971,1521.618 981.393,1521.618 C986.814,1521.618 991.225,1526.029 991.225,1531.450 C991.225,1536.871 986.814,1541.282 981.393,1541.282",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:35": {
+        "path": "M831.187,1541.501 C825.766,1541.501 821.355,1537.090 821.355,1531.669 C821.355,1526.248 825.766,1521.837 831.187,1521.837 C836.608,1521.837 841.019,1526.248 841.019,1531.669 C841.019,1537.090 836.608,1541.501 831.187,1541.501",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:36": {
+        "path": "M773.467,1541.282 C768.046,1541.282 763.635,1536.871 763.635,1531.450 C763.635,1526.029 768.046,1521.618 773.467,1521.618 C778.888,1521.618 783.299,1526.029 783.299,1531.450 C783.299,1536.871 778.888,1541.282 773.467,1541.282",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:37": {
+        "path": "M715.747,1541.282 C710.326,1541.282 705.915,1536.871 705.915,1531.450 C705.915,1526.029 710.326,1521.618 715.747,1521.618 C721.168,1521.618 725.579,1526.029 725.579,1531.450 C725.579,1536.871 721.168,1541.282 715.747,1541.282",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:38": {
+        "path": "M658.027,1541.282 C652.606,1541.282 648.195,1536.871 648.195,1531.450 C648.195,1526.029 652.606,1521.618 658.027,1521.618 C663.448,1521.618 667.859,1526.029 667.859,1531.450 C667.859,1536.871 663.448,1541.282 658.027,1541.282",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:39": {
+        "path": "M600.307,1541.282 C594.886,1541.282 590.475,1536.871 590.475,1531.450 C590.475,1526.029 594.886,1521.618 600.307,1521.618 C605.728,1521.618 610.139,1526.029 610.139,1531.450 C610.139,1536.871 605.728,1541.282 600.307,1541.282",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:40": {
+        "path": "M542.587,1541.282 C537.166,1541.282 532.755,1536.871 532.755,1531.450 C532.755,1526.029 537.166,1521.618 542.587,1521.618 C548.008,1521.618 552.419,1526.029 552.419,1531.450 C552.419,1536.871 548.008,1541.282 542.587,1541.282",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:23": {
+        "path": "M552.317,2151.591 C546.896,2151.591 542.485,2147.180 542.485,2141.759 C542.485,2136.338 546.896,2131.927 552.317,2131.927 C557.738,2131.927 562.149,2136.338 562.149,2141.759 C562.149,2147.180 557.738,2151.591 552.317,2151.591",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:22": {
+        "path": "M603.824,2099.885 C598.403,2099.885 593.992,2095.474 593.992,2090.052 C593.992,2084.631 598.403,2080.220 603.824,2080.220 C609.245,2080.220 613.656,2084.631 613.656,2090.052 C613.656,2095.474 609.245,2099.885 603.824,2099.885",
+        "width": 19.664,
+        "height": 19.665,
+        "interchange": false
+      },
+      "at-vienna:stop:21": {
+        "path": "M655.331,2048.178 C649.910,2048.178 645.499,2043.767 645.499,2038.346 C645.499,2032.925 649.910,2028.514 655.331,2028.514 C660.752,2028.514 665.163,2032.925 665.163,2038.346 C665.163,2043.767 660.752,2048.178 655.331,2048.178",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:20": {
+        "path": "M706.839,1996.472 C701.418,1996.472 697.007,1992.061 697.007,1986.640 C697.007,1981.219 701.418,1976.808 706.839,1976.808 C712.260,1976.808 716.671,1981.219 716.671,1986.640 C716.671,1992.061 712.260,1996.472 706.839,1996.472",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:19": {
+        "path": "M758.346,1944.766 C752.925,1944.766 748.514,1940.355 748.514,1934.933 C748.514,1929.512 752.925,1925.101 758.346,1925.101 C763.767,1925.101 768.178,1929.512 768.178,1934.933 C768.178,1940.355 763.767,1944.766 758.346,1944.766",
+        "width": 19.664,
+        "height": 19.665,
+        "interchange": false
+      },
+      "at-vienna:stop:18": {
+        "path": "M809.853,1893.059 C804.432,1893.059 800.021,1888.648 800.021,1883.227 C800.021,1877.806 804.432,1873.395 809.853,1873.395 C815.274,1873.395 819.685,1877.806 819.685,1883.227 C819.685,1888.648 815.274,1893.059 809.853,1893.059",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:16": {
+        "path": "M893.105,1644.573 C887.684,1644.573 883.273,1640.162 883.273,1634.741 C883.273,1629.320 887.684,1624.909 893.105,1624.909 C898.526,1624.909 902.937,1629.320 902.937,1634.741 C902.937,1640.162 898.526,1644.573 893.105,1644.573",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:89": {
+        "path": "M1296.460,1653.913 C1291.039,1653.913 1286.628,1649.502 1286.628,1644.081 C1286.628,1638.660 1291.039,1634.249 1296.460,1634.249 C1301.881,1634.249 1306.292,1638.660 1306.292,1644.081 C1306.292,1649.502 1301.881,1653.913 1296.460,1653.913",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:91": {
+        "path": "M1296.460,1882.427 C1291.039,1882.427 1286.628,1878.016 1286.628,1872.595 C1286.628,1867.174 1291.039,1862.763 1296.460,1862.763 C1301.881,1862.763 1306.292,1867.174 1306.292,1872.595 C1306.292,1878.016 1301.881,1882.427 1296.460,1882.427",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:92": {
+        "path": "M1317.306,1942.710 C1311.885,1942.710 1307.474,1938.299 1307.474,1932.878 C1307.474,1927.457 1311.885,1923.046 1317.306,1923.046 C1322.727,1923.046 1327.139,1927.457 1327.139,1932.878 C1327.139,1938.299 1322.727,1942.710 1317.306,1942.710",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:93": {
+        "path": "M1359.081,1984.495 C1353.660,1984.495 1349.249,1980.084 1349.249,1974.663 C1349.249,1969.242 1353.660,1964.831 1359.081,1964.831 C1364.502,1964.831 1368.913,1969.242 1368.913,1974.663 C1368.913,1980.084 1364.502,1984.495 1359.081,1984.495",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:94": {
+        "path": "M1400.855,2026.280 C1395.433,2026.280 1391.022,2021.869 1391.022,2016.448 C1391.022,2011.027 1395.433,2006.616 1400.855,2006.616 C1406.276,2006.616 1410.687,2011.027 1410.687,2016.448 C1410.687,2021.869 1406.276,2026.280 1400.855,2026.280",
+        "width": 19.665,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:95": {
+        "path": "M1442.629,2068.065 C1437.208,2068.065 1432.797,2063.654 1432.797,2058.232 C1432.797,2052.811 1437.208,2048.400 1442.629,2048.400 C1448.050,2048.400 1452.461,2052.811 1452.461,2058.232 C1452.461,2063.654 1448.050,2068.065 1442.629,2068.065",
+        "width": 19.664,
+        "height": 19.665,
+        "interchange": false
+      },
+      "at-vienna:stop:96": {
+        "path": "M1484.403,2109.849 C1478.982,2109.849 1474.571,2105.438 1474.571,2100.017 C1474.571,2094.596 1478.982,2090.185 1484.403,2090.185 C1489.824,2090.185 1494.235,2094.596 1494.235,2100.017 C1494.235,2105.438 1489.824,2109.849 1484.403,2109.849",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:97": {
+        "path": "M1526.178,2151.634 C1520.756,2151.634 1516.345,2147.223 1516.345,2141.802 C1516.345,2136.381 1520.756,2131.970 1526.178,2131.970 C1531.599,2131.970 1536.010,2136.381 1536.010,2141.802 C1536.010,2147.223 1531.599,2151.634 1526.178,2151.634",
+        "width": 19.665,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:14": {
+        "path": "M893.125,1445.556 C887.704,1445.556 883.293,1441.145 883.293,1435.724 C883.293,1430.303 887.704,1425.892 893.125,1425.892 C898.546,1425.892 902.957,1430.303 902.957,1435.724 C902.957,1441.145 898.546,1445.556 893.125,1445.556",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:74": {
+        "path": "M1226.559,1146.218 C1221.138,1146.218 1216.727,1141.808 1216.727,1136.386 C1216.727,1130.965 1221.138,1126.555 1226.559,1126.555 C1231.980,1126.555 1236.391,1130.965 1236.391,1136.386 C1236.391,1141.808 1231.980,1146.218 1226.559,1146.218",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:75": {
+        "path": "M1152.570,1220.674 C1147.149,1220.674 1142.738,1216.264 1142.738,1210.842 C1142.738,1205.421 1147.149,1201.011 1152.570,1201.011 C1157.991,1201.011 1162.402,1205.421 1162.402,1210.842 C1162.402,1216.264 1157.991,1220.674 1152.570,1220.674",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:104": {
+        "path": "M631.659,1220.357 C626.237,1220.357 621.827,1215.947 621.827,1210.525 C621.827,1205.104 626.237,1200.694 631.659,1200.694 C637.080,1200.694 641.490,1205.104 641.490,1210.525 C641.490,1215.947 637.080,1220.357 631.659,1220.357",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:102": {
+        "path": "M1399.812,912.193 C1394.391,912.193 1389.980,907.783 1389.980,902.361 C1389.980,896.940 1394.391,892.530 1399.812,892.530 C1405.233,892.530 1409.644,896.940 1409.644,902.361 C1409.644,907.783 1405.233,912.193 1399.812,912.193",
+        "width": 19.664,
+        "height": 19.663,
+        "interchange": false
+      },
+      "at-vienna:stop:100": {
+        "path": "M1431.179,1717.518 C1425.758,1717.518 1421.347,1713.107 1421.347,1707.686 C1421.347,1702.265 1425.758,1697.854 1431.179,1697.854 C1436.600,1697.854 1441.011,1702.265 1441.011,1707.686 C1441.011,1713.107 1436.600,1717.518 1431.179,1717.518",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      },
+      "at-vienna:stop:42": {
+        "path": "M618.903,1098.352 C611.088,1098.352 604.730,1091.994 604.730,1084.179 C604.730,1076.364 611.088,1070.005 618.903,1070.005 L644.415,1070.005 C652.230,1070.005 658.588,1076.364 658.588,1084.179 C658.588,1091.994 652.230,1098.352 644.415,1098.352 Z",
+        "width": 53.858,
+        "height": 28.347,
+        "interchange": true
+      },
+      "at-vienna:stop:24": {
+        "path": "M1103.703,721.950 C1095.888,721.950 1089.529,715.592 1089.529,707.777 C1089.529,699.962 1095.888,693.603 1103.703,693.603 L1141.971,693.603 C1149.786,693.603 1156.144,699.962 1156.144,707.777 C1156.144,715.592 1149.786,721.950 1141.971,721.950 Z",
+        "width": 66.615,
+        "height": 28.347,
+        "interchange": true
+      },
+      "at-vienna:stop:5": {
+        "path": "M1103.703,837.837 C1095.888,837.837 1089.529,831.479 1089.529,823.663 C1089.529,815.848 1095.888,809.490 1103.703,809.490 L1141.971,809.490 C1149.786,809.490 1156.144,815.848 1156.144,823.663 C1156.144,831.479 1149.786,837.837 1141.971,837.837 Z",
+        "width": 66.615,
+        "height": 28.347,
+        "interchange": true
+      },
+      "at-vienna:stop:27": {
+        "path": "M1306.601,1075.217 C1298.785,1075.217 1292.428,1068.859 1292.428,1061.044 C1292.428,1053.229 1298.785,1046.870 1306.601,1046.870 L1332.112,1046.870 C1339.928,1046.870 1346.286,1053.229 1346.286,1061.044 C1346.286,1068.859 1339.928,1075.217 1332.112,1075.217 Z",
+        "width": 53.859,
+        "height": 28.347,
+        "interchange": true
+      },
+      "at-vienna:stop:78": {
+        "path": "M2022.386,587.591 C2018.600,587.591 2015.041,586.117 2012.365,583.440 C2009.687,580.763 2008.212,577.203 2008.212,573.418 C2008.212,569.632 2009.687,566.072 2012.365,563.395 L2030.404,545.356 C2033.080,542.679 2036.640,541.205 2040.426,541.205 C2044.211,541.205 2047.771,542.679 2050.448,545.356 C2055.974,550.883 2055.974,559.874 2050.448,565.400 L2032.407,583.440 C2029.731,586.117 2026.172,587.591 2022.386,587.591",
+        "width": 42.236,
+        "height": 46.386,
+        "interchange": true
+      },
+      "at-vienna:stop:66": {
+        "path": "M2088.148,1214.040 C2080.791,1214.040 2074.805,1208.055 2074.805,1200.697 L2074.805,1173.523 C2074.805,1166.167 2080.791,1160.182 2088.148,1160.182 L2089.809,1160.182 C2097.166,1160.182 2103.151,1166.167 2103.151,1173.523 L2103.151,1200.697 C2103.151,1208.055 2097.166,1214.040 2089.809,1214.040 Z",
+        "width": 28.346,
+        "height": 53.858,
+        "interchange": true
+      },
+      "at-vienna:stop:59": {
+        "path": "M1788.222,1796.120 C1780.407,1796.120 1774.049,1789.763 1774.049,1781.947 L1774.049,1756.435 C1774.049,1748.620 1780.407,1742.263 1788.222,1742.263 C1796.037,1742.263 1802.395,1748.620 1802.395,1756.435 L1802.395,1781.947 C1802.395,1789.763 1796.037,1796.120 1788.222,1796.120",
+        "width": 28.346,
+        "height": 53.857,
+        "interchange": true
+      },
+      "at-vienna:stop:76": {
+        "path": "M1103.798,1357.574 C1095.983,1357.574 1089.625,1351.216 1089.625,1343.401 L1089.625,1317.889 C1089.625,1310.074 1095.983,1303.716 1103.798,1303.716 C1111.613,1303.716 1117.971,1310.074 1117.971,1317.889 L1117.971,1343.401 C1117.971,1351.216 1111.613,1357.574 1103.798,1357.574",
+        "width": 28.346,
+        "height": 53.858,
+        "interchange": true
+      },
+      "at-vienna:stop:15": {
+        "path": "M893.159,1558.378 C885.344,1558.378 878.986,1552.021 878.985,1544.205 L878.985,1518.693 C878.985,1510.878 885.344,1504.521 893.159,1504.521 C900.974,1504.521 907.332,1510.878 907.332,1518.693 L907.332,1544.205 C907.332,1552.021 900.974,1558.378 893.159,1558.378",
+        "width": 28.347,
+        "height": 53.857,
+        "interchange": true
+      },
+      "at-vienna:stop:28": {
+        "path": "M1430.208,1195.413 C1422.393,1195.413 1416.035,1189.055 1416.035,1181.240 L1416.035,1155.728 C1416.035,1147.913 1422.393,1141.555 1430.208,1141.555 C1438.023,1141.555 1444.381,1147.913 1444.381,1155.728 L1444.381,1181.240 C1444.381,1189.055 1438.023,1195.413 1430.208,1195.413",
+        "width": 28.346,
+        "height": 53.858,
+        "interchange": true
+      },
+      "at-vienna:stop:2": {
+        "path": "M1323.657,793.063 C1315.842,793.063 1309.484,786.705 1309.484,778.890 L1309.484,727.866 C1309.484,720.051 1315.842,713.693 1323.657,713.693 C1331.472,713.693 1337.830,720.051 1337.830,727.866 L1337.830,778.890 C1337.830,786.705 1331.472,793.063 1323.657,793.063",
+        "width": 28.346,
+        "height": 79.37,
+        "interchange": true
+      },
+      "at-vienna:stop:41": {
+        "path": "M480.615,1547.591 C472.800,1547.591 466.442,1541.234 466.442,1533.418 L466.442,1444.127 C466.442,1436.312 472.800,1429.954 480.615,1429.954 C488.430,1429.954 494.788,1436.312 494.788,1444.127 L494.788,1533.418 C494.788,1541.234 488.430,1547.591 480.615,1547.591",
+        "width": 28.346,
+        "height": 117.637,
+        "interchange": true
+      },
+      "at-vienna:stop:17": {
+        "path": "M892.165,1818.425 C884.350,1818.425 877.992,1812.068 877.992,1804.252 L877.992,1727.716 C877.992,1719.901 884.350,1713.543 892.165,1713.543 C899.980,1713.543 906.338,1719.901 906.338,1727.716 L907.338,1804.234 C907.338,1811.802 900.248,1818.425 892.165,1818.425",
+        "width": 29.346,
+        "height": 104.882,
+        "interchange": true
+      },
+      "at-vienna:stop:13": {
+        "path": "M893.159,1371.072 C885.344,1371.072 878.985,1364.714 878.985,1356.899 L878.985,1318.632 C878.985,1310.817 885.344,1304.458 893.159,1304.458 C900.974,1304.458 907.332,1310.817 907.332,1318.632 L907.332,1356.899 C907.332,1364.714 900.974,1371.072 893.159,1371.072",
+        "width": 28.347,
+        "height": 66.614,
+        "interchange": true
+      },
+      "at-vienna:stop:29": {
+        "path": "M1470.271,1344.944 C1462.575,1344.944 1456.314,1338.683 1456.314,1330.987 L1456.314,1330.554 C1456.314,1322.859 1462.575,1316.597 1470.271,1316.597 L1572.750,1316.597 C1580.447,1316.597 1586.708,1322.859 1586.708,1330.554 L1586.708,1330.987 C1586.708,1338.683 1580.447,1344.944 1572.750,1344.944 Z",
+        "width": 130.394,
+        "height": 28.347,
+        "interchange": true
+      },
+      "at-vienna:stop:72": {
+        "path": "M1537.582,1093.488 C1529.767,1093.488 1523.409,1087.130 1523.409,1079.315 L1523.409,1028.291 C1523.409,1020.476 1529.767,1014.117 1537.582,1014.117 C1545.397,1014.117 1551.755,1020.476 1551.755,1028.291 L1551.755,1079.315 C1551.755,1087.130 1545.397,1093.488 1537.582,1093.488",
+        "width": 28.346,
+        "height": 79.371,
+        "interchange": true
+      },
+      "at-vienna:stop:61": {
+        "path": "M2425.681,1055.229 C2417.866,1055.229 2411.507,1048.871 2411.507,1041.056 L2411.507,990.032 C2411.507,982.217 2417.866,975.859 2425.681,975.859 C2433.496,975.859 2439.854,982.217 2439.854,990.032 L2439.854,1041.056 C2439.854,1048.871 2433.496,1055.229 2425.681,1055.229",
+        "width": 28.347,
+        "height": 79.37,
+        "interchange": true
+      },
+      "at-vienna:stop:31": {
+        "path": "M1296.460,1546.471 C1288.645,1546.471 1282.287,1540.114 1282.287,1532.298 L1282.287,1506.786 C1282.287,1498.971 1288.645,1492.614 1296.460,1492.614 C1304.275,1492.614 1310.633,1498.971 1310.633,1506.786 L1310.633,1532.298 C1310.633,1540.114 1304.275,1546.471 1296.460,1546.471",
+        "width": 28.346,
+        "height": 53.857,
+        "interchange": true
+      },
+      "at-vienna:stop:103": {
+        "path": "M626.935,1386.536 C623.149,1386.536 619.590,1385.061 616.913,1382.385 L598.873,1364.345 C593.348,1358.819 593.347,1349.828 598.873,1344.301 C601.550,1341.624 605.109,1340.150 608.895,1340.150 C612.681,1340.150 616.240,1341.624 618.917,1344.301 L636.957,1362.340 C639.634,1365.017 641.108,1368.577 641.108,1372.363 C641.108,1376.148 639.634,1379.708 636.956,1382.385 C634.280,1385.061 630.721,1386.536 626.935,1386.536",
+        "width": 42.235,
+        "height": 46.386,
+        "interchange": true
+      },
+      "at-vienna:stop:2025-139": {
+        "path": "M1990.183,2164.978 C1986.397,2164.978 1982.837,2163.503 1980.161,2160.827 C1974.634,2155.300 1974.634,2146.309 1980.161,2140.783 L1998.201,2122.744 C2000.877,2120.066 2004.436,2118.591 2008.222,2118.591 C2012.008,2118.591 2015.567,2120.066 2018.244,2122.744 C2023.770,2128.269 2023.770,2137.261 2018.244,2142.787 L2000.204,2160.827 C1997.528,2163.503 1993.968,2164.978 1990.183,2164.978",
+        "width": 38.083,
+        "height": 46.387,
+        "interchange": true
+      },
+      "at-vienna:stop:0": {
+        "path": "M1467.736,633.888 C1463.951,633.888 1460.391,632.414 1457.715,629.737 L1421.635,593.657 C1416.109,588.132 1416.109,579.140 1421.635,573.614 C1424.312,570.936 1427.871,569.462 1431.657,569.462 C1435.443,569.462 1439.002,570.936 1441.678,573.613 L1477.758,609.693 C1483.285,615.219 1483.285,624.210 1477.758,629.737 C1475.081,632.414 1471.522,633.888 1467.736,633.888",
+        "width": 56.123,
+        "height": 64.426,
+        "interchange": true
+      },
+      "at-vienna:stop:99": {
+        "path": "M1053.176,1784.910 C1045.361,1784.910 1039.003,1778.553 1039.003,1770.737 L1039.003,1732.470 C1039.003,1724.654 1045.361,1718.297 1053.176,1718.297 C1060.991,1718.297 1067.349,1724.654 1067.349,1732.470 L1067.349,1770.737 C1067.349,1778.553 1060.991,1784.910 1053.176,1784.910",
+        "width": 28.346,
+        "height": 66.613,
+        "interchange": true
+      },
+      "at-vienna:stop:90": {
+        "path": "M1296.535,1812.409 C1288.720,1812.409 1282.362,1806.052 1282.362,1798.236 L1282.362,1747.213 C1282.362,1739.397 1288.720,1733.040 1296.535,1733.040 C1304.350,1733.040 1310.708,1739.397 1310.708,1747.213 L1310.708,1798.236 C1310.708,1806.052 1304.350,1812.409 1296.535,1812.409",
+        "width": 28.346,
+        "height": 79.369,
+        "interchange": true
+      },
+      "at-vienna:stop:101": {
+        "path": "M1536.976,1627.475 C1529.160,1627.475 1522.803,1621.118 1522.803,1613.302 L1522.803,1587.789 C1522.803,1579.974 1529.160,1573.617 1536.976,1573.617 C1544.791,1573.617 1551.149,1579.974 1551.149,1587.789 L1551.149,1613.302 C1551.149,1621.118 1544.791,1627.475 1536.976,1627.475",
+        "width": 28.346,
+        "height": 53.858,
+        "interchange": true
+      },
+      "at-vienna:stop:50": {
+        "path": "M1282.5 1320.7 Q1282.5 1310.7 1292.5 1310.7 L1300.5 1310.7 Q1310.5 1310.7 1310.5 1320.7 L1310.5 1340.7 Q1310.5 1350.7 1300.5 1350.7 L1292.5 1350.7 Q1282.5 1350.7 1282.5 1340.7 Z",
+        "width": 28,
+        "height": 40,
+        "interchange": true
+      },
+      "at-vienna:stop:lina-loos-platz": {
+        "path": "M2318.718 1074.324 C2318.718 1079.754 2314.316 1084.156 2308.886 1084.156 C2303.456 1084.156 2299.054 1079.754 2299.054 1074.324 C2299.054 1068.894 2303.456 1064.492 2308.886 1064.492 C2314.316 1064.492 2318.718 1068.894 2318.718 1074.324 Z",
+        "width": 19.664,
+        "height": 19.664,
+        "interchange": false
+      }
+    },
+    "segments": [
+      {
+        "id": "curve-82",
+        "path": "M1466.883,608.824 L1269.324,806.383 L1259.517,816.190 C1254.757,820.950 1248.300,823.625 1241.567,823.625 L1225.575,823.625 L1118.411,823.625 C1111.679,823.625 1105.222,826.299 1100.461,831.060 L900.549,1030.972 C895.789,1035.733 893.114,1042.189 893.114,1048.922 L893.115,1799.557 C893.115,1799.557 891.250,1802.232 886.489,1806.992 L551.722,2141.759",
+        "routeIds": [
+          "at-vienna:route:U6"
+        ],
+        "color": "#98662f",
+        "width": 17.008
+      },
+      {
+        "id": "curve-83",
+        "path": "M1133.982,707.635 L1133.982,861.744 C1133.982,868.510 1136.670,874.999 1141.454,879.783 L1467.929,1206.256 C1472.690,1211.016 1475.364,1217.473 1475.364,1224.205 L1475.364,1436.664 C1475.364,1443.397 1472.690,1449.854 1467.929,1454.614 L1398.529,1524.014 C1393.768,1528.775 1387.311,1531.449 1380.579,1531.449 L479.756,1531.449",
+        "routeIds": [
+          "at-vienna:route:U4"
+        ],
+        "color": "#009e62",
+        "width": 17.008
+      },
+      {
+        "id": "curve-84",
+        "path": "M640.814,1082.808 L881.181,1323.175 C885.941,1327.935 892.396,1330.609 899.129,1330.610 L1546.304,1330.682 C1553.036,1330.683 1559.492,1333.357 1564.251,1338.117 L1780.498,1554.364 C1785.255,1559.121 1787.929,1565.571 1787.933,1572.299 L1788.049,1771.173",
+        "routeIds": [
+          "at-vienna:route:U3"
+        ],
+        "color": "#f47c13",
+        "width": 17.008
+      },
+      {
+        "id": "curve-85",
+        "path": "M2461.336,1147.808 L2461.336,1059.706 C2461.336,1045.687 2449.971,1034.322 2435.951,1034.322 L2359.725,1034.322 C2352.993,1034.322 2346.536,1036.996 2341.775,1041.756 L2242.186,1141.346 C2237.425,1146.107 2230.968,1148.781 2224.236,1148.781 L2137.635,1148.780 C2130.903,1148.780 2124.446,1151.454 2119.685,1156.215 L1933.968,1341.932 C1924.055,1351.846 1907.982,1351.846 1898.069,1341.932 L1624.010,1067.873 C1619.249,1063.113 1612.792,1060.438 1606.060,1060.438 L1313.136,1060.441 C1306.404,1060.441 1299.947,1063.116 1295.186,1067.876 L1111.964,1251.099 C1107.204,1255.859 1104.529,1262.316 1104.529,1269.048 L1104.529,1393.854 C1104.529,1400.586 1107.204,1407.043 1111.964,1411.803 L1200.363,1500.202 C1205.123,1504.963 1211.580,1507.637 1218.313,1507.637 L1295.342,1507.637",
+        "routeIds": [
+          "at-vienna:route:U2"
+        ],
+        "color": "#a855b5",
+        "width": 17.008
+      },
+      {
+        "id": "curve-86",
+        "path": "M2026.888,569.954 L1303.895,1294.738 C1299.134,1299.499 1296.460,1305.956 1296.460,1312.688 L1296.460,1901.570 C1296.460,1908.303 1299.134,1914.759 1303.895,1919.520 L1526.177,2141.802",
+        "routeIds": [
+          "at-vienna:route:U1"
+        ],
+        "color": "#ed1c24",
+        "width": 17.008
+      },
+      {
+        "id": "curve-49",
+        "path": "M1122.837,707.635 L1279.742,707.634 C1286.474,707.634 1292.931,710.309 1297.692,715.069 L1320.806,738.183",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-52",
+        "path": "M892.353,728.458 L905.739,715.072 C910.558,710.253 917.111,707.573 923.926,707.637 L1122.837,707.635",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-55",
+        "path": "M631.645,1083.824 L631.645,999.681 C631.645,992.949 634.319,986.492 639.080,981.731 L653.261,967.550",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-58",
+        "path": "M608.788,1354.671 L624.211,1339.248 C628.972,1334.487 631.647,1328.030 631.647,1321.298 L631.646,1210.526",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-61",
+        "path": "M480.615,1443.685 L509.258,1443.686 C515.991,1443.686 522.448,1441.011 527.208,1436.251 L614.425,1349.034",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "line-8",
+        "path": "M813.050,807.761 L892.353,728.458",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "line-13",
+        "path": "M733.009,887.802 L813.050,807.761",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "line-18",
+        "path": "M653.262,967.549 L733.009,887.802",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "line-25",
+        "path": "M631.646,1210.526 L631.646,1083.823",
+        "routeIds": [
+          "at-vienna:route:S45"
+        ],
+        "color": "#a8c922",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-64",
+        "path": "M1323.493,725.985 L1323.493,712.116 C1323.493,705.384 1326.167,698.927 1330.928,694.166 L1342.237,682.858 L1436.657,588.438",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4",
+          "at-vienna:route:S7"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-67",
+        "path": "M1399.819,902.356 L1344.710,847.247 L1341.097,843.618 L1331.290,833.811 C1326.530,829.050 1323.855,822.593 1323.855,815.861 L1323.855,789.932 L1323.657,754.939",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4",
+          "at-vienna:route:S7"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-70",
+        "path": "M1533.406,1037.045 C1532.338,1035.249 1531.043,1033.578 1529.541,1032.076 L1399.819,902.356",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4",
+          "at-vienna:route:S7"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-73",
+        "path": "M1536.975,1330.771 L1536.975,1050.026 C1536.975,1045.418 1535.722,1040.939 1533.405,1037.045",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4",
+          "at-vienna:route:S7"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-77",
+        "path": "M1431.178,1707.644 L1529.540,1609.282 C1532.049,1606.773 1533.979,1603.792 1535.243,1600.548",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-80",
+        "path": "M1296.535,1752.061 L1376.247,1752.061 C1382.980,1752.061 1389.436,1749.387 1394.197,1744.626 L1431.178,1707.645",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "line-42",
+        "path": "M1536.975,1591.332 L1536.975,1330.770",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4",
+          "at-vienna:route:S7"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "line-51",
+        "path": "M1053.176,1752.060 L1296.535,1752.061",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "line-56",
+        "path": "M892.964,1752.059 L1053.176,1752.059",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#ec77ad",
+        "width": 14.173,
+        "sleepers": true
+      },
+      {
+        "id": "curve-87",
+        "path": "M269.992,2141.810 L649.346,1762.456 L651.195,1760.720 L655.147,1756.768 C655.147,1756.768 658.783,1752.770 666.507,1752.770 L673.963,1752.770 L679.168,1752.770 L859.642,1752.770",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "curve-88",
+        "path": "M217.829,1467.572 L526.220,1467.572 C531.859,1467.572 537.266,1465.332 541.253,1461.345 L637.470,1365.128 L641.423,1361.176 C641.423,1361.176 645.059,1357.178 652.783,1357.178 L660.239,1357.178 L891.724,1357.178",
+        "routeIds": [
+          "at-vienna:route:S50"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "curve-90",
+        "path": "M1850.038,2141.784 L1515.065,1805.735 C1511.251,1801.900 1506.066,1799.745 1500.658,1799.747 L997.726,1799.976 L912.640,1799.976 C905.056,1799.976 901.266,1809.152 906.639,1814.504 L928.348,1836.131 C932.332,1840.101 937.728,1842.329 943.352,1842.329 L1058.283,1842.329 C1063.921,1842.329 1069.329,1844.569 1073.316,1848.556 L1166.114,1941.354 C1170.101,1945.341 1172.340,1950.748 1172.340,1956.387 L1172.340,2141.759",
+        "routeIds": [
+          "at-vienna:route:S60"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "curve-91",
+        "path": "M1536.765,1638.585 L1536.765,1649.468 C1536.765,1654.911 1538.950,1660.126 1542.829,1663.943 L1651.057,1770.438 L1666.031,1785.412 L1915.306,2034.687",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "curve-92",
+        "path": "M1022.638,478.925 L1099.605,555.892 C1103.414,559.701 1105.553,564.866 1105.553,570.252 L1105.554,947.245",
+        "routeIds": [
+          "at-vienna:route:S40"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "curve-93",
+        "path": "M1350.694,378.261 L1455.027,482.594 L1457.900,485.466 C1461.709,489.276 1463.848,494.441 1463.848,499.827 L1463.848,560.024",
+        "routeIds": [
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "curve-95",
+        "path": "M480.615,1491.765 L550.187,1491.765 C561.929,1491.765 571.447,1501.283 571.447,1513.025 L571.447,1629.815 C571.447,1635.453 573.687,1640.861 577.674,1644.848 L704.774,1771.948 C708.761,1775.935 714.168,1778.175 719.807,1778.175 L1779.244,1778.175 C1784.882,1778.175 1790.290,1775.935 1794.277,1771.948 L2082.241,1483.983 C2086.228,1479.996 2088.468,1474.589 2088.468,1468.950 L2088.468,1011.707 C2088.468,999.966 2097.986,990.447 2109.728,990.447 L2425.680,990.447",
+        "routeIds": [
+          "at-vienna:route:S80"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "north-common",
+        "path": "M1463.61 560.26 L2017.31 560.26",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "north-s1",
+        "path": "M2017.31 560.26 L2269.98 560.26",
+        "routeIds": [
+          "at-vienna:route:S1"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-86",
+        "path": "M2159.172,428.901 L2017.314,577.933",
+        "routeIds": [
+          "at-vienna:route:S2"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-75",
+        "path": "M1962.598,2080.913 L1963.597,2081.919",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-76",
+        "path": "M1972.428,2090.816 L2001.128,2119.731",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          3.134,
+          12.536
+        ]
+      },
+      {
+        "id": "line-77",
+        "path": "M2005.543,2124.179 L2006.542,2125.185",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-78",
+        "path": "M1915.306,2034.687 L1916.320,2035.678",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-79",
+        "path": "M1923.864,2043.051 L1957.813,2076.235",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.637,
+          10.55
+        ]
+      },
+      {
+        "id": "line-80",
+        "path": "M1961.584,2079.923 L1962.598,2080.914",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-60",
+        "path": "M186.109,2225.692 L187.375,2224.426",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-61",
+        "path": "M195.249,2216.552 L264.798,2147.003",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          3.712,
+          11.135
+        ]
+      },
+      {
+        "id": "line-62",
+        "path": "M268.735,2143.067 L270.001,2141.801",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-63",
+        "path": "M108.013,1467.572 L109.430,1467.572",
+        "routeIds": [
+          "at-vienna:route:S50"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-64",
+        "path": "M120.403,1467.572 L210.926,1467.572",
+        "routeIds": [
+          "at-vienna:route:S50"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.743,
+          10.972
+        ]
+      },
+      {
+        "id": "line-65",
+        "path": "M216.412,1467.572 L217.829,1467.572",
+        "routeIds": [
+          "at-vienna:route:S50"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-66",
+        "path": "M1172.339,2141.759 L1172.339,2143.247",
+        "routeIds": [
+          "at-vienna:route:S60"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-67",
+        "path": "M1172.339,2154.364 L1172.339,2218.281",
+        "routeIds": [
+          "at-vienna:route:S60"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.779,
+          11.116
+        ]
+      },
+      {
+        "id": "line-68",
+        "path": "M1172.339,2223.839 L1172.339,2225.327",
+        "routeIds": [
+          "at-vienna:route:S60"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-69",
+        "path": "M1933.041,2225.626 L1932.044,2224.619",
+        "routeIds": [
+          "at-vienna:route:S60"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-70",
+        "path": "M1923.736,2216.226 L1855.189,2146.988",
+        "routeIds": [
+          "at-vienna:route:S60"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.952,
+          11.81
+        ]
+      },
+      {
+        "id": "line-71",
+        "path": "M1851.035,2142.792 L1850.038,2141.785",
+        "routeIds": [
+          "at-vienna:route:S60"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-72",
+        "path": "M2016.504,2135.222 L2017.502,2136.228",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-73",
+        "path": "M2025.390,2144.174 L2100.324,2219.668",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.799,
+          11.197
+        ]
+      },
+      {
+        "id": "line-74",
+        "path": "M2104.268,2223.641 L2105.267,2224.647",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-81",
+        "path": "M874.387,330.675 L875.389,331.677",
+        "routeIds": [
+          "at-vienna:route:S40"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-82",
+        "path": "M883.295,339.582 L1017.683,473.970",
+        "routeIds": [
+          "at-vienna:route:S40"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.795,
+          11.18
+        ]
+      },
+      {
+        "id": "line-83",
+        "path": "M1021.635,477.923 L1022.637,478.925",
+        "routeIds": [
+          "at-vienna:route:S40"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-84",
+        "path": "M2269.980,560.260 L2559.201,560.260",
+        "routeIds": [
+          "at-vienna:route:S1"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.835,
+          11.339
+        ]
+      },
+      {
+        "id": "line-87",
+        "path": "M2250.591,327.917 L2249.640,328.968",
+        "routeIds": [
+          "at-vienna:route:S2"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-88",
+        "path": "M2242.332,337.040 L2163.777,423.815",
+        "routeIds": [
+          "at-vienna:route:S2"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.722,
+          10.888
+        ]
+      },
+      {
+        "id": "line-89",
+        "path": "M2160.123,427.851 L2159.172,428.902",
+        "routeIds": [
+          "at-vienna:route:S2"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-90",
+        "path": "M1300.790,328.357 L1301.792,329.359",
+        "routeIds": [
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "line-91",
+        "path": "M1309.776,337.343 L1345.700,373.267",
+        "routeIds": [
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#00aeef",
+        "width": 5.669,
+        "dash": [
+          2.822,
+          11.29
+        ]
+      },
+      {
+        "id": "line-92",
+        "path": "M1349.691,377.258 L1350.693,378.260",
+        "routeIds": [
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#00aeef",
+        "width": 5.669
+      },
+      {
+        "id": "taper-96",
+        "path": "M856.287,1755.089 L856.287,1750.449 L882.258,1746.548 L882.258,1758.990 Z",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#ec77ad",
+        "width": 1,
+        "filled": true
+      },
+      {
+        "id": "taper-99",
+        "path": "M1534.658,1649.440 L1530.753,1622.563 L1543.198,1622.563 L1539.293,1649.440 Z",
+        "routeIds": [
+          "at-vienna:route:S7"
+        ],
+        "color": "#ec77ad",
+        "width": 1,
+        "filled": true
+      },
+      {
+        "id": "taper-102",
+        "path": "M1439.288,575.985 L1461.055,559.742 L1464.332,563.019 L1448.088,584.786 Z",
+        "routeIds": [
+          "at-vienna:route:S1",
+          "at-vienna:route:S2",
+          "at-vienna:route:S3",
+          "at-vienna:route:S4"
+        ],
+        "color": "#ec77ad",
+        "width": 1,
+        "filled": true
+      }
+    ],
+    "routePaths": {
+      "at-vienna:route:U1": "M2026.888,569.954 L1303.895,1294.738 C1299.134,1299.499 1296.460,1305.956 1296.460,1312.688 L1296.460,1901.570 C1296.460,1908.303 1299.134,1914.759 1303.895,1919.520 L1526.177,2141.802",
+      "at-vienna:route:U2": "M2461.336,1147.808 L2461.336,1059.706 C2461.336,1045.687 2449.971,1034.322 2435.951,1034.322 L2359.725,1034.322 C2352.993,1034.322 2346.536,1036.996 2341.775,1041.756 L2242.186,1141.346 C2237.425,1146.107 2230.968,1148.781 2224.236,1148.781 L2137.635,1148.780 C2130.903,1148.780 2124.446,1151.454 2119.685,1156.215 L1933.968,1341.932 C1924.055,1351.846 1907.982,1351.846 1898.069,1341.932 L1624.010,1067.873 C1619.249,1063.113 1612.792,1060.438 1606.060,1060.438 L1313.136,1060.441 C1306.404,1060.441 1299.947,1063.116 1295.186,1067.876 L1111.964,1251.099 C1107.204,1255.859 1104.529,1262.316 1104.529,1269.048 L1104.529,1393.854 C1104.529,1400.586 1107.204,1407.043 1111.964,1411.803 L1200.363,1500.202 C1205.123,1504.963 1211.580,1507.637 1218.313,1507.637 L1295.342,1507.637",
+      "at-vienna:route:U3": "M640.814,1082.808 L881.181,1323.175 C885.941,1327.935 892.396,1330.609 899.129,1330.610 L1546.304,1330.682 C1553.036,1330.683 1559.492,1333.357 1564.251,1338.117 L1780.498,1554.364 C1785.255,1559.121 1787.929,1565.571 1787.933,1572.299 L1788.049,1771.173",
+      "at-vienna:route:U4": "M1133.982,707.635 L1133.982,861.744 C1133.982,868.510 1136.670,874.999 1141.454,879.783 L1467.929,1206.256 C1472.690,1211.016 1475.364,1217.473 1475.364,1224.205 L1475.364,1436.664 C1475.364,1443.397 1472.690,1449.854 1467.929,1454.614 L1398.529,1524.014 C1393.768,1528.775 1387.311,1531.449 1380.579,1531.449 L479.756,1531.449",
+      "at-vienna:route:U6": "M1466.883,608.824 L1269.324,806.383 L1259.517,816.190 C1254.757,820.950 1248.300,823.625 1241.567,823.625 L1225.575,823.625 L1118.411,823.625 C1111.679,823.625 1105.222,826.299 1100.461,831.060 L900.549,1030.972 C895.789,1035.733 893.114,1042.189 893.114,1048.922 L893.115,1799.557 C893.115,1799.557 891.250,1802.232 886.489,1806.992 L551.722,2141.759",
+      "at-vienna:route:S1": "M1323.493,725.985 L1323.493,712.116 C1323.493,705.384 1326.167,698.927 1330.928,694.166 L1342.237,682.858 L1436.657,588.438 M1399.819,902.356 L1344.710,847.247 L1341.097,843.618 L1331.290,833.811 C1326.530,829.050 1323.855,822.593 1323.855,815.861 L1323.855,789.932 L1323.657,754.939 M1533.406,1037.045 C1532.338,1035.249 1531.043,1033.578 1529.541,1032.076 L1399.819,902.356 M1536.975,1330.771 L1536.975,1050.026 C1536.975,1045.418 1535.722,1040.939 1533.405,1037.045 M1431.178,1707.644 L1529.540,1609.282 C1532.049,1606.773 1533.979,1603.792 1535.243,1600.548 M1296.535,1752.061 L1376.247,1752.061 C1382.980,1752.061 1389.436,1749.387 1394.197,1744.626 L1431.178,1707.645 M1536.975,1591.332 L1536.975,1330.770 M1053.176,1752.060 L1296.535,1752.061 M892.964,1752.059 L1053.176,1752.059 M1463.61 560.26 L2017.31 560.26 M2017.31 560.26 L2269.98 560.26 M2269.980,560.260 L2559.201,560.260 M1439.288,575.985 L1461.055,559.742 L1464.332,563.019 L1448.088,584.786 Z M269.992,2141.810 L649.346,1762.456 L651.195,1760.720 L655.147,1756.768 C655.147,1756.768 658.783,1752.770 666.507,1752.770 L673.963,1752.770 L679.168,1752.770 L859.642,1752.770 M186.109,2225.692 L187.375,2224.426 M195.249,2216.552 L264.798,2147.003 M268.735,2143.067 L270.001,2141.801 M856.287,1755.089 L856.287,1750.449 L882.258,1746.548 L882.258,1758.990 Z",
+      "at-vienna:route:S2": "M1323.493,725.985 L1323.493,712.116 C1323.493,705.384 1326.167,698.927 1330.928,694.166 L1342.237,682.858 L1436.657,588.438 M1399.819,902.356 L1344.710,847.247 L1341.097,843.618 L1331.290,833.811 C1326.530,829.050 1323.855,822.593 1323.855,815.861 L1323.855,789.932 L1323.657,754.939 M1533.406,1037.045 C1532.338,1035.249 1531.043,1033.578 1529.541,1032.076 L1399.819,902.356 M1536.975,1330.771 L1536.975,1050.026 C1536.975,1045.418 1535.722,1040.939 1533.405,1037.045 M1431.178,1707.644 L1529.540,1609.282 C1532.049,1606.773 1533.979,1603.792 1535.243,1600.548 M1296.535,1752.061 L1376.247,1752.061 C1382.980,1752.061 1389.436,1749.387 1394.197,1744.626 L1431.178,1707.645 M1536.975,1591.332 L1536.975,1330.770 M1053.176,1752.060 L1296.535,1752.061 M892.964,1752.059 L1053.176,1752.059 M269.992,2141.810 L649.346,1762.456 L651.195,1760.720 L655.147,1756.768 C655.147,1756.768 658.783,1752.770 666.507,1752.770 L673.963,1752.770 L679.168,1752.770 L859.642,1752.770 M1463.61 560.26 L2017.31 560.26 M2159.172,428.901 L2017.314,577.933 M186.109,2225.692 L187.375,2224.426 M195.249,2216.552 L264.798,2147.003 M268.735,2143.067 L270.001,2141.801 M2250.591,327.917 L2249.640,328.968 M2242.332,337.040 L2163.777,423.815 M2160.123,427.851 L2159.172,428.902 M856.287,1755.089 L856.287,1750.449 L882.258,1746.548 L882.258,1758.990 Z M1439.288,575.985 L1461.055,559.742 L1464.332,563.019 L1448.088,584.786 Z",
+      "at-vienna:route:S3": "M1323.493,725.985 L1323.493,712.116 C1323.493,705.384 1326.167,698.927 1330.928,694.166 L1342.237,682.858 L1436.657,588.438 M1399.819,902.356 L1344.710,847.247 L1341.097,843.618 L1331.290,833.811 C1326.530,829.050 1323.855,822.593 1323.855,815.861 L1323.855,789.932 L1323.657,754.939 M1533.406,1037.045 C1532.338,1035.249 1531.043,1033.578 1529.541,1032.076 L1399.819,902.356 M1536.975,1330.771 L1536.975,1050.026 C1536.975,1045.418 1535.722,1040.939 1533.405,1037.045 M1431.178,1707.644 L1529.540,1609.282 C1532.049,1606.773 1533.979,1603.792 1535.243,1600.548 M1296.535,1752.061 L1376.247,1752.061 C1382.980,1752.061 1389.436,1749.387 1394.197,1744.626 L1431.178,1707.645 M1536.975,1591.332 L1536.975,1330.770 M1053.176,1752.060 L1296.535,1752.061 M892.964,1752.059 L1053.176,1752.059 M269.992,2141.810 L649.346,1762.456 L651.195,1760.720 L655.147,1756.768 C655.147,1756.768 658.783,1752.770 666.507,1752.770 L673.963,1752.770 L679.168,1752.770 L859.642,1752.770 M1350.694,378.261 L1455.027,482.594 L1457.900,485.466 C1461.709,489.276 1463.848,494.441 1463.848,499.827 L1463.848,560.024 M186.109,2225.692 L187.375,2224.426 M195.249,2216.552 L264.798,2147.003 M268.735,2143.067 L270.001,2141.801 M1300.790,328.357 L1301.792,329.359 M1309.776,337.343 L1345.700,373.267 M1349.691,377.258 L1350.693,378.260 M856.287,1755.089 L856.287,1750.449 L882.258,1746.548 L882.258,1758.990 Z M1439.288,575.985 L1461.055,559.742 L1464.332,563.019 L1448.088,584.786 Z",
+      "at-vienna:route:S4": "M1323.493,725.985 L1323.493,712.116 C1323.493,705.384 1326.167,698.927 1330.928,694.166 L1342.237,682.858 L1436.657,588.438 M1399.819,902.356 L1344.710,847.247 L1341.097,843.618 L1331.290,833.811 C1326.530,829.050 1323.855,822.593 1323.855,815.861 L1323.855,789.932 L1323.657,754.939 M1533.406,1037.045 C1532.338,1035.249 1531.043,1033.578 1529.541,1032.076 L1399.819,902.356 M1536.975,1330.771 L1536.975,1050.026 C1536.975,1045.418 1535.722,1040.939 1533.405,1037.045 M1431.178,1707.644 L1529.540,1609.282 C1532.049,1606.773 1533.979,1603.792 1535.243,1600.548 M1296.535,1752.061 L1376.247,1752.061 C1382.980,1752.061 1389.436,1749.387 1394.197,1744.626 L1431.178,1707.645 M1536.975,1591.332 L1536.975,1330.770 M1053.176,1752.060 L1296.535,1752.061 M892.964,1752.059 L1053.176,1752.059 M269.992,2141.810 L649.346,1762.456 L651.195,1760.720 L655.147,1756.768 C655.147,1756.768 658.783,1752.770 666.507,1752.770 L673.963,1752.770 L679.168,1752.770 L859.642,1752.770 M1350.694,378.261 L1455.027,482.594 L1457.900,485.466 C1461.709,489.276 1463.848,494.441 1463.848,499.827 L1463.848,560.024 M186.109,2225.692 L187.375,2224.426 M195.249,2216.552 L264.798,2147.003 M268.735,2143.067 L270.001,2141.801 M1300.790,328.357 L1301.792,329.359 M1309.776,337.343 L1345.700,373.267 M1349.691,377.258 L1350.693,378.260 M856.287,1755.089 L856.287,1750.449 L882.258,1746.548 L882.258,1758.990 Z M1439.288,575.985 L1461.055,559.742 L1464.332,563.019 L1448.088,584.786 Z",
+      "at-vienna:route:S7": "M1323.493,725.985 L1323.493,712.116 C1323.493,705.384 1326.167,698.927 1330.928,694.166 L1342.237,682.858 L1436.657,588.438 M1399.819,902.356 L1344.710,847.247 L1341.097,843.618 L1331.290,833.811 C1326.530,829.050 1323.855,822.593 1323.855,815.861 L1323.855,789.932 L1323.657,754.939 M1533.406,1037.045 C1532.338,1035.249 1531.043,1033.578 1529.541,1032.076 L1399.819,902.356 M1536.975,1330.771 L1536.975,1050.026 C1536.975,1045.418 1535.722,1040.939 1533.405,1037.045 M1536.975,1591.332 L1536.975,1330.770 M1536.765,1638.585 L1536.765,1649.468 C1536.765,1654.911 1538.950,1660.126 1542.829,1663.943 L1651.057,1770.438 L1666.031,1785.412 L1915.306,2034.687 M1962.598,2080.913 L1963.597,2081.919 M1972.428,2090.816 L2001.128,2119.731 M2005.543,2124.179 L2006.542,2125.185 M1915.306,2034.687 L1916.320,2035.678 M1923.864,2043.051 L1957.813,2076.235 M1961.584,2079.923 L1962.598,2080.914 M2016.504,2135.222 L2017.502,2136.228 M2025.390,2144.174 L2100.324,2219.668 M2104.268,2223.641 L2105.267,2224.647 M1534.658,1649.440 L1530.753,1622.563 L1543.198,1622.563 L1539.293,1649.440 Z",
+      "at-vienna:route:S40": "M1022.638,478.925 L1099.605,555.892 C1103.414,559.701 1105.553,564.866 1105.553,570.252 L1105.554,947.245 M874.387,330.675 L875.389,331.677 M883.295,339.582 L1017.683,473.970 M1021.635,477.923 L1022.637,478.925",
+      "at-vienna:route:S45": "M1122.837,707.635 L1279.742,707.634 C1286.474,707.634 1292.931,710.309 1297.692,715.069 L1320.806,738.183 M892.353,728.458 L905.739,715.072 C910.558,710.253 917.111,707.573 923.926,707.637 L1122.837,707.635 M631.645,1083.824 L631.645,999.681 C631.645,992.949 634.319,986.492 639.080,981.731 L653.261,967.550 M608.788,1354.671 L624.211,1339.248 C628.972,1334.487 631.647,1328.030 631.647,1321.298 L631.646,1210.526 M480.615,1443.685 L509.258,1443.686 C515.991,1443.686 522.448,1441.011 527.208,1436.251 L614.425,1349.034 M813.050,807.761 L892.353,728.458 M733.009,887.802 L813.050,807.761 M653.262,967.549 L733.009,887.802 M631.646,1210.526 L631.646,1083.823",
+      "at-vienna:route:S50": "M217.829,1467.572 L526.220,1467.572 C531.859,1467.572 537.266,1465.332 541.253,1461.345 L637.470,1365.128 L641.423,1361.176 C641.423,1361.176 645.059,1357.178 652.783,1357.178 L660.239,1357.178 L891.724,1357.178 M108.013,1467.572 L109.430,1467.572 M120.403,1467.572 L210.926,1467.572 M216.412,1467.572 L217.829,1467.572",
+      "at-vienna:route:S60": "M1850.038,2141.784 L1515.065,1805.735 C1511.251,1801.900 1506.066,1799.745 1500.658,1799.747 L997.726,1799.976 L912.640,1799.976 C905.056,1799.976 901.266,1809.152 906.639,1814.504 L928.348,1836.131 C932.332,1840.101 937.728,1842.329 943.352,1842.329 L1058.283,1842.329 C1063.921,1842.329 1069.329,1844.569 1073.316,1848.556 L1166.114,1941.354 C1170.101,1945.341 1172.340,1950.748 1172.340,1956.387 L1172.340,2141.759 M1172.339,2141.759 L1172.339,2143.247 M1172.339,2154.364 L1172.339,2218.281 M1172.339,2223.839 L1172.339,2225.327 M1933.041,2225.626 L1932.044,2224.619 M1923.736,2216.226 L1855.189,2146.988 M1851.035,2142.792 L1850.038,2141.785",
+      "at-vienna:route:S80": "M480.615,1491.765 L550.187,1491.765 C561.929,1491.765 571.447,1501.283 571.447,1513.025 L571.447,1629.815 C571.447,1635.453 573.687,1640.861 577.674,1644.848 L704.774,1771.948 C708.761,1775.935 714.168,1778.175 719.807,1778.175 L1779.244,1778.175 C1784.882,1778.175 1790.290,1775.935 1794.277,1771.948 L2082.241,1483.983 C2086.228,1479.996 2088.468,1474.589 2088.468,1468.950 L2088.468,1011.707 C2088.468,999.966 2097.986,990.447 2109.728,990.447 L2425.680,990.447"
+    },
+    "backgroundPaths": [],
+    "backgroundAreas": [
+      {
+        "id": "water-40",
+        "path": "M1525.233,718.306 C1544.060,720.016 1595.402,709.749 1646.744,761.091 C1698.089,812.433 1883.672,998.195 1893.190,1010.960 C1902.708,1023.724 1908.592,1046.900 1903.457,1069.148 C1898.325,1091.396 1905.168,1129.050 1929.130,1142.741 C1953.092,1156.429 1953.092,1146.166 1956.513,1118.779 C1971.069,1002.351 1935.052,982.233 1913.731,959.617 C1857.250,899.717 1680.973,720.018 1660.435,699.481 C1639.898,678.943 1617.650,663.541 1574.864,665.252 C1532.079,666.964 1487.583,666.964 1487.583,666.964 C1487.583,666.964 1468.756,668.675 1473.891,687.500 C1479.026,706.327 1506.410,716.595 1525.233,718.306"
+      },
+      {
+        "id": "water-41",
+        "path": "M2543.434,1810.748 C2550.665,1817.980 2574.914,1804.577 2538.764,1768.428 C2502.614,1732.278 1127.371,357.039 1118.335,348.000 C1109.298,338.964 1093.129,326.217 1082.667,329.449 C1072.207,332.678 1079.533,343.427 1092.184,356.078 C1104.835,368.730 2536.204,1803.521 2543.434,1810.748"
+      },
+      {
+        "id": "water-43",
+        "path": "M2533.650,1838.617 C2499.421,1804.388 1102.815,394.093 1052.467,347.165 C1041.286,336.743 921.229,294.654 1007.697,381.124 C1018.760,392.187 1128.814,502.352 1173.658,547.391 C1168.831,581.632 1168.796,750.285 1167.121,808.956 C1165.410,868.856 1187.658,880.835 1206.483,899.662 C1225.310,918.487 1815.749,1508.927 1849.978,1543.156 C1884.207,1577.385 1937.812,1579.327 1944.109,1579.239 C1983.220,1578.692 2173.927,1583.579 2192.583,1571.396 C2360.972,1740.636 2501.020,1881.287 2517.616,1897.886 C2573.460,1953.728 2567.877,1872.842 2533.650,1838.617 Z M1973.203,1543.156 C1901.320,1543.156 1887.849,1534.549 1881.006,1527.707 C1874.157,1520.857 1282.435,935.616 1218.463,873.990 C1192.551,849.029 1196.215,810.668 1196.215,800.398 C1196.216,791.582 1202.520,625.124 1204.305,578.174 C1413.848,788.665 1850.109,1227.190 2159.172,1537.816 C2123.570,1538.614 2032.646,1543.156 1973.203,1543.156 Z",
+        "fillRule": "evenodd"
+      },
+      {
+        "id": "water-44",
+        "path": "M2376.532,1149.909 C2394.220,1140.427 2394.481,1137.122 2412.370,1155.710 C2420.447,1164.103 2427.657,1170.452 2441.302,1167.640 C2457.515,1164.298 2460.926,1153.983 2433.655,1127.034 C2396.162,1089.982 2396.896,1091.484 2356.533,1127.281 C2341.966,1140.197 2358.601,1159.521 2376.532,1149.909"
+      }
+    ],
+    "bridges": [
+      {
+        "id": "u1-alte-donau",
+        "path": "M1710.451 887.481 L1786.451 811.481",
+        "width": 48
+      }
+    ]
+  }
+}

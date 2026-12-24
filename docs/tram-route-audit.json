@@ -1,0 +1,5131 @@
+[
+  {
+    "line": "1",
+    "stops": 30,
+    "connections": [
+      {
+        "from": "Prater, Hauptallee",
+        "to": "Wittelsbachstraße",
+        "sourceEdges": [
+          2132
+        ]
+      },
+      {
+        "from": "Wittelsbachstraße",
+        "to": "Löwengasse",
+        "sourceEdges": [
+          2132
+        ]
+      },
+      {
+        "from": "Löwengasse",
+        "to": "Hetzgasse",
+        "sourceEdges": [
+          2132,
+          1112
+        ]
+      },
+      {
+        "from": "Hetzgasse",
+        "to": "Radetzkyplatz",
+        "sourceEdges": [
+          1112,
+          569
+        ]
+      },
+      {
+        "from": "Radetzkyplatz",
+        "to": "Hintere Zollamtsstraße",
+        "sourceEdges": [
+          569
+        ]
+      },
+      {
+        "from": "Hintere Zollamtsstraße",
+        "to": "Julius-Raab-Platz",
+        "sourceEdges": [
+          569,
+          1344
+        ]
+      },
+      {
+        "from": "Julius-Raab-Platz",
+        "to": "Schwedenplatz",
+        "sourceEdges": [
+          1344
+        ]
+      },
+      {
+        "from": "Schwedenplatz",
+        "to": "Salztorbrücke",
+        "sourceEdges": [
+          2448,
+          1344
+        ]
+      },
+      {
+        "from": "Salztorbrücke",
+        "to": "Schottenring",
+        "sourceEdges": [
+          1344
+        ]
+      },
+      {
+        "from": "Schottenring",
+        "to": "Börse",
+        "sourceEdges": [
+          1344
+        ]
+      },
+      {
+        "from": "Börse",
+        "to": "Schottentor",
+        "sourceEdges": [
+          1344
+        ]
+      },
+      {
+        "from": "Schottentor",
+        "to": "Rathausplatz/Burgtheater",
+        "sourceEdges": [
+          1344,
+          1341
+        ]
+      },
+      {
+        "from": "Rathausplatz/Burgtheater",
+        "to": "Parlament",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Parlament",
+        "to": "Parlament/Volkstheater",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Parlament/Volkstheater",
+        "to": "Burgring",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Burgring",
+        "to": "Oper/Karlsplatz",
+        "sourceEdges": [
+          1341,
+          1334
+        ]
+      },
+      {
+        "from": "Oper/Karlsplatz",
+        "to": "Resselgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Resselgasse",
+        "to": "Paulanergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Paulanergasse",
+        "to": "Mayerhofgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Mayerhofgasse",
+        "to": "Johann-Strauß-Gasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Johann-Strauß-Gasse",
+        "to": "Laurenzgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Laurenzgasse",
+        "to": "Kliebergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Kliebergasse",
+        "to": "Matzleinsdorfer Platz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Matzleinsdorfer Platz",
+        "to": "Knöllgasse",
+        "sourceEdges": [
+          3307
+        ]
+      },
+      {
+        "from": "Knöllgasse",
+        "to": "Davidgasse",
+        "sourceEdges": [
+          3307,
+          3302
+        ]
+      },
+      {
+        "from": "Davidgasse",
+        "to": "Knöllgasse/Troststraße",
+        "sourceEdges": [
+          3302
+        ]
+      },
+      {
+        "from": "Knöllgasse/Troststraße",
+        "to": "Windtenstraße",
+        "sourceEdges": [
+          3302
+        ]
+      },
+      {
+        "from": "Windtenstraße",
+        "to": "Stefan-Fadinger-Platz",
+        "sourceEdges": [
+          3302,
+          997
+        ]
+      },
+      {
+        "from": "Resselgasse",
+        "to": "Karlsplatz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Karlsplatz",
+        "to": "Oper/Karlsplatz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      }
+    ]
+  },
+  {
+    "line": "10",
+    "stops": 21,
+    "connections": [
+      {
+        "from": "Dornbach",
+        "to": "Liebknechtgasse",
+        "sourceEdges": [
+          1302,
+          1301,
+          1503
+        ]
+      },
+      {
+        "from": "Liebknechtgasse",
+        "to": "Sandleitengasse",
+        "sourceEdges": [
+          1035
+        ]
+      },
+      {
+        "from": "Sandleitengasse",
+        "to": "Maroltingergasse",
+        "sourceEdges": [
+          1035
+        ]
+      },
+      {
+        "from": "Maroltingergasse",
+        "to": "Rankgasse",
+        "sourceEdges": [
+          376
+        ]
+      },
+      {
+        "from": "Rankgasse",
+        "to": "Joachimsthalerplatz",
+        "sourceEdges": [
+          376
+        ]
+      },
+      {
+        "from": "Joachimsthalerplatz",
+        "to": "Gutraterplatz",
+        "sourceEdges": [
+          2569
+        ]
+      },
+      {
+        "from": "Gutraterplatz",
+        "to": "Kendlerstraße",
+        "sourceEdges": [
+          3297
+        ]
+      },
+      {
+        "from": "Kendlerstraße",
+        "to": "Laurentiusplatz",
+        "sourceEdges": [
+          3297,
+          2536
+        ]
+      },
+      {
+        "from": "Laurentiusplatz",
+        "to": "Hütteldorfer Straße",
+        "sourceEdges": [
+          2536
+        ]
+      },
+      {
+        "from": "Hütteldorfer Straße",
+        "to": "Reinlgasse/Märzstraße",
+        "sourceEdges": [
+          2536
+        ]
+      },
+      {
+        "from": "Reinlgasse/Märzstraße",
+        "to": "Reinlgasse",
+        "sourceEdges": [
+          2536
+        ]
+      },
+      {
+        "from": "Reinlgasse",
+        "to": "Linzer Straße",
+        "sourceEdges": [
+          891
+        ]
+      },
+      {
+        "from": "Linzer Straße",
+        "to": "Schloss Schönbrunn",
+        "sourceEdges": [
+          681,
+          893
+        ]
+      },
+      {
+        "from": "Schloss Schönbrunn",
+        "to": "Hietzing",
+        "sourceEdges": [
+          2537
+        ]
+      },
+      {
+        "from": "Hietzing",
+        "to": "Dommayergasse",
+        "sourceEdges": [
+          1262
+        ]
+      },
+      {
+        "from": "Dommayergasse",
+        "to": "Wenzgasse",
+        "sourceEdges": [
+          1262
+        ]
+      },
+      {
+        "from": "Wenzgasse",
+        "to": "Fichtnergasse",
+        "sourceEdges": [
+          1262
+        ]
+      },
+      {
+        "from": "Fichtnergasse",
+        "to": "Unter St. Veit, Verbindungsbahn",
+        "sourceEdges": [
+          1262
+        ]
+      },
+      {
+        "from": "Unter St. Veit, Verbindungsbahn",
+        "to": "Unter St. Veit, Hummelgasse",
+        "sourceEdges": [
+          1894
+        ]
+      },
+      {
+        "from": "Schloss Schönbrunn",
+        "to": "Penzinger Straße",
+        "sourceEdges": [
+          893
+        ]
+      },
+      {
+        "from": "Penzinger Straße",
+        "to": "Linzer Straße",
+        "sourceEdges": [
+          681
+        ]
+      }
+    ]
+  },
+  {
+    "line": "11",
+    "stops": 33,
+    "connections": [
+      {
+        "from": "Otto-Probst-Platz",
+        "to": "Tesarekplatz",
+        "sourceEdges": [
+          1218
+        ]
+      },
+      {
+        "from": "Tesarekplatz",
+        "to": "Otto-Probst-Straße",
+        "sourceEdges": [
+          1217
+        ]
+      },
+      {
+        "from": "Otto-Probst-Straße",
+        "to": "Frödenplatz",
+        "sourceEdges": [
+          1217
+        ]
+      },
+      {
+        "from": "Frödenplatz",
+        "to": "Wienerfeldgasse",
+        "sourceEdges": [
+          2044
+        ]
+      },
+      {
+        "from": "Wienerfeldgasse",
+        "to": "Sahulkastraße",
+        "sourceEdges": [
+          2044
+        ]
+      },
+      {
+        "from": "Sahulkastraße",
+        "to": "Raxstraße",
+        "sourceEdges": [
+          2044
+        ]
+      },
+      {
+        "from": "Raxstraße",
+        "to": "Troststraße/Neilreichgasse",
+        "sourceEdges": [
+          2043
+        ]
+      },
+      {
+        "from": "Troststraße/Neilreichgasse",
+        "to": "Laxenburger Straße/Troststraße",
+        "sourceEdges": [
+          2043,
+          1858,
+          1163
+        ]
+      },
+      {
+        "from": "Laxenburger Straße/Troststraße",
+        "to": "Arthaberplatz",
+        "sourceEdges": [
+          1163
+        ]
+      },
+      {
+        "from": "Arthaberplatz",
+        "to": "Quellenplatz",
+        "sourceEdges": [
+          1163
+        ]
+      },
+      {
+        "from": "Quellenplatz",
+        "to": "Reumannplatz",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Reumannplatz",
+        "to": "Gellertplatz",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Gellertplatz",
+        "to": "Schrankenberggasse",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Schrankenberggasse",
+        "to": "Absberggasse",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Absberggasse",
+        "to": "Geiereckstraße",
+        "sourceEdges": [
+          3307
+        ]
+      },
+      {
+        "from": "Geiereckstraße",
+        "to": "Geiselbergstraße",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Geiselbergstraße",
+        "to": "Polkorabplatz",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Polkorabplatz",
+        "to": "Enkplatz",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Enkplatz",
+        "to": "Braunhubergasse",
+        "sourceEdges": [
+          1945
+        ]
+      },
+      {
+        "from": "Braunhubergasse",
+        "to": "Simmering",
+        "sourceEdges": [
+          1945
+        ]
+      },
+      {
+        "from": "Simmering",
+        "to": "Fickeysstraße",
+        "sourceEdges": [
+          2053
+        ]
+      },
+      {
+        "from": "Fickeysstraße",
+        "to": "Weißenböckstraße",
+        "sourceEdges": [
+          2053
+        ]
+      },
+      {
+        "from": "Weißenböckstraße",
+        "to": "Zentralfriedhof 1.Tor",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Zentralfriedhof 1.Tor",
+        "to": "Zentralfriedhof 2.Tor",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Zentralfriedhof 2.Tor",
+        "to": "Zentralfriedhof 3.Tor",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Zentralfriedhof 3.Tor",
+        "to": "Zentralfriedhof 4.Tor",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Zentralfriedhof 4.Tor",
+        "to": "Widholzgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Widholzgasse",
+        "to": "Leberberg",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Leberberg",
+        "to": "Svetelskystraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Svetelskystraße",
+        "to": "Valiergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Valiergasse",
+        "to": "Kaiserebersdorf, Zinnergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Enkplatz",
+        "to": "Gottschalkgasse/Enkplatz",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Gottschalkgasse/Enkplatz",
+        "to": "Polkorabplatz",
+        "sourceEdges": [
+          2009
+        ]
+      }
+    ]
+  },
+  {
+    "line": "12",
+    "stops": 25,
+    "connections": [
+      {
+        "from": "Hillerstraße",
+        "to": "Jungstraße",
+        "sourceEdges": [
+          3521
+        ]
+      },
+      {
+        "from": "Jungstraße",
+        "to": "Vorgartenstraße",
+        "sourceEdges": [
+          3521
+        ]
+      },
+      {
+        "from": "Vorgartenstraße",
+        "to": "Haussteinstraße",
+        "sourceEdges": [
+          3521
+        ]
+      },
+      {
+        "from": "Haussteinstraße",
+        "to": "Bruno-Marek-Allee",
+        "sourceEdges": [
+          3521,
+          3274
+        ]
+      },
+      {
+        "from": "Bruno-Marek-Allee",
+        "to": "Rebhanngasse",
+        "sourceEdges": [
+          3272,
+          3274,
+          3532
+        ]
+      },
+      {
+        "from": "Rebhanngasse",
+        "to": "Innstraße",
+        "sourceEdges": [
+          528
+        ]
+      },
+      {
+        "from": "Innstraße",
+        "to": "Traisengasse",
+        "sourceEdges": [
+          528
+        ]
+      },
+      {
+        "from": "Traisengasse",
+        "to": "Dresdner Straße",
+        "sourceEdges": [
+          528
+        ]
+      },
+      {
+        "from": "Dresdner Straße",
+        "to": "Höchstädtplatz",
+        "sourceEdges": [
+          526,
+          527
+        ]
+      },
+      {
+        "from": "Höchstädtplatz",
+        "to": "Jägerstraße",
+        "sourceEdges": [
+          862,
+          864
+        ]
+      },
+      {
+        "from": "Jägerstraße",
+        "to": "Brigittaplatz",
+        "sourceEdges": [
+          3527
+        ]
+      },
+      {
+        "from": "Brigittaplatz",
+        "to": "Wallensteinplatz",
+        "sourceEdges": [
+          3527
+        ]
+      },
+      {
+        "from": "Wallensteinplatz",
+        "to": "Klosterneuburger Straße/Wallensteinstraße",
+        "sourceEdges": [
+          1394
+        ]
+      },
+      {
+        "from": "Klosterneuburger Straße/Wallensteinstraße",
+        "to": "Friedensbrücke",
+        "sourceEdges": [
+          1812,
+          1394,
+          1287
+        ]
+      },
+      {
+        "from": "Friedensbrücke",
+        "to": "Franz-Josefs-Bahnhof",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Franz-Josefs-Bahnhof",
+        "to": "Alserbachstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Alserbachstraße",
+        "to": "Spitalgasse",
+        "sourceEdges": [
+          1297,
+          1295,
+          1288
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Lazarettgasse",
+        "sourceEdges": [
+          1288,
+          1396
+        ]
+      },
+      {
+        "from": "Lazarettgasse",
+        "to": "Lange Gasse",
+        "sourceEdges": [
+          1396
+        ]
+      },
+      {
+        "from": "Lange Gasse",
+        "to": "Laudongasse",
+        "sourceEdges": [
+          1396
+        ]
+      },
+      {
+        "from": "Laudongasse",
+        "to": "Florianigasse",
+        "sourceEdges": [
+          1397
+        ]
+      },
+      {
+        "from": "Florianigasse",
+        "to": "Albertgasse",
+        "sourceEdges": [
+          1074
+        ]
+      },
+      {
+        "from": "Albertgasse",
+        "to": "Blindengasse",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Blindengasse",
+        "to": "Josefstädter Straße",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Josefstädter Straße",
+        "to": "Albertgasse",
+        "sourceEdges": [
+          1072
+        ]
+      }
+    ]
+  },
+  {
+    "line": "18",
+    "stops": 27,
+    "connections": [
+      {
+        "from": "Burggasse Stadthalle",
+        "to": "Urban-Loritz-Platz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Urban-Loritz-Platz",
+        "to": "Westbahnhof",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Westbahnhof",
+        "to": "Mariahilfer Gürtel",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Mariahilfer Gürtel",
+        "to": "Gumpendorfer Straße",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Gumpendorfer Straße",
+        "to": "Margaretengürtel",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Margaretengürtel",
+        "to": "Arbeitergasse/Gürtel",
+        "sourceEdges": [
+          3104
+        ]
+      },
+      {
+        "from": "Arbeitergasse/Gürtel",
+        "to": "Eichenstraße",
+        "sourceEdges": [
+          3104,
+          3105
+        ]
+      },
+      {
+        "from": "Eichenstraße",
+        "to": "Matzleinsdorfer Platz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Matzleinsdorfer Platz",
+        "to": "Kliebergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Kliebergasse",
+        "to": "Blechturmgasse",
+        "sourceEdges": [
+          559
+        ]
+      },
+      {
+        "from": "Blechturmgasse",
+        "to": "Südtiroler Platz Hauptbahnhof",
+        "sourceEdges": [
+          559
+        ]
+      },
+      {
+        "from": "Südtiroler Platz Hauptbahnhof",
+        "to": "Quartier Belvedere",
+        "sourceEdges": [
+          559
+        ]
+      },
+      {
+        "from": "Quartier Belvedere",
+        "to": "Fasangasse",
+        "sourceEdges": [
+          1158
+        ]
+      },
+      {
+        "from": "Fasangasse",
+        "to": "Heinrich-Drimmel-Platz",
+        "sourceEdges": [
+          1158
+        ]
+      },
+      {
+        "from": "Heinrich-Drimmel-Platz",
+        "to": "Wildgansplatz",
+        "sourceEdges": [
+          1158
+        ]
+      },
+      {
+        "from": "Wildgansplatz",
+        "to": "St. Marx (Vienna Biocenter)",
+        "sourceEdges": [
+          3555
+        ]
+      },
+      {
+        "from": "St. Marx (Vienna Biocenter)",
+        "to": "Viehmarktgasse",
+        "sourceEdges": [
+          3555
+        ]
+      },
+      {
+        "from": "Viehmarktgasse",
+        "to": "Baumgasse",
+        "sourceEdges": [
+          3555
+        ]
+      },
+      {
+        "from": "Baumgasse",
+        "to": "Schlachthausgasse",
+        "sourceEdges": [
+          3555
+        ]
+      },
+      {
+        "from": "Schlachthausgasse",
+        "to": "Ludwig-Koeßler-Platz",
+        "sourceEdges": [
+          "18-2026-0-1"
+        ]
+      },
+      {
+        "from": "Ludwig-Koeßler-Platz",
+        "to": "Wasserwiese",
+        "sourceEdges": [
+          "18-2026-0-1",
+          "18-2026-0-2",
+          "18-2026-0-3"
+        ]
+      },
+      {
+        "from": "Wasserwiese",
+        "to": "Stadionbad",
+        "sourceEdges": [
+          "18-2026-0-3",
+          "18-2026-0-4",
+          "18-2026-0-5"
+        ]
+      },
+      {
+        "from": "Stadionbad",
+        "to": "Ernst-Happel-Stadion",
+        "sourceEdges": [
+          "18-2026-0-5",
+          "18-2026-0-6"
+        ]
+      },
+      {
+        "from": "Ernst-Happel-Stadion",
+        "to": "Stadion",
+        "sourceEdges": [
+          "18-2026-0-6",
+          "18-2026-0-7"
+        ]
+      },
+      {
+        "from": "Stadion",
+        "to": "Stadion U, Handelskai",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Stadion U, Handelskai",
+        "to": "Dr.-Natterer-Gasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Dr.-Natterer-Gasse",
+        "to": "Stadion",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      }
+    ]
+  },
+  {
+    "line": "2",
+    "stops": 36,
+    "connections": [
+      {
+        "from": "Dornbach",
+        "to": "Liebknechtgasse",
+        "sourceEdges": [
+          1302,
+          1301,
+          1503
+        ]
+      },
+      {
+        "from": "Liebknechtgasse",
+        "to": "Sandleitengasse",
+        "sourceEdges": [
+          1035
+        ]
+      },
+      {
+        "from": "Sandleitengasse",
+        "to": "Römergasse",
+        "sourceEdges": [
+          1035,
+          1083
+        ]
+      },
+      {
+        "from": "Römergasse",
+        "to": "Wilhelminenstraße",
+        "sourceEdges": [
+          1083,
+          2669
+        ]
+      },
+      {
+        "from": "Wilhelminenstraße",
+        "to": "Mayssengasse",
+        "sourceEdges": [
+          2669
+        ]
+      },
+      {
+        "from": "Mayssengasse",
+        "to": "Johann-Nepomuk-Berger-Platz",
+        "sourceEdges": [
+          628
+        ]
+      },
+      {
+        "from": "Johann-Nepomuk-Berger-Platz",
+        "to": "Haberlgasse",
+        "sourceEdges": [
+          3003,
+          1072
+        ]
+      },
+      {
+        "from": "Haberlgasse",
+        "to": "Brunnenmarkt",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Brunnenmarkt",
+        "to": "Josefstädter Straße",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Josefstädter Straße",
+        "to": "Albertgasse",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Albertgasse",
+        "to": "Lederergasse",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Lederergasse",
+        "to": "Rathaus",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Rathaus",
+        "to": "Parlament/Volkstheater",
+        "sourceEdges": [
+          548,
+          1341
+        ]
+      },
+      {
+        "from": "Parlament/Volkstheater",
+        "to": "Burgring",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Burgring",
+        "to": "Oper/Karlsplatz",
+        "sourceEdges": [
+          1341,
+          1334
+        ]
+      },
+      {
+        "from": "Oper/Karlsplatz",
+        "to": "Schwarzenbergplatz",
+        "sourceEdges": [
+          1335,
+          848,
+          851
+        ]
+      },
+      {
+        "from": "Schwarzenbergplatz",
+        "to": "Weihburggasse",
+        "sourceEdges": [
+          851,
+          848,
+          822
+        ]
+      },
+      {
+        "from": "Weihburggasse",
+        "to": "Stubentor U",
+        "sourceEdges": [
+          822
+        ]
+      },
+      {
+        "from": "Stubentor U",
+        "to": "Julius-Raab-Platz",
+        "sourceEdges": [
+          822,
+          2448
+        ]
+      },
+      {
+        "from": "Julius-Raab-Platz",
+        "to": "Schwedenplatz",
+        "sourceEdges": [
+          1344
+        ]
+      },
+      {
+        "from": "Schwedenplatz",
+        "to": "Gredlerstraße",
+        "sourceEdges": [
+          2448,
+          3440
+        ]
+      },
+      {
+        "from": "Gredlerstraße",
+        "to": "Karmeliterplatz",
+        "sourceEdges": [
+          3440
+        ]
+      },
+      {
+        "from": "Karmeliterplatz",
+        "to": "Taborstraße",
+        "sourceEdges": [
+          3440
+        ]
+      },
+      {
+        "from": "Taborstraße",
+        "to": "Heinestraße",
+        "sourceEdges": [
+          3440
+        ]
+      },
+      {
+        "from": "Heinestraße",
+        "to": "Am Tabor",
+        "sourceEdges": [
+          3440,
+          346
+        ]
+      },
+      {
+        "from": "Am Tabor",
+        "to": "Rebhanngasse",
+        "sourceEdges": [
+          346,
+          3532
+        ]
+      },
+      {
+        "from": "Rebhanngasse",
+        "to": "Innstraße",
+        "sourceEdges": [
+          528
+        ]
+      },
+      {
+        "from": "Innstraße",
+        "to": "Traisengasse",
+        "sourceEdges": [
+          528
+        ]
+      },
+      {
+        "from": "Traisengasse",
+        "to": "Dresdner Straße",
+        "sourceEdges": [
+          528
+        ]
+      },
+      {
+        "from": "Dresdner Straße",
+        "to": "Höchstädtplatz",
+        "sourceEdges": [
+          526,
+          527
+        ]
+      },
+      {
+        "from": "Höchstädtplatz",
+        "to": "Friedrich-Engels-Platz",
+        "sourceEdges": [
+          862
+        ]
+      },
+      {
+        "from": "Karmeliterplatz",
+        "to": "Marienbrücke",
+        "sourceEdges": [
+          3440
+        ]
+      },
+      {
+        "from": "Marienbrücke",
+        "to": "Schwedenplatz",
+        "sourceEdges": [
+          3440,
+          2448
+        ]
+      },
+      {
+        "from": "Julius-Raab-Platz",
+        "to": "Stubentor",
+        "sourceEdges": [
+          2448
+        ]
+      },
+      {
+        "from": "Stubentor",
+        "to": "Weihburggasse",
+        "sourceEdges": [
+          822
+        ]
+      },
+      {
+        "from": "Parlament/Volkstheater",
+        "to": "Parlament",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Parlament",
+        "to": "Rathaus",
+        "sourceEdges": [
+          1341,
+          548
+        ]
+      },
+      {
+        "from": "Albertgasse",
+        "to": "Blindengasse",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Blindengasse",
+        "to": "Josefstädter Straße",
+        "sourceEdges": [
+          1072
+        ]
+      }
+    ]
+  },
+  {
+    "line": "25",
+    "stops": 20,
+    "connections": [
+      {
+        "from": "Aspern, Oberdorfstraße",
+        "to": "Trondheimgasse",
+        "sourceEdges": [
+          1802
+        ]
+      },
+      {
+        "from": "Trondheimgasse",
+        "to": "Kapellenweg",
+        "sourceEdges": [
+          1802
+        ]
+      },
+      {
+        "from": "Kapellenweg",
+        "to": "Donauspital",
+        "sourceEdges": [
+          1802
+        ]
+      },
+      {
+        "from": "Donauspital",
+        "to": "Hardeggasse",
+        "sourceEdges": [
+          1802
+        ]
+      },
+      {
+        "from": "Hardeggasse",
+        "to": "Langobardenstraße",
+        "sourceEdges": [
+          1802,
+          2711
+        ]
+      },
+      {
+        "from": "Langobardenstraße",
+        "to": "Konstanziagasse",
+        "sourceEdges": [
+          1802,
+          2711,
+          2682,
+          2609
+        ]
+      },
+      {
+        "from": "Konstanziagasse",
+        "to": "Erzherzog-Karl-Straße",
+        "sourceEdges": [
+          2609
+        ]
+      },
+      {
+        "from": "Erzherzog-Karl-Straße",
+        "to": "Polgarstraße",
+        "sourceEdges": [
+          2609
+        ]
+      },
+      {
+        "from": "Polgarstraße",
+        "to": "Donaustadtstraße",
+        "sourceEdges": [
+          2609
+        ]
+      },
+      {
+        "from": "Donaustadtstraße",
+        "to": "Arminenstraße",
+        "sourceEdges": [
+          2609
+        ]
+      },
+      {
+        "from": "Arminenstraße",
+        "to": "Kagraner Brücke",
+        "sourceEdges": [
+          2609,
+          2680
+        ]
+      },
+      {
+        "from": "Kagraner Brücke",
+        "to": "Siebeckstraße",
+        "sourceEdges": [
+          2680
+        ]
+      },
+      {
+        "from": "Siebeckstraße",
+        "to": "Kagran",
+        "sourceEdges": [
+          1180
+        ]
+      },
+      {
+        "from": "Kagran",
+        "to": "Prandaugasse",
+        "sourceEdges": [
+          1180,
+          885
+        ]
+      },
+      {
+        "from": "Prandaugasse",
+        "to": "Josef-Baumann-Gasse",
+        "sourceEdges": [
+          885
+        ]
+      },
+      {
+        "from": "Josef-Baumann-Gasse",
+        "to": "Carminweg",
+        "sourceEdges": [
+          402
+        ]
+      },
+      {
+        "from": "Carminweg",
+        "to": "Fultonstraße",
+        "sourceEdges": [
+          402,
+          886
+        ]
+      },
+      {
+        "from": "Fultonstraße",
+        "to": "Hoßplatz",
+        "sourceEdges": [
+          886
+        ]
+      },
+      {
+        "from": "Hoßplatz",
+        "to": "Floridsdorf",
+        "sourceEdges": [
+          886
+        ]
+      }
+    ]
+  },
+  {
+    "line": "26",
+    "stops": 25,
+    "connections": [
+      {
+        "from": "Hausfeldstraße",
+        "to": "Am Heidjöchl",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Am Heidjöchl",
+        "to": "Zanggasse",
+        "sourceEdges": [
+          1017
+        ]
+      },
+      {
+        "from": "Zanggasse",
+        "to": "Prinzgasse",
+        "sourceEdges": [
+          1017,
+          841
+        ]
+      },
+      {
+        "from": "Prinzgasse",
+        "to": "Ziegelhofstraße",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Ziegelhofstraße",
+        "to": "Spargelfeldstraße",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Spargelfeldstraße",
+        "to": "Oberfeldgasse",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Oberfeldgasse",
+        "to": "Gewerbepark Stadlau",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Gewerbepark Stadlau",
+        "to": "Forstnergasse",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Forstnergasse",
+        "to": "Kraygasse",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Kraygasse",
+        "to": "Kagraner Platz",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Kagraner Platz",
+        "to": "Saikogasse",
+        "sourceEdges": [
+          785
+        ]
+      },
+      {
+        "from": "Saikogasse",
+        "to": "Josef-Baumann-Gasse",
+        "sourceEdges": [
+          785
+        ]
+      },
+      {
+        "from": "Josef-Baumann-Gasse",
+        "to": "Carminweg",
+        "sourceEdges": [
+          402
+        ]
+      },
+      {
+        "from": "Carminweg",
+        "to": "Fultonstraße",
+        "sourceEdges": [
+          402,
+          886
+        ]
+      },
+      {
+        "from": "Fultonstraße",
+        "to": "Hoßplatz",
+        "sourceEdges": [
+          886
+        ]
+      },
+      {
+        "from": "Hoßplatz",
+        "to": "Floridsdorf",
+        "sourceEdges": [
+          886
+        ]
+      },
+      {
+        "from": "Floridsdorf",
+        "to": "Am Spitz",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Am Spitz",
+        "to": "Nordbrücke",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Nordbrücke",
+        "to": "Koloniestraße",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Koloniestraße",
+        "to": "Hopfengasse",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Hopfengasse",
+        "to": "Winkeläckerstraße",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Winkeläckerstraße",
+        "to": "Autokaderstraße",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Autokaderstraße",
+        "to": "Rußbergstraße",
+        "sourceEdges": [
+          1145,
+          2226
+        ]
+      },
+      {
+        "from": "Rußbergstraße",
+        "to": "Strebersdorf Meriangasse",
+        "sourceEdges": [
+          2226
+        ]
+      }
+    ]
+  },
+  {
+    "line": "27",
+    "stops": 28,
+    "connections": [
+      {
+        "from": "Aspern Nord",
+        "to": "Aspern Nord, Mayrederbrücke",
+        "sourceEdges": [
+          844
+        ]
+      },
+      {
+        "from": "Aspern Nord, Mayrederbrücke",
+        "to": "Schukowitzgasse",
+        "sourceEdges": [
+          844,
+          3548
+        ]
+      },
+      {
+        "from": "Schukowitzgasse",
+        "to": "Stemolakgasse",
+        "sourceEdges": [
+          3548
+        ]
+      },
+      {
+        "from": "Stemolakgasse",
+        "to": "Scheedgasse",
+        "sourceEdges": [
+          3548
+        ]
+      },
+      {
+        "from": "Scheedgasse",
+        "to": "Berresgasse",
+        "sourceEdges": [
+          3548
+        ]
+      },
+      {
+        "from": "Berresgasse",
+        "to": "Prinzgasse",
+        "sourceEdges": [
+          3548,
+          3542,
+          841
+        ]
+      },
+      {
+        "from": "Prinzgasse",
+        "to": "Ziegelhofstraße",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Ziegelhofstraße",
+        "to": "Spargelfeldstraße",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Spargelfeldstraße",
+        "to": "Oberfeldgasse",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Oberfeldgasse",
+        "to": "Gewerbepark Stadlau",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Gewerbepark Stadlau",
+        "to": "Forstnergasse",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Forstnergasse",
+        "to": "Kraygasse",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Kraygasse",
+        "to": "Kagraner Platz",
+        "sourceEdges": [
+          841
+        ]
+      },
+      {
+        "from": "Kagraner Platz",
+        "to": "Saikogasse",
+        "sourceEdges": [
+          785
+        ]
+      },
+      {
+        "from": "Saikogasse",
+        "to": "Josef-Baumann-Gasse",
+        "sourceEdges": [
+          785
+        ]
+      },
+      {
+        "from": "Josef-Baumann-Gasse",
+        "to": "Carminweg",
+        "sourceEdges": [
+          402
+        ]
+      },
+      {
+        "from": "Carminweg",
+        "to": "Fultonstraße",
+        "sourceEdges": [
+          402,
+          886
+        ]
+      },
+      {
+        "from": "Fultonstraße",
+        "to": "Hoßplatz",
+        "sourceEdges": [
+          886
+        ]
+      },
+      {
+        "from": "Hoßplatz",
+        "to": "Floridsdorf",
+        "sourceEdges": [
+          886
+        ]
+      },
+      {
+        "from": "Floridsdorf",
+        "to": "Am Spitz",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Am Spitz",
+        "to": "Nordbrücke",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Nordbrücke",
+        "to": "Koloniestraße",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Koloniestraße",
+        "to": "Hopfengasse",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Hopfengasse",
+        "to": "Winkeläckerstraße",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Winkeläckerstraße",
+        "to": "Autokaderstraße",
+        "sourceEdges": [
+          1145
+        ]
+      },
+      {
+        "from": "Autokaderstraße",
+        "to": "Rußbergstraße",
+        "sourceEdges": [
+          1145,
+          2226
+        ]
+      },
+      {
+        "from": "Rußbergstraße",
+        "to": "Strebersdorf Meriangasse",
+        "sourceEdges": [
+          2226
+        ]
+      }
+    ]
+  },
+  {
+    "line": "30",
+    "stops": 12,
+    "connections": [
+      {
+        "from": "Floridsdorf",
+        "to": "Floridsdorfer Markt",
+        "sourceEdges": [
+          1145,
+          788,
+          789
+        ]
+      },
+      {
+        "from": "Floridsdorfer Markt",
+        "to": "Bahnsteggasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Bahnsteggasse",
+        "to": "Brünner Straße",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Brünner Straße",
+        "to": "Shuttleworthstraße",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Shuttleworthstraße",
+        "to": "Großjedlersdorf",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Großjedlersdorf",
+        "to": "Carabelligasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Carabelligasse",
+        "to": "Hanreitergasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Hanreitergasse",
+        "to": "Empergergasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Empergergasse",
+        "to": "Anton-Schall-Gasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Anton-Schall-Gasse",
+        "to": "Van-Swieten-Kaserne",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Van-Swieten-Kaserne",
+        "to": "Stammersdorf",
+        "sourceEdges": [
+          789
+        ]
+      }
+    ]
+  },
+  {
+    "line": "31",
+    "stops": 25,
+    "connections": [
+      {
+        "from": "Schottenring",
+        "to": "Obere Donaustraße",
+        "sourceEdges": [
+          1484
+        ]
+      },
+      {
+        "from": "Obere Donaustraße",
+        "to": "Obere Augartenstraße",
+        "sourceEdges": [
+          1484
+        ]
+      },
+      {
+        "from": "Obere Augartenstraße",
+        "to": "Gaußplatz",
+        "sourceEdges": [
+          1812
+        ]
+      },
+      {
+        "from": "Gaußplatz",
+        "to": "Klosterneuburger Straße/Wallensteinstraße",
+        "sourceEdges": [
+          1812
+        ]
+      },
+      {
+        "from": "Klosterneuburger Straße/Wallensteinstraße",
+        "to": "Gerhardusgasse",
+        "sourceEdges": [
+          1812
+        ]
+      },
+      {
+        "from": "Gerhardusgasse",
+        "to": "Wexstraße",
+        "sourceEdges": [
+          1812,
+          939,
+          3523
+        ]
+      },
+      {
+        "from": "Wexstraße",
+        "to": "Jägerstraße",
+        "sourceEdges": [
+          3523
+        ]
+      },
+      {
+        "from": "Jägerstraße",
+        "to": "Höchstädtplatz",
+        "sourceEdges": [
+          864,
+          862
+        ]
+      },
+      {
+        "from": "Höchstädtplatz",
+        "to": "Friedrich-Engels-Platz",
+        "sourceEdges": [
+          862
+        ]
+      },
+      {
+        "from": "Friedrich-Engels-Platz",
+        "to": "Floridsdorfer Brücke",
+        "sourceEdges": [
+          864
+        ]
+      },
+      {
+        "from": "Floridsdorfer Brücke",
+        "to": "Hubertusdamm",
+        "sourceEdges": [
+          864
+        ]
+      },
+      {
+        "from": "Hubertusdamm",
+        "to": "Matthäus-Jiszda-Straße",
+        "sourceEdges": [
+          864,
+          2297
+        ]
+      },
+      {
+        "from": "Matthäus-Jiszda-Straße",
+        "to": "Floridsdorf",
+        "sourceEdges": [
+          788,
+          1145
+        ]
+      },
+      {
+        "from": "Floridsdorf",
+        "to": "Floridsdorfer Markt",
+        "sourceEdges": [
+          1145,
+          788,
+          789
+        ]
+      },
+      {
+        "from": "Floridsdorfer Markt",
+        "to": "Bahnsteggasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Bahnsteggasse",
+        "to": "Brünner Straße",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Brünner Straße",
+        "to": "Shuttleworthstraße",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Shuttleworthstraße",
+        "to": "Großjedlersdorf",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Großjedlersdorf",
+        "to": "Carabelligasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Carabelligasse",
+        "to": "Hanreitergasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Hanreitergasse",
+        "to": "Empergergasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Empergergasse",
+        "to": "Anton-Schall-Gasse",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Anton-Schall-Gasse",
+        "to": "Van-Swieten-Kaserne",
+        "sourceEdges": [
+          789
+        ]
+      },
+      {
+        "from": "Van-Swieten-Kaserne",
+        "to": "Stammersdorf",
+        "sourceEdges": [
+          789
+        ]
+      }
+    ]
+  },
+  {
+    "line": "37",
+    "stops": 15,
+    "connections": [
+      {
+        "from": "Schottentor",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Schwarzspanierstraße",
+        "to": "Spitalgasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Alserbachstraße",
+        "sourceEdges": [
+          1288,
+          1295,
+          1297
+        ]
+      },
+      {
+        "from": "Alserbachstraße",
+        "to": "Canisiusgasse",
+        "sourceEdges": [
+          1297,
+          1298,
+          1030
+        ]
+      },
+      {
+        "from": "Canisiusgasse",
+        "to": "Nußdorfer Straße",
+        "sourceEdges": [
+          1030
+        ]
+      },
+      {
+        "from": "Nußdorfer Straße",
+        "to": "Glatzgasse",
+        "sourceEdges": [
+          1028
+        ]
+      },
+      {
+        "from": "Glatzgasse",
+        "to": "Guneschgasse",
+        "sourceEdges": [
+          1028,
+          2747
+        ]
+      },
+      {
+        "from": "Guneschgasse",
+        "to": "Döblinger Hauptstraße/Gatterburggasse",
+        "sourceEdges": [
+          2747
+        ]
+      },
+      {
+        "from": "Döblinger Hauptstraße/Gatterburggasse",
+        "to": "Pokornygasse",
+        "sourceEdges": [
+          2747
+        ]
+      },
+      {
+        "from": "Pokornygasse",
+        "to": "Barawitzkagasse",
+        "sourceEdges": [
+          2747,
+          1404,
+          2748
+        ]
+      },
+      {
+        "from": "Barawitzkagasse",
+        "to": "Perntergasse",
+        "sourceEdges": [
+          2748
+        ]
+      },
+      {
+        "from": "Perntergasse",
+        "to": "Hohe Warte",
+        "sourceEdges": [
+          2748,
+          1407
+        ]
+      },
+      {
+        "from": "Hohe Warte",
+        "to": "Döblinger Bad",
+        "sourceEdges": [
+          1407,
+          1406
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Sensengasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Sensengasse",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      }
+    ]
+  },
+  {
+    "line": "38",
+    "stops": 16,
+    "connections": [
+      {
+        "from": "Schottentor",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Schwarzspanierstraße",
+        "to": "Spitalgasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Alserbachstraße",
+        "sourceEdges": [
+          1288,
+          1295,
+          1297
+        ]
+      },
+      {
+        "from": "Alserbachstraße",
+        "to": "Canisiusgasse",
+        "sourceEdges": [
+          1297,
+          1298,
+          1030
+        ]
+      },
+      {
+        "from": "Canisiusgasse",
+        "to": "Nußdorfer Straße",
+        "sourceEdges": [
+          1030
+        ]
+      },
+      {
+        "from": "Nußdorfer Straße",
+        "to": "Glatzgasse",
+        "sourceEdges": [
+          1028
+        ]
+      },
+      {
+        "from": "Glatzgasse",
+        "to": "Hardtgasse",
+        "sourceEdges": [
+          1028,
+          1495
+        ]
+      },
+      {
+        "from": "Hardtgasse",
+        "to": "Gatterburggasse",
+        "sourceEdges": [
+          1495
+        ]
+      },
+      {
+        "from": "Gatterburggasse",
+        "to": "Silbergasse",
+        "sourceEdges": [
+          1495,
+          1380
+        ]
+      },
+      {
+        "from": "Silbergasse",
+        "to": "Oberdöbling",
+        "sourceEdges": [
+          1380
+        ]
+      },
+      {
+        "from": "Oberdöbling",
+        "to": "Sieveringer Straße",
+        "sourceEdges": [
+          1409,
+          1402
+        ]
+      },
+      {
+        "from": "Sieveringer Straße",
+        "to": "Paradisgasse",
+        "sourceEdges": [
+          1402
+        ]
+      },
+      {
+        "from": "Paradisgasse",
+        "to": "An den langen Lüssen",
+        "sourceEdges": [
+          1402
+        ]
+      },
+      {
+        "from": "An den langen Lüssen",
+        "to": "Grinzing",
+        "sourceEdges": [
+          1402
+        ]
+      },
+      {
+        "from": "Hardtgasse",
+        "to": "Nußdorfer Straße",
+        "sourceEdges": [
+          1495,
+          1028
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Sensengasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Sensengasse",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      }
+    ]
+  },
+  {
+    "line": "40",
+    "stops": 14,
+    "connections": [
+      {
+        "from": "Schottentor",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Schwarzspanierstraße",
+        "to": "Spitalgasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Währinger Straße Volksoper",
+        "sourceEdges": [
+          1288,
+          1295
+        ]
+      },
+      {
+        "from": "Währinger Straße Volksoper",
+        "to": "Kutschkergasse",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Kutschkergasse",
+        "to": "Martinstraße",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Martinstraße",
+        "to": "Aumannplatz",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Aumannplatz",
+        "to": "Weinhauser Gasse",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Weinhauser Gasse",
+        "to": "Gersthof",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Gersthof",
+        "to": "Schöffelgasse",
+        "sourceEdges": [
+          897,
+          896,
+          898
+        ]
+      },
+      {
+        "from": "Schöffelgasse",
+        "to": "Alsegger Straße",
+        "sourceEdges": [
+          898,
+          1504
+        ]
+      },
+      {
+        "from": "Alsegger Straße",
+        "to": "Gersthof, Herbeckstraße",
+        "sourceEdges": [
+          1504
+        ]
+      },
+      {
+        "from": "Gersthof, Herbeckstraße",
+        "to": "Eckpergasse",
+        "sourceEdges": [
+          1504,
+          1508,
+          1507
+        ]
+      },
+      {
+        "from": "Alsegger Straße",
+        "to": "Gersthof",
+        "sourceEdges": [
+          1504,
+          898,
+          896,
+          897
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Sensengasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Sensengasse",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      }
+    ]
+  },
+  {
+    "line": "41",
+    "stops": 14,
+    "connections": [
+      {
+        "from": "Schottentor",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Schwarzspanierstraße",
+        "to": "Spitalgasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Währinger Straße Volksoper",
+        "sourceEdges": [
+          1288,
+          1295
+        ]
+      },
+      {
+        "from": "Währinger Straße Volksoper",
+        "to": "Kutschkergasse",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Kutschkergasse",
+        "to": "Martinstraße",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Martinstraße",
+        "to": "Aumannplatz",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Aumannplatz",
+        "to": "Weinhauser Gasse",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Weinhauser Gasse",
+        "to": "Gersthof",
+        "sourceEdges": [
+          1175
+        ]
+      },
+      {
+        "from": "Gersthof",
+        "to": "Türkenschanzplatz",
+        "sourceEdges": [
+          1303
+        ]
+      },
+      {
+        "from": "Türkenschanzplatz",
+        "to": "Erndtgasse",
+        "sourceEdges": [
+          1513
+        ]
+      },
+      {
+        "from": "Erndtgasse",
+        "to": "Scheibenbergstraße",
+        "sourceEdges": [
+          1513
+        ]
+      },
+      {
+        "from": "Scheibenbergstraße",
+        "to": "Pötzleinsdorf",
+        "sourceEdges": [
+          1513
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Sensengasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Sensengasse",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      }
+    ]
+  },
+  {
+    "line": "42",
+    "stops": 11,
+    "connections": [
+      {
+        "from": "Schottentor",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Schwarzspanierstraße",
+        "to": "Spitalgasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Währinger Straße Volksoper",
+        "sourceEdges": [
+          1288,
+          1295
+        ]
+      },
+      {
+        "from": "Währinger Straße Volksoper",
+        "to": "Michelbeuern-AKH",
+        "sourceEdges": [
+          3317
+        ]
+      },
+      {
+        "from": "Michelbeuern-AKH",
+        "to": "Eduardgasse",
+        "sourceEdges": [
+          1512
+        ]
+      },
+      {
+        "from": "Eduardgasse",
+        "to": "Johann-Nepomuk-Vogl-Platz",
+        "sourceEdges": [
+          1512
+        ]
+      },
+      {
+        "from": "Johann-Nepomuk-Vogl-Platz",
+        "to": "Vinzenzgasse",
+        "sourceEdges": [
+          1512
+        ]
+      },
+      {
+        "from": "Vinzenzgasse",
+        "to": "Sommarugagasse",
+        "sourceEdges": [
+          1512
+        ]
+      },
+      {
+        "from": "Sommarugagasse",
+        "to": "Antonigasse",
+        "sourceEdges": [
+          3318
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Sensengasse",
+        "sourceEdges": [
+          1295
+        ]
+      },
+      {
+        "from": "Sensengasse",
+        "to": "Schwarzspanierstraße",
+        "sourceEdges": [
+          1295
+        ]
+      }
+    ]
+  },
+  {
+    "line": "43",
+    "stops": 15,
+    "connections": [
+      {
+        "from": "Schottentor",
+        "to": "Landesgerichtsstraße",
+        "sourceEdges": [
+          1328,
+          1815
+        ]
+      },
+      {
+        "from": "Landesgerichtsstraße",
+        "to": "Lange Gasse",
+        "sourceEdges": [
+          1815
+        ]
+      },
+      {
+        "from": "Lange Gasse",
+        "to": "Skodagasse",
+        "sourceEdges": [
+          1815
+        ]
+      },
+      {
+        "from": "Skodagasse",
+        "to": "Brünnlbadgasse",
+        "sourceEdges": [
+          1815
+        ]
+      },
+      {
+        "from": "Brünnlbadgasse",
+        "to": "Alser Straße",
+        "sourceEdges": [
+          1399
+        ]
+      },
+      {
+        "from": "Alser Straße",
+        "to": "Palffygasse",
+        "sourceEdges": [
+          1399,
+          895
+        ]
+      },
+      {
+        "from": "Palffygasse",
+        "to": "Elterleinplatz",
+        "sourceEdges": [
+          895
+        ]
+      },
+      {
+        "from": "Elterleinplatz",
+        "to": "Rosensteingasse",
+        "sourceEdges": [
+          895
+        ]
+      },
+      {
+        "from": "Rosensteingasse",
+        "to": "Hernals, Wattgasse",
+        "sourceEdges": [
+          895,
+          1514
+        ]
+      },
+      {
+        "from": "Hernals, Wattgasse",
+        "to": "Hernals",
+        "sourceEdges": [
+          1514
+        ]
+      },
+      {
+        "from": "Hernals",
+        "to": "Dornbach",
+        "sourceEdges": [
+          1514
+        ]
+      },
+      {
+        "from": "Dornbach",
+        "to": "Dornbacher Straße",
+        "sourceEdges": [
+          1514
+        ]
+      },
+      {
+        "from": "Dornbacher Straße",
+        "to": "Himmelmutterweg",
+        "sourceEdges": [
+          1514
+        ]
+      },
+      {
+        "from": "Himmelmutterweg",
+        "to": "Neuwaldegg",
+        "sourceEdges": [
+          1514
+        ]
+      }
+    ]
+  },
+  {
+    "line": "44",
+    "stops": 15,
+    "connections": [
+      {
+        "from": "Schottentor",
+        "to": "Landesgerichtsstraße",
+        "sourceEdges": [
+          1328,
+          1815
+        ]
+      },
+      {
+        "from": "Landesgerichtsstraße",
+        "to": "Lange Gasse",
+        "sourceEdges": [
+          1815
+        ]
+      },
+      {
+        "from": "Lange Gasse",
+        "to": "Skodagasse",
+        "sourceEdges": [
+          1815
+        ]
+      },
+      {
+        "from": "Skodagasse",
+        "to": "Brünnlbadgasse",
+        "sourceEdges": [
+          1815
+        ]
+      },
+      {
+        "from": "Brünnlbadgasse",
+        "to": "Hernalser Gürtel",
+        "sourceEdges": [
+          1818
+        ]
+      },
+      {
+        "from": "Hernalser Gürtel",
+        "to": "Yppengasse",
+        "sourceEdges": [
+          1818
+        ]
+      },
+      {
+        "from": "Yppengasse",
+        "to": "Frauengasse",
+        "sourceEdges": [
+          1818
+        ]
+      },
+      {
+        "from": "Frauengasse",
+        "to": "Johann-Nepomuk-Berger-Platz",
+        "sourceEdges": [
+          1818
+        ]
+      },
+      {
+        "from": "Johann-Nepomuk-Berger-Platz",
+        "to": "Familienplatz",
+        "sourceEdges": [
+          1818
+        ]
+      },
+      {
+        "from": "Familienplatz",
+        "to": "Redtenbachergasse",
+        "sourceEdges": [
+          1818,
+          1816
+        ]
+      },
+      {
+        "from": "Redtenbachergasse",
+        "to": "Weinheimergasse",
+        "sourceEdges": [
+          1816,
+          806
+        ]
+      },
+      {
+        "from": "Weinheimergasse",
+        "to": "Johannes-Krawarik-Gasse",
+        "sourceEdges": [
+          806
+        ]
+      },
+      {
+        "from": "Johannes-Krawarik-Gasse",
+        "to": "Maroltingergasse",
+        "sourceEdges": [
+          806,
+          2304
+        ]
+      },
+      {
+        "from": "Maroltingergasse",
+        "to": "Ottakring",
+        "sourceEdges": [
+          808
+        ]
+      },
+      {
+        "from": "Ottakring",
+        "to": "Redtenbachergasse",
+        "sourceEdges": [
+          808,
+          2305,
+          1816
+        ]
+      }
+    ]
+  },
+  {
+    "line": "46",
+    "stops": 14,
+    "connections": [
+      {
+        "from": "Parlament/Volkstheater",
+        "to": "Auerspergstraße",
+        "sourceEdges": [
+          1341,
+          1492,
+          1493,
+          912
+        ]
+      },
+      {
+        "from": "Auerspergstraße",
+        "to": "Strozzigasse",
+        "sourceEdges": [
+          912,
+          1127
+        ]
+      },
+      {
+        "from": "Strozzigasse",
+        "to": "Schottenfeldgasse",
+        "sourceEdges": [
+          1127,
+          1283
+        ]
+      },
+      {
+        "from": "Schottenfeldgasse",
+        "to": "Thaliastraße",
+        "sourceEdges": [
+          1283
+        ]
+      },
+      {
+        "from": "Thaliastraße",
+        "to": "Brunnengasse",
+        "sourceEdges": [
+          1283
+        ]
+      },
+      {
+        "from": "Brunnengasse",
+        "to": "Thaliastraße/Haberlgasse",
+        "sourceEdges": [
+          1283
+        ]
+      },
+      {
+        "from": "Thaliastraße/Haberlgasse",
+        "to": "Feßtgasse",
+        "sourceEdges": [
+          1283
+        ]
+      },
+      {
+        "from": "Feßtgasse",
+        "to": "Schuhmeierplatz",
+        "sourceEdges": [
+          1283
+        ]
+      },
+      {
+        "from": "Schuhmeierplatz",
+        "to": "Ottakring",
+        "sourceEdges": [
+          1283,
+          808
+        ]
+      },
+      {
+        "from": "Ottakring",
+        "to": "Maroltingergasse",
+        "sourceEdges": [
+          808
+        ]
+      },
+      {
+        "from": "Maroltingergasse",
+        "to": "Rankgasse",
+        "sourceEdges": [
+          376
+        ]
+      },
+      {
+        "from": "Rankgasse",
+        "to": "Joachimsthalerplatz",
+        "sourceEdges": [
+          376
+        ]
+      },
+      {
+        "from": "Auerspergstraße",
+        "to": "Schmerlingplatz/Volkstheater",
+        "sourceEdges": [
+          912,
+          1493
+        ]
+      },
+      {
+        "from": "Schmerlingplatz/Volkstheater",
+        "to": "Parlament/Volkstheater",
+        "sourceEdges": [
+          1493,
+          1492,
+          1341
+        ]
+      }
+    ]
+  },
+  {
+    "line": "49",
+    "stops": 24,
+    "connections": [
+      {
+        "from": "Parlament/Volkstheater",
+        "to": "Volkstheater",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Volkstheater",
+        "to": "Stiftgasse",
+        "sourceEdges": [
+          1292
+        ]
+      },
+      {
+        "from": "Stiftgasse",
+        "to": "Kirchengasse",
+        "sourceEdges": [
+          1292
+        ]
+      },
+      {
+        "from": "Kirchengasse",
+        "to": "Siebensterngasse",
+        "sourceEdges": [
+          1292
+        ]
+      },
+      {
+        "from": "Siebensterngasse",
+        "to": "Westbahnstraße/Zieglergasse",
+        "sourceEdges": [
+          1292
+        ]
+      },
+      {
+        "from": "Westbahnstraße/Zieglergasse",
+        "to": "Kaiserstraße",
+        "sourceEdges": [
+          1292
+        ]
+      },
+      {
+        "from": "Kaiserstraße",
+        "to": "Urban-Loritz-Platz",
+        "sourceEdges": [
+          1292,
+          1118
+        ]
+      },
+      {
+        "from": "Urban-Loritz-Platz",
+        "to": "Beingasse",
+        "sourceEdges": [
+          1291
+        ]
+      },
+      {
+        "from": "Beingasse",
+        "to": "Schweglerstraße",
+        "sourceEdges": [
+          992
+        ]
+      },
+      {
+        "from": "Schweglerstraße",
+        "to": "Huglgasse",
+        "sourceEdges": [
+          992
+        ]
+      },
+      {
+        "from": "Huglgasse",
+        "to": "Johnstraße",
+        "sourceEdges": [
+          992
+        ]
+      },
+      {
+        "from": "Johnstraße",
+        "to": "Hütteldorfer Straße",
+        "sourceEdges": [
+          992
+        ]
+      },
+      {
+        "from": "Hütteldorfer Straße",
+        "to": "Breitensee",
+        "sourceEdges": [
+          1289
+        ]
+      },
+      {
+        "from": "Breitensee",
+        "to": "Leyserstraße",
+        "sourceEdges": [
+          1289
+        ]
+      },
+      {
+        "from": "Leyserstraße",
+        "to": "Lützowgasse",
+        "sourceEdges": [
+          1289
+        ]
+      },
+      {
+        "from": "Lützowgasse",
+        "to": "Seckendorfstraße",
+        "sourceEdges": [
+          1289
+        ]
+      },
+      {
+        "from": "Seckendorfstraße",
+        "to": "Waidhausenstraße",
+        "sourceEdges": [
+          1289
+        ]
+      },
+      {
+        "from": "Waidhausenstraße",
+        "to": "Hochsatzengasse",
+        "sourceEdges": [
+          1289
+        ]
+      },
+      {
+        "from": "Hochsatzengasse",
+        "to": "Baumgarten",
+        "sourceEdges": [
+          1289
+        ]
+      },
+      {
+        "from": "Baumgarten",
+        "to": "Deutschordenstraße",
+        "sourceEdges": [
+          1289,
+          1069
+        ]
+      },
+      {
+        "from": "Deutschordenstraße",
+        "to": "Rettichgasse",
+        "sourceEdges": [
+          1069
+        ]
+      },
+      {
+        "from": "Rettichgasse",
+        "to": "Hütteldorf, Bujattigasse",
+        "sourceEdges": [
+          1069,
+          1210
+        ]
+      },
+      {
+        "from": "Hütteldorf, Bujattigasse",
+        "to": "Satzberggasse",
+        "sourceEdges": [
+          1210,
+          1069
+        ]
+      },
+      {
+        "from": "Satzberggasse",
+        "to": "Rettichgasse",
+        "sourceEdges": [
+          1069
+        ]
+      }
+    ]
+  },
+  {
+    "line": "5",
+    "stops": 25,
+    "connections": [
+      {
+        "from": "Praterstern",
+        "to": "Nordbahnstraße",
+        "sourceEdges": [
+          571
+        ]
+      },
+      {
+        "from": "Nordbahnstraße",
+        "to": "Am Tabor",
+        "sourceEdges": [
+          1586
+        ]
+      },
+      {
+        "from": "Am Tabor",
+        "to": "Nordwestbahnstraße",
+        "sourceEdges": [
+          1586
+        ]
+      },
+      {
+        "from": "Nordwestbahnstraße",
+        "to": "Rauscherstraße",
+        "sourceEdges": [
+          1586
+        ]
+      },
+      {
+        "from": "Rauscherstraße",
+        "to": "Wallensteinplatz",
+        "sourceEdges": [
+          1394
+        ]
+      },
+      {
+        "from": "Wallensteinplatz",
+        "to": "Klosterneuburger Straße/Wallensteinstraße",
+        "sourceEdges": [
+          1394
+        ]
+      },
+      {
+        "from": "Klosterneuburger Straße/Wallensteinstraße",
+        "to": "Friedensbrücke",
+        "sourceEdges": [
+          1812,
+          1394,
+          1287
+        ]
+      },
+      {
+        "from": "Friedensbrücke",
+        "to": "Franz-Josefs-Bahnhof",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Franz-Josefs-Bahnhof",
+        "to": "Alserbachstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Alserbachstraße",
+        "to": "Spitalgasse",
+        "sourceEdges": [
+          1297,
+          1295,
+          1288
+        ]
+      },
+      {
+        "from": "Spitalgasse",
+        "to": "Lazarettgasse",
+        "sourceEdges": [
+          1288,
+          1396
+        ]
+      },
+      {
+        "from": "Lazarettgasse",
+        "to": "Lange Gasse",
+        "sourceEdges": [
+          1396
+        ]
+      },
+      {
+        "from": "Lange Gasse",
+        "to": "Laudongasse",
+        "sourceEdges": [
+          1396
+        ]
+      },
+      {
+        "from": "Laudongasse",
+        "to": "Florianigasse",
+        "sourceEdges": [
+          1397
+        ]
+      },
+      {
+        "from": "Florianigasse",
+        "to": "Albertgasse",
+        "sourceEdges": [
+          1074
+        ]
+      },
+      {
+        "from": "Albertgasse",
+        "to": "Blindengasse",
+        "sourceEdges": [
+          1072
+        ]
+      },
+      {
+        "from": "Blindengasse",
+        "to": "Lerchenfelder Straße",
+        "sourceEdges": [
+          1072,
+          1285
+        ]
+      },
+      {
+        "from": "Lerchenfelder Straße",
+        "to": "Kaiserstraße/Neustiftgasse",
+        "sourceEdges": [
+          1285,
+          3278
+        ]
+      },
+      {
+        "from": "Kaiserstraße/Neustiftgasse",
+        "to": "Kaiserstraße/Burggasse",
+        "sourceEdges": [
+          1280
+        ]
+      },
+      {
+        "from": "Kaiserstraße/Burggasse",
+        "to": "Kaiserstraße",
+        "sourceEdges": [
+          1280
+        ]
+      },
+      {
+        "from": "Kaiserstraße",
+        "to": "Stollgasse",
+        "sourceEdges": [
+          1280
+        ]
+      },
+      {
+        "from": "Stollgasse",
+        "to": "Westbahnhof",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Westbahnhof",
+        "to": "Mariahilfer Straße/Kaiserstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Mariahilfer Straße/Kaiserstraße",
+        "to": "Stollgasse",
+        "sourceEdges": [
+          1280
+        ]
+      },
+      {
+        "from": "Nordbahnstraße",
+        "to": "Mühlfeldgasse",
+        "sourceEdges": [
+          571
+        ]
+      },
+      {
+        "from": "Mühlfeldgasse",
+        "to": "Praterstern",
+        "sourceEdges": [
+          571
+        ]
+      }
+    ]
+  },
+  {
+    "line": "52",
+    "stops": 18,
+    "connections": [
+      {
+        "from": "Westbahnhof",
+        "to": "Westbahnhof/Gerstnerstraße",
+        "sourceEdges": [
+          1116
+        ]
+      },
+      {
+        "from": "Westbahnhof/Gerstnerstraße",
+        "to": "Staglgasse",
+        "sourceEdges": [
+          1116
+        ]
+      },
+      {
+        "from": "Staglgasse",
+        "to": "Geibelgasse",
+        "sourceEdges": [
+          1923
+        ]
+      },
+      {
+        "from": "Geibelgasse",
+        "to": "Rustengasse",
+        "sourceEdges": [
+          1923
+        ]
+      },
+      {
+        "from": "Rustengasse",
+        "to": "Rudolfsheim, Anschützgasse",
+        "sourceEdges": [
+          1923
+        ]
+      },
+      {
+        "from": "Rudolfsheim, Anschützgasse",
+        "to": "Winckelmannstraße",
+        "sourceEdges": [
+          1923
+        ]
+      },
+      {
+        "from": "Winckelmannstraße",
+        "to": "Penzinger Straße",
+        "sourceEdges": [
+          1171
+        ]
+      },
+      {
+        "from": "Penzinger Straße",
+        "to": "Linzer Straße",
+        "sourceEdges": [
+          681
+        ]
+      },
+      {
+        "from": "Linzer Straße",
+        "to": "Reinlgasse",
+        "sourceEdges": [
+          891
+        ]
+      },
+      {
+        "from": "Reinlgasse",
+        "to": "Diesterweggasse",
+        "sourceEdges": [
+          1088
+        ]
+      },
+      {
+        "from": "Diesterweggasse",
+        "to": "Ameisgasse",
+        "sourceEdges": [
+          890
+        ]
+      },
+      {
+        "from": "Ameisgasse",
+        "to": "Linzer Straße, Lützowgasse",
+        "sourceEdges": [
+          890
+        ]
+      },
+      {
+        "from": "Linzer Straße, Lützowgasse",
+        "to": "Gusenleithnergasse",
+        "sourceEdges": [
+          890
+        ]
+      },
+      {
+        "from": "Gusenleithnergasse",
+        "to": "Zehetnergasse",
+        "sourceEdges": [
+          890
+        ]
+      },
+      {
+        "from": "Zehetnergasse",
+        "to": "Gruschaplatz",
+        "sourceEdges": [
+          890
+        ]
+      },
+      {
+        "from": "Gruschaplatz",
+        "to": "Linzer Straße, Hochsatzengasse",
+        "sourceEdges": [
+          890
+        ]
+      },
+      {
+        "from": "Linzer Straße, Hochsatzengasse",
+        "to": "Baumgarten",
+        "sourceEdges": [
+          890,
+          1209
+        ]
+      },
+      {
+        "from": "Linzer Straße",
+        "to": "Rudolfsheim, Anschützgasse",
+        "sourceEdges": [
+          681,
+          1171,
+          1923
+        ]
+      }
+    ]
+  },
+  {
+    "line": "6",
+    "stops": 18,
+    "connections": [
+      {
+        "from": "Burggasse Stadthalle",
+        "to": "Urban-Loritz-Platz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Urban-Loritz-Platz",
+        "to": "Westbahnhof",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Westbahnhof",
+        "to": "Mariahilfer Gürtel",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Mariahilfer Gürtel",
+        "to": "Gumpendorfer Straße",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Gumpendorfer Straße",
+        "to": "Margaretengürtel",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Margaretengürtel",
+        "to": "Arbeitergasse/Gürtel",
+        "sourceEdges": [
+          3104
+        ]
+      },
+      {
+        "from": "Arbeitergasse/Gürtel",
+        "to": "Eichenstraße",
+        "sourceEdges": [
+          3104,
+          3105
+        ]
+      },
+      {
+        "from": "Eichenstraße",
+        "to": "Matzleinsdorfer Platz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Matzleinsdorfer Platz",
+        "to": "Knöllgasse",
+        "sourceEdges": [
+          3307
+        ]
+      },
+      {
+        "from": "Knöllgasse",
+        "to": "Bernhardtstalgasse",
+        "sourceEdges": [
+          3307
+        ]
+      },
+      {
+        "from": "Bernhardtstalgasse",
+        "to": "Neilreichgasse",
+        "sourceEdges": [
+          3307
+        ]
+      },
+      {
+        "from": "Neilreichgasse",
+        "to": "Quellenplatz",
+        "sourceEdges": [
+          3307
+        ]
+      },
+      {
+        "from": "Quellenplatz",
+        "to": "Reumannplatz",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Reumannplatz",
+        "to": "Gellertplatz",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Gellertplatz",
+        "to": "Schrankenberggasse",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Schrankenberggasse",
+        "to": "Absberggasse",
+        "sourceEdges": [
+          2009
+        ]
+      },
+      {
+        "from": "Absberggasse",
+        "to": "Geiereckstraße",
+        "sourceEdges": [
+          3307
+        ]
+      }
+    ]
+  },
+  {
+    "line": "60",
+    "stops": 26,
+    "connections": [
+      {
+        "from": "Westbahnhof",
+        "to": "Westbahnhof/Gerstnerstraße",
+        "sourceEdges": [
+          1116
+        ]
+      },
+      {
+        "from": "Westbahnhof/Gerstnerstraße",
+        "to": "Staglgasse",
+        "sourceEdges": [
+          1116
+        ]
+      },
+      {
+        "from": "Staglgasse",
+        "to": "Geibelgasse",
+        "sourceEdges": [
+          1923
+        ]
+      },
+      {
+        "from": "Geibelgasse",
+        "to": "Rustengasse",
+        "sourceEdges": [
+          1923
+        ]
+      },
+      {
+        "from": "Rustengasse",
+        "to": "Rudolfsheim, Anschützgasse",
+        "sourceEdges": [
+          1923
+        ]
+      },
+      {
+        "from": "Rudolfsheim, Anschützgasse",
+        "to": "Winckelmannstraße",
+        "sourceEdges": [
+          1923
+        ]
+      },
+      {
+        "from": "Winckelmannstraße",
+        "to": "Penzinger Straße",
+        "sourceEdges": [
+          1171
+        ]
+      },
+      {
+        "from": "Penzinger Straße",
+        "to": "Schloss Schönbrunn",
+        "sourceEdges": [
+          893
+        ]
+      },
+      {
+        "from": "Schloss Schönbrunn",
+        "to": "Hietzing",
+        "sourceEdges": [
+          2537
+        ]
+      },
+      {
+        "from": "Hietzing",
+        "to": "Dommayergasse",
+        "sourceEdges": [
+          1262
+        ]
+      },
+      {
+        "from": "Dommayergasse",
+        "to": "Gloriettegasse",
+        "sourceEdges": [
+          2314
+        ]
+      },
+      {
+        "from": "Gloriettegasse",
+        "to": "Stadlergasse",
+        "sourceEdges": [
+          2314,
+          2313
+        ]
+      },
+      {
+        "from": "Stadlergasse",
+        "to": "Jagdschloßgasse",
+        "sourceEdges": [
+          2313
+        ]
+      },
+      {
+        "from": "Jagdschloßgasse",
+        "to": "Preyergasse",
+        "sourceEdges": [
+          2313
+        ]
+      },
+      {
+        "from": "Preyergasse",
+        "to": "Hofwiesengasse",
+        "sourceEdges": [
+          2312
+        ]
+      },
+      {
+        "from": "Hofwiesengasse",
+        "to": "Speising, Hermesstraße",
+        "sourceEdges": [
+          2729,
+          2730
+        ]
+      },
+      {
+        "from": "Speising, Hermesstraße",
+        "to": "Riedelgasse",
+        "sourceEdges": [
+          3028
+        ]
+      },
+      {
+        "from": "Riedelgasse",
+        "to": "Sillerplatz",
+        "sourceEdges": [
+          3028
+        ]
+      },
+      {
+        "from": "Sillerplatz",
+        "to": "Franz-Asenbauer-Gasse",
+        "sourceEdges": [
+          3028
+        ]
+      },
+      {
+        "from": "Franz-Asenbauer-Gasse",
+        "to": "Maurer Hauptplatz",
+        "sourceEdges": [
+          3028
+        ]
+      },
+      {
+        "from": "Maurer Hauptplatz",
+        "to": "Maurer Lange Gasse",
+        "sourceEdges": [
+          3028,
+          2099
+        ]
+      },
+      {
+        "from": "Maurer Lange Gasse",
+        "to": "Anton-Krieger-Gasse",
+        "sourceEdges": [
+          2099
+        ]
+      },
+      {
+        "from": "Anton-Krieger-Gasse",
+        "to": "Rodaunbrücke",
+        "sourceEdges": [
+          2099
+        ]
+      },
+      {
+        "from": "Rodaunbrücke",
+        "to": "Kaiser-Franz-Josef-Straße",
+        "sourceEdges": [
+          2099
+        ]
+      },
+      {
+        "from": "Kaiser-Franz-Josef-Straße",
+        "to": "Rodaun",
+        "sourceEdges": [
+          2099,
+          1254
+        ]
+      },
+      {
+        "from": "Penzinger Straße",
+        "to": "Rudolfsheim, Anschützgasse",
+        "sourceEdges": [
+          1171,
+          1923
+        ]
+      }
+    ]
+  },
+  {
+    "line": "62",
+    "stops": 28,
+    "connections": [
+      {
+        "from": "Oper/Karlsplatz",
+        "to": "Resselgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Resselgasse",
+        "to": "Paulanergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Paulanergasse",
+        "to": "Mayerhofgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Mayerhofgasse",
+        "to": "Johann-Strauß-Gasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Johann-Strauß-Gasse",
+        "to": "Laurenzgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Laurenzgasse",
+        "to": "Kliebergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Kliebergasse",
+        "to": "Matzleinsdorfer Platz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Matzleinsdorfer Platz",
+        "to": "Eichenstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Eichenstraße",
+        "to": "Marx-Meidlinger-Straße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Marx-Meidlinger-Straße",
+        "to": "Flurschützstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Flurschützstraße",
+        "to": "Aßmayergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Aßmayergasse",
+        "to": "Dörfelstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Dörfelstraße",
+        "to": "Bahnhof Meidling",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Bahnhof Meidling",
+        "to": "Wienerbergbrücke",
+        "sourceEdges": [
+          397,
+          620
+        ]
+      },
+      {
+        "from": "Wienerbergbrücke",
+        "to": "Sonnergasse",
+        "sourceEdges": [
+          620,
+          2742,
+          2741
+        ]
+      },
+      {
+        "from": "Sonnergasse",
+        "to": "Hetzendorf",
+        "sourceEdges": [
+          2741,
+          2743
+        ]
+      },
+      {
+        "from": "Hetzendorf",
+        "to": "Schloss Hetzendorf",
+        "sourceEdges": [
+          2743,
+          835
+        ]
+      },
+      {
+        "from": "Schloss Hetzendorf",
+        "to": "Rosenhügelstraße",
+        "sourceEdges": [
+          835
+        ]
+      },
+      {
+        "from": "Rosenhügelstraße",
+        "to": "Atzgersdorfer Straße",
+        "sourceEdges": [
+          835
+        ]
+      },
+      {
+        "from": "Atzgersdorfer Straße",
+        "to": "Wattmanngasse",
+        "sourceEdges": [
+          835,
+          2729
+        ]
+      },
+      {
+        "from": "Wattmanngasse",
+        "to": "Hofwiesengasse",
+        "sourceEdges": [
+          2729
+        ]
+      },
+      {
+        "from": "Hofwiesengasse",
+        "to": "Speising, Hermesstraße",
+        "sourceEdges": [
+          2729,
+          2730
+        ]
+      },
+      {
+        "from": "Speising, Hermesstraße",
+        "to": "Klinik Hietzing",
+        "sourceEdges": [
+          2725
+        ]
+      },
+      {
+        "from": "Klinik Hietzing",
+        "to": "Versorgungsheimplatz",
+        "sourceEdges": [
+          2725
+        ]
+      },
+      {
+        "from": "Versorgungsheimplatz",
+        "to": "Lainz, Wolkersbergenstraße",
+        "sourceEdges": [
+          2725
+        ]
+      },
+      {
+        "from": "Hetzendorf",
+        "to": "Altmannsdorfer Straße",
+        "sourceEdges": [
+          2743
+        ]
+      },
+      {
+        "from": "Altmannsdorfer Straße",
+        "to": "Sonnergasse",
+        "sourceEdges": [
+          2743,
+          2741
+        ]
+      },
+      {
+        "from": "Resselgasse",
+        "to": "Karlsplatz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Karlsplatz",
+        "to": "Oper/Karlsplatz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      }
+    ]
+  },
+  {
+    "line": "71",
+    "stops": 33,
+    "connections": [
+      {
+        "from": "Schottenring",
+        "to": "Börse",
+        "sourceEdges": [
+          1344
+        ]
+      },
+      {
+        "from": "Börse",
+        "to": "Schottentor",
+        "sourceEdges": [
+          1344
+        ]
+      },
+      {
+        "from": "Schottentor",
+        "to": "Rathausplatz/Burgtheater",
+        "sourceEdges": [
+          1344,
+          1341
+        ]
+      },
+      {
+        "from": "Rathausplatz/Burgtheater",
+        "to": "Parlament",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Parlament",
+        "to": "Parlament/Volkstheater",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Parlament/Volkstheater",
+        "to": "Burgring",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Burgring",
+        "to": "Oper/Karlsplatz",
+        "sourceEdges": [
+          1341,
+          1334
+        ]
+      },
+      {
+        "from": "Oper/Karlsplatz",
+        "to": "Schwarzenbergplatz",
+        "sourceEdges": [
+          1335,
+          848,
+          851
+        ]
+      },
+      {
+        "from": "Schwarzenbergplatz",
+        "to": "Am Heumarkt",
+        "sourceEdges": [
+          851,
+          846
+        ]
+      },
+      {
+        "from": "Am Heumarkt",
+        "to": "Unteres Belvedere",
+        "sourceEdges": [
+          846
+        ]
+      },
+      {
+        "from": "Unteres Belvedere",
+        "to": "Rennweg",
+        "sourceEdges": [
+          846
+        ]
+      },
+      {
+        "from": "Rennweg",
+        "to": "Kleistgasse",
+        "sourceEdges": [
+          846,
+          3562
+        ]
+      },
+      {
+        "from": "Kleistgasse",
+        "to": "Oberzellergasse",
+        "sourceEdges": [
+          3562
+        ]
+      },
+      {
+        "from": "Oberzellergasse",
+        "to": "St. Marx (Vienna Biocenter)",
+        "sourceEdges": [
+          3562
+        ]
+      },
+      {
+        "from": "St. Marx (Vienna Biocenter)",
+        "to": "Litfaßstraße",
+        "sourceEdges": [
+          1001
+        ]
+      },
+      {
+        "from": "Litfaßstraße",
+        "to": "Molitorgasse",
+        "sourceEdges": [
+          2051
+        ]
+      },
+      {
+        "from": "Molitorgasse",
+        "to": "Zippererstraße",
+        "sourceEdges": [
+          2051
+        ]
+      },
+      {
+        "from": "Zippererstraße",
+        "to": "Hauffgasse",
+        "sourceEdges": [
+          2051
+        ]
+      },
+      {
+        "from": "Hauffgasse",
+        "to": "Enkplatz",
+        "sourceEdges": [
+          2051
+        ]
+      },
+      {
+        "from": "Enkplatz",
+        "to": "Braunhubergasse",
+        "sourceEdges": [
+          1945
+        ]
+      },
+      {
+        "from": "Braunhubergasse",
+        "to": "Simmering",
+        "sourceEdges": [
+          1945
+        ]
+      },
+      {
+        "from": "Simmering",
+        "to": "Fickeysstraße",
+        "sourceEdges": [
+          2053
+        ]
+      },
+      {
+        "from": "Fickeysstraße",
+        "to": "Weißenböckstraße",
+        "sourceEdges": [
+          2053
+        ]
+      },
+      {
+        "from": "Weißenböckstraße",
+        "to": "Zentralfriedhof 1.Tor",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Zentralfriedhof 1.Tor",
+        "to": "Zentralfriedhof 2.Tor",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Zentralfriedhof 2.Tor",
+        "to": "Zentralfriedhof 3.Tor",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Zentralfriedhof 3.Tor",
+        "to": "Zentralfriedhof 4.Tor",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Zentralfriedhof 4.Tor",
+        "to": "Widholzgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Widholzgasse",
+        "to": "Leberberg",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Leberberg",
+        "to": "Svetelskystraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Svetelskystraße",
+        "to": "Valiergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Valiergasse",
+        "to": "Kaiserebersdorf, Zinnergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      }
+    ]
+  },
+  {
+    "line": "9",
+    "stops": 19,
+    "connections": [
+      {
+        "from": "Gersthof, Wallrißstraße",
+        "to": "Schöffelgasse",
+        "sourceEdges": [
+          896,
+          898
+        ]
+      },
+      {
+        "from": "Schöffelgasse",
+        "to": "Gersthof",
+        "sourceEdges": [
+          898,
+          896,
+          897
+        ]
+      },
+      {
+        "from": "Gersthof",
+        "to": "Simonygasse",
+        "sourceEdges": [
+          1384
+        ]
+      },
+      {
+        "from": "Simonygasse",
+        "to": "Sommarugagasse",
+        "sourceEdges": [
+          1384,
+          3315
+        ]
+      },
+      {
+        "from": "Sommarugagasse",
+        "to": "Vinzenzgasse",
+        "sourceEdges": [
+          1512
+        ]
+      },
+      {
+        "from": "Vinzenzgasse",
+        "to": "Blumengasse",
+        "sourceEdges": [
+          1512,
+          520
+        ]
+      },
+      {
+        "from": "Blumengasse",
+        "to": "Elterleinplatz",
+        "sourceEdges": [
+          520,
+          895
+        ]
+      },
+      {
+        "from": "Elterleinplatz",
+        "to": "Rosensteingasse",
+        "sourceEdges": [
+          895
+        ]
+      },
+      {
+        "from": "Rosensteingasse",
+        "to": "Mayssengasse",
+        "sourceEdges": [
+          2668,
+          2402,
+          3002
+        ]
+      },
+      {
+        "from": "Mayssengasse",
+        "to": "Johann-Nepomuk-Berger-Platz",
+        "sourceEdges": [
+          628
+        ]
+      },
+      {
+        "from": "Johann-Nepomuk-Berger-Platz",
+        "to": "Feßtgasse",
+        "sourceEdges": [
+          3003,
+          1283
+        ]
+      },
+      {
+        "from": "Feßtgasse",
+        "to": "Panikengasse",
+        "sourceEdges": [
+          3003
+        ]
+      },
+      {
+        "from": "Panikengasse",
+        "to": "Camillo-Sitte-Gasse",
+        "sourceEdges": [
+          3003,
+          2564,
+          2562
+        ]
+      },
+      {
+        "from": "Camillo-Sitte-Gasse",
+        "to": "Guntherstraße",
+        "sourceEdges": [
+          2562
+        ]
+      },
+      {
+        "from": "Guntherstraße",
+        "to": "Schweglerstraße",
+        "sourceEdges": [
+          2562
+        ]
+      },
+      {
+        "from": "Schweglerstraße",
+        "to": "Beingasse",
+        "sourceEdges": [
+          992
+        ]
+      },
+      {
+        "from": "Beingasse",
+        "to": "Urban-Loritz-Platz",
+        "sourceEdges": [
+          992,
+          1291
+        ]
+      },
+      {
+        "from": "Urban-Loritz-Platz",
+        "to": "Westbahnhof",
+        "sourceEdges": [
+          1118
+        ]
+      },
+      {
+        "from": "Johann-Nepomuk-Berger-Platz",
+        "to": "Rosensteingasse",
+        "sourceEdges": [
+          1818,
+          3001,
+          2668
+        ]
+      },
+      {
+        "from": "Gersthof",
+        "to": "Gersthof, Wallrißstraße",
+        "sourceEdges": [
+          897,
+          896
+        ]
+      }
+    ]
+  },
+  {
+    "line": "BB",
+    "stops": 38,
+    "connections": [
+      {
+        "from": "Oper/Karlsplatz",
+        "to": "Resselgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Resselgasse",
+        "to": "Paulanergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Paulanergasse",
+        "to": "Mayerhofgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Mayerhofgasse",
+        "to": "Johann-Strauß-Gasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Johann-Strauß-Gasse",
+        "to": "Laurenzgasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Laurenzgasse",
+        "to": "Kliebergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Kliebergasse",
+        "to": "Matzleinsdorfer Platz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Matzleinsdorfer Platz",
+        "to": "Eichenstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Eichenstraße",
+        "to": "Marx-Meidlinger-Straße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Marx-Meidlinger-Straße",
+        "to": "Flurschützstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Flurschützstraße",
+        "to": "Aßmayergasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Aßmayergasse",
+        "to": "Dörfelstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Dörfelstraße",
+        "to": "Bahnhof Meidling",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Bahnhof Meidling",
+        "to": "Schedifkaplatz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Schedifkaplatz",
+        "to": "Schöpfwerk",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Schöpfwerk",
+        "to": "Gutheil-Schoder-Gasse",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Gutheil-Schoder-Gasse",
+        "to": "Inzersdorf Lokalbahn",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Inzersdorf Lokalbahn",
+        "to": "Neu Erlaa",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Neu Erlaa",
+        "to": "Schönbrunner Allee",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Schönbrunner Allee",
+        "to": "Vösendorf-Siebenhirten",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Vösendorf-Siebenhirten",
+        "to": "Vösendorf Shopping City Süd",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Vösendorf Shopping City Süd",
+        "to": "Maria Enzersdorf Südstadt",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Maria Enzersdorf Südstadt",
+        "to": "Wiener Neudorf",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Wiener Neudorf",
+        "to": "Griesfeld",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Griesfeld",
+        "to": "Neu Guntramsdorf",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Neu Guntramsdorf",
+        "to": "Guntramsdorf Lokalbahn",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Guntramsdorf Lokalbahn",
+        "to": "Eigenheimsiedlung",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Eigenheimsiedlung",
+        "to": "Möllersdorf Lokalbahn",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Möllersdorf Lokalbahn",
+        "to": "Traiskirchen Lokalbahn",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Traiskirchen Lokalbahn",
+        "to": "Tribuswinkel-Josefsthal",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Tribuswinkel-Josefsthal",
+        "to": "Pfaffstätten-Rennplatz",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Pfaffstätten-Rennplatz",
+        "to": "Baden Melkergründe",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Baden Melkergründe",
+        "to": "Baden Landesklinikum",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Baden Landesklinikum",
+        "to": "Baden Leesdorf",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Baden Leesdorf",
+        "to": "Baden Viadukt",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Baden Viadukt",
+        "to": "Baden Josefsplatz",
+        "sourceEdges": [
+          "BB-rural-tail"
+        ]
+      },
+      {
+        "from": "Resselgasse",
+        "to": "Karlsplatz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Karlsplatz",
+        "to": "Oper/Karlsplatz",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      }
+    ]
+  },
+  {
+    "line": "D",
+    "stops": 32,
+    "connections": [
+      {
+        "from": "Absberggasse",
+        "to": "Hlawkagasse",
+        "sourceEdges": [
+          3307,
+          3167,
+          3168
+        ]
+      },
+      {
+        "from": "Hlawkagasse",
+        "to": "Alfred-Adler-Straße",
+        "sourceEdges": [
+          3168
+        ]
+      },
+      {
+        "from": "Alfred-Adler-Straße",
+        "to": "Hauptbahnhof Ost S",
+        "sourceEdges": [
+          3168,
+          2546
+        ]
+      },
+      {
+        "from": "Hauptbahnhof Ost S",
+        "to": "Quartier Belvedere",
+        "sourceEdges": [
+          2546
+        ]
+      },
+      {
+        "from": "Quartier Belvedere",
+        "to": "Schloss Belvedere",
+        "sourceEdges": [
+          1158,
+          3170,
+          3171
+        ]
+      },
+      {
+        "from": "Schloss Belvedere",
+        "to": "Plößlgasse",
+        "sourceEdges": [
+          3171
+        ]
+      },
+      {
+        "from": "Plößlgasse",
+        "to": "Gußhausstraße",
+        "sourceEdges": [
+          3171
+        ]
+      },
+      {
+        "from": "Gußhausstraße",
+        "to": "Schwarzenbergplatz",
+        "sourceEdges": [
+          3171,
+          851
+        ]
+      },
+      {
+        "from": "Schwarzenbergplatz",
+        "to": "Oper/Karlsplatz",
+        "sourceEdges": [
+          851,
+          848,
+          1335
+        ]
+      },
+      {
+        "from": "Oper/Karlsplatz",
+        "to": "Burgring",
+        "sourceEdges": [
+          1335,
+          1334,
+          1341
+        ]
+      },
+      {
+        "from": "Burgring",
+        "to": "Parlament/Volkstheater",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Parlament/Volkstheater",
+        "to": "Parlament",
+        "sourceEdges": [
+          1341
+        ]
+      },
+      {
+        "from": "Parlament",
+        "to": "Rathausplatz/Burgtheater",
+        "sourceEdges": [
+          1341,
+          548
+        ]
+      },
+      {
+        "from": "Rathausplatz/Burgtheater",
+        "to": "Schottentor",
+        "sourceEdges": [
+          1341,
+          1344
+        ]
+      },
+      {
+        "from": "Schottentor",
+        "to": "Börse",
+        "sourceEdges": [
+          1344
+        ]
+      },
+      {
+        "from": "Börse",
+        "to": "Schlickgasse",
+        "sourceEdges": [
+          1344,
+          546
+        ]
+      },
+      {
+        "from": "Schlickgasse",
+        "to": "Bauernfeldplatz",
+        "sourceEdges": [
+          1485
+        ]
+      },
+      {
+        "from": "Bauernfeldplatz",
+        "to": "Seegasse",
+        "sourceEdges": [
+          1487,
+          1486
+        ]
+      },
+      {
+        "from": "Seegasse",
+        "to": "Franz-Josefs-Bahnhof",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Franz-Josefs-Bahnhof",
+        "to": "Althanstraße",
+        "sourceEdges": [
+          "reviewed-platform-corridor"
+        ]
+      },
+      {
+        "from": "Althanstraße",
+        "to": "Augasse",
+        "sourceEdges": [
+          1331
+        ]
+      },
+      {
+        "from": "Augasse",
+        "to": "Liechtenwerder Platz",
+        "sourceEdges": [
+          1331
+        ]
+      },
+      {
+        "from": "Liechtenwerder Platz",
+        "to": "Spittelau",
+        "sourceEdges": [
+          1331
+        ]
+      },
+      {
+        "from": "Spittelau",
+        "to": "Rampengasse",
+        "sourceEdges": [
+          1331
+        ]
+      },
+      {
+        "from": "Rampengasse",
+        "to": "Gunoldstraße",
+        "sourceEdges": [
+          1331,
+          745,
+          2749
+        ]
+      },
+      {
+        "from": "Gunoldstraße",
+        "to": "Heiligenstadt/12.-Februar-Platz",
+        "sourceEdges": [
+          2749
+        ]
+      },
+      {
+        "from": "Heiligenstadt/12.-Februar-Platz",
+        "to": "Halteraugasse",
+        "sourceEdges": [
+          2749
+        ]
+      },
+      {
+        "from": "Halteraugasse",
+        "to": "Grinzinger Straße",
+        "sourceEdges": [
+          2749
+        ]
+      },
+      {
+        "from": "Grinzinger Straße",
+        "to": "Sickenberggasse",
+        "sourceEdges": [
+          2749
+        ]
+      },
+      {
+        "from": "Sickenberggasse",
+        "to": "Nußdorf",
+        "sourceEdges": [
+          2749
+        ]
+      },
+      {
+        "from": "Nußdorf",
+        "to": "Nußdorf, Beethovengang",
+        "sourceEdges": [
+          2749,
+          1330
+        ]
+      }
+    ]
+  },
+  {
+    "line": "O",
+    "stops": 24,
+    "connections": [
+      {
+        "from": "Raxstraße",
+        "to": "Troststraße/Neilreichgasse",
+        "sourceEdges": [
+          2043
+        ]
+      },
+      {
+        "from": "Troststraße/Neilreichgasse",
+        "to": "Laxenburger Straße/Troststraße",
+        "sourceEdges": [
+          2043,
+          1858,
+          1163
+        ]
+      },
+      {
+        "from": "Laxenburger Straße/Troststraße",
+        "to": "Arthaberplatz",
+        "sourceEdges": [
+          1163
+        ]
+      },
+      {
+        "from": "Arthaberplatz",
+        "to": "Quellenplatz",
+        "sourceEdges": [
+          1163
+        ]
+      },
+      {
+        "from": "Quellenplatz",
+        "to": "Laxenburger Straße/Gudrunstraße",
+        "sourceEdges": [
+          1163
+        ]
+      },
+      {
+        "from": "Laxenburger Straße/Gudrunstraße",
+        "to": "Columbusplatz",
+        "sourceEdges": [
+          1163
+        ]
+      },
+      {
+        "from": "Columbusplatz",
+        "to": "Südtiroler Platz Hauptbahnhof",
+        "sourceEdges": [
+          1163
+        ]
+      },
+      {
+        "from": "Südtiroler Platz Hauptbahnhof",
+        "to": "Quartier Belvedere",
+        "sourceEdges": [
+          559
+        ]
+      },
+      {
+        "from": "Quartier Belvedere",
+        "to": "Fasangasse",
+        "sourceEdges": [
+          1158
+        ]
+      },
+      {
+        "from": "Fasangasse",
+        "to": "Kölblgasse",
+        "sourceEdges": [
+          1158,
+          2541
+        ]
+      },
+      {
+        "from": "Kölblgasse",
+        "to": "Rennweg",
+        "sourceEdges": [
+          2541
+        ]
+      },
+      {
+        "from": "Rennweg",
+        "to": "Ungargasse/Neulinggasse",
+        "sourceEdges": [
+          2541
+        ]
+      },
+      {
+        "from": "Ungargasse/Neulinggasse",
+        "to": "Sechskrügelgasse",
+        "sourceEdges": [
+          2541
+        ]
+      },
+      {
+        "from": "Sechskrügelgasse",
+        "to": "Landstraße (Wien Mitte)",
+        "sourceEdges": [
+          2539
+        ]
+      },
+      {
+        "from": "Landstraße (Wien Mitte)",
+        "to": "Marxergasse",
+        "sourceEdges": [
+          569
+        ]
+      },
+      {
+        "from": "Marxergasse",
+        "to": "Hintere Zollamtsstraße",
+        "sourceEdges": [
+          2542,
+          569
+        ]
+      },
+      {
+        "from": "Hintere Zollamtsstraße",
+        "to": "Radetzkyplatz",
+        "sourceEdges": [
+          569
+        ]
+      },
+      {
+        "from": "Radetzkyplatz",
+        "to": "Franzensbrücke",
+        "sourceEdges": [
+          569
+        ]
+      },
+      {
+        "from": "Franzensbrücke",
+        "to": "Praterstern",
+        "sourceEdges": [
+          569
+        ]
+      },
+      {
+        "from": "Praterstern",
+        "to": "Nordbahnstraße",
+        "sourceEdges": [
+          571
+        ]
+      },
+      {
+        "from": "Nordbahnstraße",
+        "to": "Krakauer Straße",
+        "sourceEdges": [
+          573
+        ]
+      },
+      {
+        "from": "Krakauer Straße",
+        "to": "Bruno-Marek-Allee",
+        "sourceEdges": [
+          3272
+        ]
+      },
+      {
+        "from": "Nordbahnstraße",
+        "to": "Mühlfeldgasse",
+        "sourceEdges": [
+          571
+        ]
+      },
+      {
+        "from": "Mühlfeldgasse",
+        "to": "Praterstern",
+        "sourceEdges": [
+          571
+        ]
+      }
+    ]
+  }
+]

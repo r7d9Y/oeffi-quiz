@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "example-region",
+  "name": "Demo: Stadt & Umland",
+  "dataNote": "Fiktives Beispiel zur Entwicklung. Kein reales Verkehrsnetz.",
+  "regions": [
+    { "id": "city", "name": "Stadt" },
+    { "id": "surroundings", "name": "Umland" }
+  ],
+  "stops": [
+    { "id": "demo:center", "name": "Stadtmitte", "regionIds": ["city"] },
+    {
+      "id": "demo:edge",
+      "name": "Stadtgrenze",
+      "regionIds": ["city", "surroundings"]
+    },
+    { "id": "demo:village", "name": "Dorfplatz", "regionIds": ["surroundings"] }
+  ],
+  "routes": [
+    {
+      "id": "demo:tram:1",
+      "name": "1",
+      "mode": "tram",
+      "color": "#b84e43",
+      "regionIds": ["city"],
+      "stopIds": ["demo:center", "demo:edge"]
+    },
+    {
+      "id": "demo:bus:210",
+      "name": "210",
+      "mode": "bus",
+      "color": "#4f78ab",
+      "regionIds": ["city", "surroundings"],
+      "stopIds": ["demo:edge", "demo:village"]
+    }
+  ],
+  "map": {
+    "viewBox": [0, 0, 1000, 800],
+    "positions": {
+      "demo:center": { "x": 200, "y": 400 },
+      "demo:edge": { "x": 500, "y": 400 },
+      "demo:village": { "x": 800, "y": 250 }
+    },
+    "routePaths": {
+      "demo:tram:1": "M200 400 L500 400",
+      "demo:bus:210": "M500 400 L650 400 L800 250"
+    },
+    "backgroundPaths": []
+  }
+}
