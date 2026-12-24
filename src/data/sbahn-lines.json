@@ -1,0 +1,92 @@
+[
+  {
+    "id": 0,
+    "name": "Stammstrecke",
+    "color": "#e77aac",
+    "d": "M1156.76,150.741 l31.82,31.82 l-152.31,152.314 l-31.82,-31.82 l239.05,239.05 l0,106.052 l0,231.48 l-72.06,72.06 l45,45 l0,353.153 l-172.01,0 l-70,70 l-223.553,0.775 l-223.554,0.775"
+  },
+  {
+    "id": 1,
+    "name": "Vorortelinie (S45)",
+    "color": "#a5d127",
+    "d": "M-5.626,1176.17 l242.907,-212.907 l0,-295.375 l205.263,-205.263 l136.947,0 l205.263,-205.263 l45.693,45.693 l174.003,0"
+  },
+  {
+    "id": 2,
+    "name": "Nordbahn Richtung Süßenbrunn",
+    "color": "#00aeef",
+    "d": "M1156.76,150.741 l57.795,-57.795 l582.415,0 l150,0"
+  },
+  {
+    "id": 3,
+    "name": "Richtung Strebersdorf (S3/S4)",
+    "color": "#00aeef",
+    "d": "M1156.76,150.741 l-45,-45 l-45,-45 l-45,-45"
+  },
+  {
+    "id": 8,
+    "name": "Richtung Gerasdorf (S2/S7)",
+    "color": "#00aeef",
+    "d": "M1796.97,92.946 l0,-70"
+  },
+  {
+    "id": 4,
+    "name": "Südbahn Richtung Liesing",
+    "color": "#00aeef",
+    "d": "M527.323,1421.4 l-60,0 l-75,75 l-100,100 l-100,100"
+  },
+  {
+    "id": 5,
+    "name": "Pottendorfer Linie Richtung Blumental",
+    "color": "#00aeef",
+    "d": "M527.323,1421.4 l35,35 l120,0 l90,90"
+  },
+  {
+    "id": 6,
+    "name": "S80 Richtung Hütteldorf",
+    "color": "#00aeef",
+    "d": "M527.323,1421.4 l-145.23,-145.23 l-287.719,0 l-100,-100"
+  },
+  {
+    "id": 12,
+    "name": "S80 Richtung Aspern Nord",
+    "color": "#00aeef",
+    "d": "M974.43,1419.85 l517.23,0 l29.89,29.89 l333.3,-333.3 l0,-325.319 l0,-162.447 l142.375,0 l142.375,0 l91.96,0"
+  },
+  {
+    "id": 7,
+    "name": "S7 Richtung Schwechat",
+    "color": "#00aeef",
+    "d": "M1216.44,1349.85 l49.945,49.945 l49.945,49.945 l205.22,0 l50,50 l50,50 l32,32 l32,32 l70,70"
+  },
+  {
+    "id": 9,
+    "name": "S60 Richtung Kledering",
+    "color": "#00aeef",
+    "d": "M974.43,1419.85 l200,200 l250,0 l75,75"
+  },
+  {
+    "id": 10,
+    "name": "S40 Richtung Franz-Josefs-Bahnhof",
+    "color": "#00aeef",
+    "d": "M784.25,387.03 l0,100 l120,120"
+  },
+  {
+    "id": 11,
+    "name": "S50 Richtung Westbahnhof",
+    "color": "#00aeef",
+    "d": "M130.828,1069.717 l279.281,0 l117.214,-117.214"
+  },
+  {
+    "id": 13,
+    "name": "S50 Richtung Purkersdorf-Sanatorium",
+    "color": "#00aeef",
+    "d": "M-5.626,1176.17 l-110,0 l-110,0 l-110,0 l-110,0"
+  },
+  {
+    "id": 14,
+    "name": "S40 Richtung Nußdorf",
+    "color": "#00aeef",
+    "d": "M784.754,257.362 l0,-70"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 0,
+    "name": "S1 Richtung Gänserndorf/Marchegg",
+    "color": "#00aeef",
+    "d": "M1946.97,92.946 l80,0"
+  },
+  {
+    "id": 1,
+    "name": "S2 Richtung Wolkersdorf/Mistelbach",
+    "color": "#00aeef",
+    "d": "M1796.97,22.946 l0,-50"
+  },
+  {
+    "id": 2,
+    "name": "S3/S4 Richtung Korneuburg/Stockerau",
+    "color": "#00aeef",
+    "d": "M1021.76,15.741 l-40,-40"
+  },
+  {
+    "id": 3,
+    "name": "S2/S3/S4 Richtung Mödling/Wiener Neustadt",
+    "color": "#00aeef",
+    "d": "M192.323,1696.4 l-50,50"
+  },
+  {
+    "id": 4,
+    "name": "S7 Richtung Wolfsthal",
+    "color": "#00aeef",
+    "d": "M1755.55,1683.74 l50,50"
+  },
+  {
+    "id": 5,
+    "name": "S50 Richtung Eichgraben-Altlengbach",
+    "color": "#00aeef",
+    "d": "M-445.626,1176.17 l-70,0"
+  },
+  {
+    "id": 6,
+    "name": "S60 Richtung Bruck an der Leitha",
+    "color": "#00aeef",
+    "d": "M1499.43,1694.85 l50,50"
+  },
+  {
+    "id": 7,
+    "name": "S60 Richtung Wiener Neustadt",
+    "color": "#00aeef",
+    "d": "M772.323,1546.4 l50,50"
+  },
+  {
+    "id": 8,
+    "name": "S80 Richtung Marchegg/Bratislava",
+    "color": "#00aeef",
+    "d": "M2231.56,628.674 l60,0"
+  }
+]
