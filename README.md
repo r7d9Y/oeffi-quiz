@@ -2,7 +2,7 @@
 
 Ein Kartenquiz für Wien und das Umland, gebaut mit Vue 3 und Vite.
 
-**Spielen: https://r7d9y.github.io/ubahnquiz/**
+**Spielen: https://r7d9y.github.io/oeffi-quiz/**
 
 **Neu hier? → [Anleitung zum lokalen Starten](LOKAL-STARTEN.md)**
 
@@ -17,7 +17,7 @@ Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.
 
 - **Gebiet:** Wien oder Wien und Umland (Ostregion laut VOR-Bahnnetzplan, nur Stationen im VOR-Tarifgebiet).
 - **Netz:** Schnellverbindungen oder Schnellverbindungen + Bims. Im Umland gehören Regionalzüge und die Badner Bahn zu den Schnellverbindungen, in Wien kommt die Badner Bahn mit den Bims dazu.
-- Karte zoomen und verschieben; Stationen anklicken oder per Tab und Enter auswählen.
+- Karte zoomen und verschieben (am Handy mit zwei Fingern); Stationen antippen, anklicken oder per Tab und Enter auswählen. Liegen Stationen für den Finger zu eng, zoomt der Tipp zuerst hinein.
 - Standard: 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. Schwer: doppelte Punkte. Lernen: ohne Punkte.
 - Hinweise und Überspringen ergeben keine Punkte. Einstellungen und die letzten 20 abgeschlossenen Runden bleiben lokal im Browser gespeichert.
 
@@ -36,6 +36,7 @@ Der Build liegt anschließend in `dist`. Für Änderungen an den Netzwerkdaten s
 
 - `src/App.vue`: Spieloberfläche, Einstellungen und Ergebnisse.
 - `src/components/TransitMap.vue`: SVG-Karte, Zoom und Stationsauswahl.
+- `src/domain/viewport.js`: Kartenausschnitt, Zoomgrenzen und Tipp-Erkennung.
 - `src/domain/`: Quizregeln, Netzvalidierung, Filter und Speicherung.
 - `src/data/networks/`: Netzpakete mit Stationen, Linien und Kartengeometrie.
 - `src/data/catalog.js`: registrierte Netze.

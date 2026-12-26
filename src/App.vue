@@ -72,6 +72,9 @@ watch(
   dark,
   (value) => {
     document.documentElement.classList.toggle("dark", value);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", value ? "#1a1a1a" : "#ffffff");
     persist();
   },
   { immediate: true },
@@ -318,7 +321,7 @@ onMounted(begin);
           Öffi-Quiz ist eine geänderte Version des
           <a href="https://github.com/fontainm/ubahnquiz" target="_blank" rel="noopener noreferrer">U-Bahn Quiz</a>
           von Mathias Fontain (© 2026), lizenziert unter der GNU GPL v3.
-          <a href="https://github.com/r7d9Y/ubahnquiz" target="_blank" rel="noopener noreferrer">Quellcode dieser Version</a>
+          <a href="https://github.com/r7d9Y/oeffi-quiz" target="_blank" rel="noopener noreferrer">Quellcode dieser Version</a>
           · ohne Gewähr.
         </p>
         <p>

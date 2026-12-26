@@ -4,7 +4,7 @@ Du brauchst einen Browser und **Node.js mit npm**. Empfohlen: Node.js 24 LTS von
 
 ## 1. ZIP entpacken
 
-Lade das Projekt über [GitHub](https://github.com/r7d9Y/ubahnquiz) („Code“ → „Download ZIP“) herunter, entpacke es vollständig und öffne den Ordner. Darin müssen unter anderem `package.json`, `src` und diese Anleitung liegen. Nicht direkt im ZIP arbeiten.
+Lade das Projekt über [GitHub](https://github.com/r7d9Y/oeffi-quiz) („Code“ → „Download ZIP“) herunter, entpacke es vollständig und öffne den Ordner. Darin müssen unter anderem `package.json`, `src` und diese Anleitung liegen. Nicht direkt im ZIP arbeiten.
 
 ## 2. Node.js installieren
 
