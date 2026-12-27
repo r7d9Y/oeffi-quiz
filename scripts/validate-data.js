@@ -1,5 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
-import { extendNetwork } from "../src/domain/extensions.js";
+import { extendNetwork, extendWithBuses } from "../src/domain/extensions.js";
 import { validateNetwork } from "../src/domain/network.js";
 const directory = new URL("../src/data/networks/", import.meta.url);
 for (const file of await readdir(directory)) {
@@ -16,3 +16,6 @@ const vienna = JSON.parse(await readFile(new URL("vienna.json", directory), "utf
 const trams = JSON.parse(await readFile(new URL("../src/data/extensions/vienna-trams.json", import.meta.url), "utf8"));
 const combined = validateNetwork(extendNetwork(vienna, trams));
 console.log(`Wien mit Straßenbahnen/BB: ${combined.stops.length} stops, ${combined.routes.length} routes — valid`);
+const buses = JSON.parse(await readFile(new URL("../src/data/extensions/vienna-buses.json", import.meta.url), "utf8"));
+const withBuses = validateNetwork(extendWithBuses(combined, buses));
+console.log(`Wien mit Straßenbahnen/BB und Stadtbussen: ${withBuses.stops.length} stops, ${withBuses.routes.length} routes — valid`);

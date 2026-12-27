@@ -151,13 +151,13 @@ export function selectNetwork(
   };
 }
 
-/** Rapid transit is always one combined pool; trams are additive. */
+/** Rapid transit is always one combined pool; trams and buses are additive. */
 export function selectRapidNetwork(
   network,
-  { regionId = "", includeTrams = false } = {},
+  { regionId = "", includeTrams = false, includeBuses = false } = {},
 ) {
   return selectNetwork(network, {
     regionIds: regionId ? [regionId] : [],
-    modes: includeTrams ? ["metro", "rail", "tram"] : ["metro", "rail"],
+    modes: ["metro", "rail", ...(includeTrams ? ["tram"] : []), ...(includeBuses ? ["bus"] : [])],
   });
 }

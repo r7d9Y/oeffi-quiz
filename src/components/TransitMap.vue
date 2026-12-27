@@ -17,7 +17,7 @@ const activeMap = computed(() => presentation.value.map);
 const base = computed(() => presentation.value.viewBox);
 const viewport = shallowRef({ width: 1200, height: 800 });
 const view = shallowRef({ x: 0, y: 0, zoom: 1 });
-const maxZoom = computed(() => (activeMap.value.regional ? 30 : 12));
+const maxZoom = computed(() => (activeMap.value.regional || activeMap.value.dense ? 30 : 12));
 const liveScale = computed(() => fitScale(base.value, viewport.value) * view.value.zoom);
 // Symbol sizes and labels follow only once a gesture has ended. While fingers
 // move, just the viewBox changes, so hundreds of stations need no re-render.
@@ -86,6 +86,7 @@ const railStops = computed(() => new Set(
 function markerRadius(id) {
   // The regional plan is dense: symbols keep the size of the printed plan.
   if (activeMap.value.regional) return railStops.value.has(id) ? 5.2 : 2.7;
+  if (activeMap.value.dense) return 2.3;
   if (activeMap.value.symbolScale)
     return Math.min(19, Math.max(4.5, (narrow.value ? 3 : 4.5) / mapScale.value));
   const radius = activeMap.value.stationShapes?.[id] ? 17 : 8;
@@ -94,12 +95,12 @@ function markerRadius(id) {
 }
 // A click counts for the nearest station within this distance; fingers get more room.
 function hitRadius() {
-  const units = activeMap.value.regional ? 12 : activeMap.value.symbolScale ? 8 : 36;
+  const units = activeMap.value.regional ? 12 : activeMap.value.dense ? 6 : activeMap.value.symbolScale ? 8 : 36;
   return Math.max(units, (finger ? 24 : 18) / liveScale.value);
 }
 function interchangeTransform(id) {
   const p = activeMap.value.positions[id];
-  return `translate(${p.x} ${p.y}) scale(${activeMap.value.symbolScale || activeMap.value.regional ? 1 : 1.18}) translate(${-p.x} ${-p.y})`;
+  return `translate(${p.x} ${p.y}) scale(${activeMap.value.symbolScale || activeMap.value.regional || activeMap.value.dense ? 1 : 1.18}) translate(${-p.x} ${-p.y})`;
 }
 let animation = null;
 function stopAnimation() {
@@ -214,6 +215,13 @@ function tap(event) {
 const expert = computed(
   () => props.game?.difficulty === "expert" && !props.game.done,
 );
+function trackColor(track) {
+  if (expert.value) return "var(--line-color)";
+  // Buses and trams follow the theme: one shade cannot be clear on black and on white.
+  if (activeMap.value.dense && track.layer === 8) return "var(--bus-line)";
+  if (activeMap.value.dense && track.layer === 10) return "var(--tram-line)";
+  return track.color;
+}
 const tracks = computed(() => presentation.value.segments);
 const orderedTracks = computed(() =>
   [...tracks.value].sort((a, b) => (a.layer ?? a.width) - (b.layer ?? b.width)),
@@ -314,7 +322,7 @@ const tooltip = computed(() => {
   <div class="map-canvas">
     <svg
       ref="svg"
-      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional }"
+      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional, 'dense-map': activeMap.dense }"
       aria-label="Interaktiver Netzplan. Stationen mit Tab auswählen und mit Enter bestätigen."
       @pointerdown="down"
       @pointermove="move"
@@ -371,14 +379,10 @@ const tooltip = computed(() => {
           <path
             :d="track.path"
             :fill="
-              track.filled
-                ? expert
-                  ? 'var(--line-color)'
-                  : track.color
-                : 'none'
+              track.filled ? trackColor(track) : 'none'
             "
             :stroke="
-              track.filled ? 'none' : expert ? 'var(--line-color)' : track.color
+              track.filled ? 'none' : trackColor(track)
             "
             :stroke-width="track.width"
             :stroke-dasharray="track.dash?.join(' ')"
@@ -411,8 +415,8 @@ const tooltip = computed(() => {
       >
         <ellipse
           v-if="hinted(stop.id)"
-          :cx="activeMap.positions[stop.id].x"
-          :cy="activeMap.positions[stop.id].y"
+          :cx="shape(stop.id)?.x ?? activeMap.positions[stop.id].x"
+          :cy="shape(stop.id)?.y ?? activeMap.positions[stop.id].y"
           :rx="
             Math.max(
               markerRadius(stop.id) + 12,
@@ -436,6 +440,7 @@ const tooltip = computed(() => {
           class="station-dot"
           :class="{
             interchange: shape(stop.id).interchange,
+            major: shape(stop.id).major,
             solved: !expert && game?.solved.includes(stop.id),
             wrong: game?.wrongIds.includes(stop.id),
           }"

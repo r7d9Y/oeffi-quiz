@@ -21,3 +21,41 @@ export function extendNetwork(base, extension) {
     },
   };
 }
+
+/**
+ * Vienna with city buses: a separate network with its own dense layout.
+ * Trams and buses come from the bus pack; rapid transit, water and the
+ * Badner Bahn outside the city keep the geometry of the tram map.
+ */
+export function extendWithBuses(city, buses) {
+  const seen = new Set(city.stops.map((stop) => stop.id));
+  for (const stop of buses.stops) {
+    if (seen.has(stop.id)) throw new Error(`Duplicate extension stop: ${stop.id}`);
+    seen.add(stop.id);
+  }
+  const plan = city.map.combinedMap;
+  // Stations just outside the city belong to it as soon as a city bus goes there.
+  const reached = new Set(buses.routes.flatMap((route) => route.stopIds));
+  const cityStops = city.stops.map((stop) =>
+    !reached.has(stop.id) || stop.regionIds.includes("at-vienna")
+      ? stop : { ...stop, regionIds: ["at-vienna", ...stop.regionIds] });
+  const inCity = new Set(cityStops.filter((s) => s.regionIds.includes("at-vienna")).map((s) => s.id));
+  const kept = plan.segments.filter((segment) =>
+    ![10, 18].includes(segment.layer) && (!segment.stopIds || segment.stopIds.some((id) => !inCity.has(id))));
+  return {
+    ...city,
+    id: `${city.id}-buses`,
+    busSource: buses.source,
+    stops: [...cityStops, ...buses.stops],
+    routes: [...city.routes, ...buses.routes],
+    map: {
+      viewBox: plan.viewBox,
+      backgroundAreas: plan.backgroundAreas,
+      dense: true,
+      positions: { ...plan.positions, ...buses.map.positions },
+      stationShapes: buses.map.stationShapes,
+      segments: [...buses.map.segments, ...kept],
+      routePaths: { ...plan.routePaths, ...buses.map.routePaths },
+    },
+  };
+}

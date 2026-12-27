@@ -511,10 +511,14 @@ input:focus-visible {
 }
 :root {
   --track-outline: #667078;
+  --bus-line: #2a4c94;
+  --tram-line: #b5121f;
   --regional-track-edge: #fff;
 }
 :root.dark {
   --track-outline: #8b969c;
+  --bus-line: #5b8ae0;
+  --tram-line: #d9434f;
   --regional-track-edge: #1a1a1a;
 }
 .station-dot {
@@ -527,6 +531,11 @@ input:focus-visible {
 .combined-map .station-dot.interchange { stroke-width: 1.8; }
 .combined-map .map-stop:focus-visible .station-dot { stroke-width: 2; }
 @media (hover: hover) { .combined-map .map-stop:hover .station-dot { stroke-width: 2; } }
+.dense-map .station-dot { stroke-width: 0.8; }
+.dense-map .station-dot.interchange { stroke-width: 0.9; }
+.dense-map .station-dot.major { stroke-width: 1.7; }
+.dense-map .map-stop:focus-visible .station-dot { stroke-width: 1.6; }
+@media (hover: hover) { .dense-map .map-stop:hover .station-dot { stroke-width: 1.6; } }
 .regional-map .station-dot,
 .regional-map .station-dot.interchange { stroke-width: 1.6; }
 .regional-map .station-dot.minor { stroke-width: 0.8; }

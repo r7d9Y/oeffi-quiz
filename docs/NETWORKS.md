@@ -20,13 +20,13 @@ Each JSON pack has `schemaVersion: 1`, a stable `id`, a display `name`, optional
 4. Run `npm run validate:data`, `npm test`, and `npm run build`.
 5. Check the map visually and play at least one complete round.
 
-Tram routes are added when “Schnellverbindungen + Bims” is selected. Metro and rail routes are always included. Bus routes are supported by the data model but need a future UI option. To extend Vienna, add routes/stops to its existing pack and extend its map geometry as needed.
+Tram routes are added when “Schnellverbindungen + Bims” is selected. Metro and rail routes are always included. City buses are added by “Schnellverbindungen + Bims + Busse”, which exists for Vienna only; see [BUSLINIEN.md](BUSLINIEN.md). To extend Vienna, add routes/stops to its existing pack and extend its map geometry as needed.
 
 ## Shared stops and boundaries
 
 Use one stop record when multiple lines serve the same quiz location. All route stop references use that ID. Two platforms may share a stop; distinct quiz locations need different IDs. A border stop can list multiple `regionIds`. Selecting a region includes matching stops served by the selected routes; it does not discard the entire cross-border route. Its full schematic path remains visible for context.
 
-Empty filter arrays mean “all” in the generic `selectNetwork` domain function. The interface uses `selectRapidNetwork`: metro and rail routes together, plus tram routes when `includeTrams` is enabled. All selected routes share one deduplicated question pool. Region filtering still applies to the combined selection.
+Empty filter arrays mean “all” in the generic `selectNetwork` domain function. The interface uses `selectRapidNetwork`: metro and rail routes together, plus tram routes when `includeTrams` and bus routes when `includeBuses` is enabled. All selected routes share one deduplicated question pool. Region filtering still applies to the combined selection.
 
 `stopIds` is currently a membership list, **not a guaranteed travel order**. The map uses explicit SVG geometry. If future quizzes ask for the next stop, model ordered route patterns, directions and branches separately. For a GTFS importer, normalize stop/platform identity, route patterns and region assignment before generating map geometry. The Vienna tram importer (`scripts/import-vienna-trams.py`) selects the most frequent pattern per direction on a fixed service date and stores it in `routes[].patterns`. The optional `map.combinedMap` provides a separate detailed layout for the combined selection. Vienna uses reviewed source anchors and corridors rather than automatically displacing stations around the rapid-only map. `scripts/build-combined-map.py` rebuilds it from `scripts/reference/vienna-full-plan.json`. The registered pack merges the extension through `extendNetwork`; no live data request is made by the app.
 
@@ -47,3 +47,5 @@ Reviewed `routeConnections` in the reference file override ambiguous platform ro
 `python3 scripts/align-badnerbahn.py` regenerates the shared BB/tram reference paths from a continuous city corridor, offset by three map units on either side. Stops are inserted before the offset so neighboring segments have identical joins. Run the combined-map builder afterwards. Tests verify parallel shared segments and separation of their lanes. Leopoldau uses the U1/S-Bahn junction, and Hauptbahnhof uses a compact vertical interchange between the tram and railway platforms.
 
 Segments can carry endpoint `stopIds: [from, to]`. For the optional tram layer, these support region clipping and short boundary continuations in `src/domain/mapView.js`. Full geometry remains available for the all-regions view.
+
+Station names come from the timetables. `src/data/full-names.json` spells out what is abbreviated there (“Bruck/Leitha” → “Bruck an der Leitha”); `withFullNames` applies it to every network, so it survives new imports. “St.” and “Dr.” stay because they are part of the official names.

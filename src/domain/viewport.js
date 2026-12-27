@@ -50,7 +50,8 @@ export function pickStop(stops, positions, point, { radius, scale, direct, finge
   let first = null, second = null;
   for (const { id } of stops) {
     const p = positions[id];
-    const d = id === direct ? 0 : Math.hypot(point.x - p.x, point.y - p.y);
+    // Interchanges drawn as several symbols can be hit at each of them.
+    const d = id === direct ? 0 : Math.min(...[p, ...(p.also ?? [])].map((q) => Math.hypot(point.x - q.x, point.y - q.y)));
     if (!first || d < first.d) [first, second] = [{ id, d }, first];
     else if (!second || d < second.d) second = { id, d };
   }

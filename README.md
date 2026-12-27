@@ -16,7 +16,7 @@ Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.
 ## Spielen
 
 - **Gebiet:** Wien oder Wien und Umland (Ostregion laut VOR-Bahnnetzplan, nur Stationen im VOR-Tarifgebiet).
-- **Netz:** Schnellverbindungen oder Schnellverbindungen + Bims. Im Umland gehören Regionalzüge und die Badner Bahn zu den Schnellverbindungen, in Wien kommt die Badner Bahn mit den Bims dazu.
+- **Netz:** Schnellverbindungen, Schnellverbindungen + Bims oder (nur in Wien) Schnellverbindungen + Bims + Busse mit allen 119 Stadtbuslinien (A und B, ohne Nachtbusse). Im Umland gehören Regionalzüge und die Badner Bahn zu den Schnellverbindungen, in Wien kommt die Badner Bahn mit den Bims dazu.
 - Karte zoomen und verschieben (am Handy mit zwei Fingern); Stationen antippen, anklicken oder per Tab und Enter auswählen. Liegen Stationen für den Finger zu eng, zoomt der Tipp zuerst hinein.
 - Standard: 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. Schwer: doppelte Punkte. Lernen: ohne Punkte.
 - Hinweise und Überspringen ergeben keine Punkte. Einstellungen und die letzten 20 abgeschlossenen Runden bleiben lokal im Browser gespeichert.
@@ -49,6 +49,7 @@ Der Build liegt anschließend in `dist`. Für Änderungen an den Netzwerkdaten s
 - [Regionales Bahnnetz und Erzeugung](docs/OSTREGION.md)
 - [Wiener Schnellverbindungsplan für 2025](docs/VIENNA-2025.md)
 - [Straßenbahn-Linienprüfung und Quellen](docs/BIM-LINIENPRUEFUNG.md)
+- [Wiener Stadtbuslinien: Quellen und Erzeugung](docs/BUSLINIEN.md)
 - [Datenmodell für zusätzliche Verkehrsmittel und Regionen](docs/NETWORKS.md)
 
 Das Quiz stellt ein schematisches Netz dar, keine Live-Fahrplanauskunft. Die Stadtkarte basiert auf dem Plan für 2025 (ergänzt um Lina-Loos-Platz und die S1 bis Liesing nach dem Plan vom September 2026); das Umland verwendet den VOR-Plan mit Aufdruck Jänner 2026 und ÖBB-Haltemuster aus dem Jahresdatensatz 2026. Details und Quellenangaben stehen in den verlinkten Dokumenten.
@@ -62,13 +63,13 @@ Jeder Push auf `main` wird getestet, gebaut und über GitHub Pages veröffentlic
 ## Copyright und Lizenz
 
 Ursprüngliches Projekt: Copyright © 2026 Mathias Fontain, [fontainm/ubahnquiz](https://github.com/fontainm/ubahnquiz).
-Öffi-Quiz ist eine stark veränderte Version davon (seit September 2026, r7d9Y): neue Oberfläche und Quizlogik, S-Bahn, Straßenbahnen, Badner Bahn und Regionalzüge der Ostregion.
+Öffi-Quiz ist eine stark veränderte Version davon (seit September 2026, r7d9Y): neue Oberfläche und Quizlogik, S-Bahn, Straßenbahnen, Stadtbusse, Badner Bahn und Regionalzüge der Ostregion.
 
 Der Code steht unter der GNU General Public License v3, siehe [LICENSE](LICENSE).
 
 Daten (bearbeitet, vereinfacht und schematisiert):
 
-- Haltestellen und Haltefolgen der Straßenbahnen und der Badner Bahn: Datenquelle Stadt Wien – Wiener Linien und Wiener Lokalbahnen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- Haltestellen und Haltefolgen der Straßenbahnen, der Stadtbusse und der Badner Bahn: Datenquelle Stadt Wien – Wiener Linien und Wiener Lokalbahnen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
 - Haltestellen und Haltefolgen der Bahn: [ÖBB Sollfahrplan GTFS](https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
 - Die schematische Anordnung orientiert sich an den Netzplänen von Wiener Linien (© Wiener Linien) und VOR. Diese Pläne sind nicht Teil der GPL-Lizenz.
 

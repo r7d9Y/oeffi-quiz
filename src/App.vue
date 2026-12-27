@@ -1,7 +1,7 @@
 <script setup>
-import { computed, ref, watch, onMounted } from "vue";
+import { computed, ref, shallowRef, watch, onMounted } from "vue";
 import TransitMap from "./components/TransitMap.vue";
-import { cityNetwork, regionalNetwork } from "./data/catalog.js";
+import { cityNetwork, loadBusNetwork, regionalNetwork } from "./data/catalog.js";
 import { selectRapidNetwork } from "./domain/network.js";
 import { DIFFICULTIES } from "./domain/game.js";
 import { readSaved, writeSaved } from "./domain/storage.js";
@@ -16,28 +16,47 @@ const saved = readSaved(storage);
 // "at-vienna" restricts the quiz to the city; an empty ID is Vienna plus surroundings.
 // New visitors start in the city; an explicitly saved empty ID keeps the larger area.
 const regionId = ref(saved.settings.regionId === "" ? "" : "at-vienna");
-const network = computed(() =>
-  regionId.value ? cityNetwork : regionalNetwork,
+// Rapid transit, plus trams, plus city buses. The buses exist for Vienna only.
+const pool = ref(
+  ["rapid", "trams", "buses"].includes(saved.settings.pool)
+    ? saved.settings.pool
+    : saved.settings.includeTrams === true ? "trams" : "rapid",
 );
-const includeTrams = ref(saved.settings.includeTrams === true);
+if (!regionId.value && pool.value === "buses") pool.value = "trams";
+const busNetwork = shallowRef(null),
+  loading = ref(false),
+  loadFailed = ref(false);
+const network = computed(() => {
+  if (!regionId.value) return regionalNetwork;
+  return pool.value === "buses" && busNetwork.value ? busNetwork.value : cityNetwork;
+});
 const difficulty = ref(
   DIFFICULTIES[saved.settings.difficulty]
     ? saved.settings.difficulty
     : "standard",
 );
 const draftDifficulty = ref(difficulty.value),
-  draftTrams = ref(includeTrams.value);
+  draftPool = ref(pool.value);
 const draftRegion = ref(regionId.value);
 const REGIONS = { "at-vienna": "Wien", "": "Wien und Umland" };
-const POOLS = [
-  { trams: false, name: "Schnellverbindungen" },
-  { trams: true, name: "Schnellverbindungen + Bims" },
-];
+const POOLS = {
+  rapid: "Schnellverbindungen",
+  trams: "Schnellverbindungen + Bims",
+  buses: "Schnellverbindungen + Bims + Busse",
+};
+const draftPools = computed(() =>
+  Object.entries(POOLS).filter(([id]) => id !== "buses" || draftRegion.value),
+);
+watch(draftRegion, (region) => {
+  if (!region && draftPool.value === "buses") draftPool.value = "trams";
+});
 const poolDescription = computed(() => {
   const rail = draftRegion.value
     ? "U-Bahn und S-Bahn"
     : "U-Bahn, S-Bahn, Regionalzüge und Badner Bahn";
-  if (!draftTrams.value) return `${rail}.`;
+  if (draftPool.value === "rapid") return `${rail}.`;
+  if (draftPool.value === "buses")
+    return `${rail}, dazu alle Straßenbahnen, die Badner Bahn und alle Stadtbuslinien (A und B). Sehr groß: rund 1.700 Stationen.`;
   return draftRegion.value
     ? `${rail}, dazu alle Straßenbahnen und die Badner Bahn in Wien.`
     : `${rail}, dazu alle Wiener Straßenbahnen.`;
@@ -54,14 +73,15 @@ const results = ref(saved.results);
 const selection = computed(() =>
   selectRapidNetwork(network.value, {
     regionId: regionId.value,
-    includeTrams: includeTrams.value,
+    includeTrams: pool.value !== "rapid",
+    includeBuses: pool.value === "buses",
   }),
 );
 function persist() {
   storageFailed.value = !writeSaved(storage, {
     settings: {
       regionId: regionId.value,
-      includeTrams: includeTrams.value,
+      pool: pool.value,
       difficulty: difficulty.value,
       theme: dark.value ? "dark" : "light",
     },
@@ -95,7 +115,7 @@ const {
       id: `${Date.now()}`,
       networkName: REGIONS[regionId.value],
       difficulty: difficulty.value,
-      includeTrams: includeTrams.value,
+      pool: pool.value,
       score: finished.score,
       total: finished.queue.length,
       solved: finished.solved.length,
@@ -135,18 +155,35 @@ function begin() {
 function openSettings() {
   draftRegion.value = regionId.value;
   draftDifficulty.value = difficulty.value;
-  draftTrams.value = includeTrams.value;
+  draftPool.value = pool.value;
   settingsDialog.value.showModal();
 }
-function applySettings() {
+async function loadBuses() {
+  if (busNetwork.value) return true;
+  loading.value = true;
+  loadFailed.value = false;
+  try {
+    busNetwork.value = await loadBusNetwork();
+  } catch {
+    loadFailed.value = true;
+  }
+  loading.value = false;
+  return !loadFailed.value;
+}
+async function applySettings() {
+  if (loading.value) return;
+  if (draftPool.value === "buses" && !(await loadBuses())) return;
   regionId.value = draftRegion.value;
-  includeTrams.value = draftTrams.value;
+  pool.value = draftPool.value;
   difficulty.value = draftDifficulty.value;
   persist();
   settingsDialog.value.close();
   begin();
 }
-onMounted(begin);
+onMounted(async () => {
+  if (pool.value === "buses" && !(await loadBuses())) pool.value = "trams";
+  begin();
+});
 </script>
 
 <template>
@@ -292,24 +329,28 @@ onMounted(begin);
         <legend>Netz:</legend>
         <div class="option-switch">
           <label
-            v-for="pool in POOLS"
-            :key="pool.name"
-            :class="{ active: draftTrams === pool.trams }"
+            v-for="[id, name] in draftPools"
+            :key="id"
+            :class="{ active: draftPool === id }"
             ><input
               type="radio"
-              v-model="draftTrams"
-              :value="pool.trams"
+              v-model="draftPool"
+              :value="id"
               name="pool"
-            /><span>{{ pool.name }}</span></label
+            /><span>{{ name }}</span></label
           >
         </div>
         <p class="setting-description">{{ poolDescription }}</p>
       </fieldset>
       <hr />
-      <button class="restart-button" @click="applySettings">
+      <p v-if="loadFailed" role="alert" class="setting-description">
+        Die Buskarte konnte nicht geladen werden. Bitte noch einmal versuchen.
+      </p>
+      <button class="restart-button" :disabled="loading" @click="applySettings">
         {{
+          loading ? "Buskarte wird geladen …" :
           draftDifficulty !== difficulty ||
-          draftTrams !== includeTrams ||
+          draftPool !== pool ||
           draftRegion !== regionId
             ? "Anwenden und Neustarten"
             : "Neustarten"

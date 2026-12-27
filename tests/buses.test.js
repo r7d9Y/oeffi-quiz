@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { extendNetwork, extendWithBuses } from '../src/domain/extensions.js';
+import { selectRapidNetwork, validateNetwork } from '../src/domain/network.js';
+import { mapView } from '../src/domain/mapView.js';
+import { pickStop } from '../src/domain/viewport.js';
+const load = name => JSON.parse(readFileSync(new URL('../src/data/'+name,import.meta.url)));
+const pack = load('extensions/vienna-buses.json');
+const city = extendNetwork(load('networks/vienna.json'),load('extensions/vienna-trams.json'));
+const before = JSON.stringify(city);
+const network = extendWithBuses(city,pack);
+const regionId = 'at-vienna';
+const trams = selectRapidNetwork(city,{regionId,includeTrams:true});
+const buses = selectRapidNetwork(network,{regionId,includeTrams:true,includeBuses:true});
+const {map} = network;
+const spots = id => [map.positions[id],...(map.positions[id].also ?? [])];
+const numbers = path => path.match(/-?\d+(?:\.\d+)?/g).map(Number);
+
+test('bus network validates and leaves the other networks untouched',()=>{
+  validateNetwork(network);
+  assert.equal(JSON.stringify(city),before);
+  assert.ok(trams.routes.every(r=>r.mode!=='bus'));
+  assert.ok(selectRapidNetwork(network,{regionId,includeTrams:true}).routes.every(r=>r.mode!=='bus'));
+});
+test('buses are additive: every rapid transit and tram stop of the city stays in the pool',()=>{
+  const ids=new Set(buses.stops.map(s=>s.id));
+  assert.equal(ids.size,buses.stops.length);
+  assert.ok(trams.stops.every(s=>ids.has(s.id)));
+  assert.ok(ids.size>1600);
+});
+test('only day lines with suffix A or B are included, each with ordered patterns',()=>{
+  const lines=network.routes.filter(r=>r.mode==='bus');
+  assert.equal(lines.length,119);
+  for (const line of lines) {
+    assert.match(line.name,/^\d+[AB]$/);
+    assert.ok(line.patterns.length>=1,line.name);
+    assert.deepEqual(new Set(line.patterns.flatMap(p=>p.stopIds)),new Set(line.stopIds),line.name);
+  }
+  for (const name of ['1A','13A','26A','48A','59A','92B']) assert.ok(lines.some(r=>r.name===name),name);
+});
+test('question names are unique, so no question has two right places',()=>{
+  const names=buses.stops.map(s=>s.name);
+  assert.deepEqual(names.filter((n,i)=>names.indexOf(n)!==i),[]);
+});
+test('every bus stop lies on a drawn bus or tram line or belongs to an interchange',()=>{
+  const lines=map.segments.filter(s=>s.layer<=10).map(s=>numbers(s.path));
+  const off=[];
+  for (const stop of new Set(network.routes.filter(r=>r.mode==='bus').flatMap(r=>r.stopIds))) {
+    if (map.stationShapes[stop]) continue;
+    const near=spots(stop).some(p=>lines.some(c=>{
+      for (let i=0;i+3<c.length;i+=2) {
+        const dx=c[i+2]-c[i],dy=c[i+3]-c[i+1];
+        const t=Math.max(0,Math.min(1,((p.x-c[i])*dx+(p.y-c[i+1])*dy)/(dx*dx+dy*dy||1)));
+        if (Math.hypot(c[i]+t*dx-p.x,c[i+1]+t*dy-p.y)<1.5) return true;
+      }
+      return false;
+    }));
+    if (!near) off.push(stop);
+  }
+  assert.deepEqual(off,[]);
+});
+test('a tap on any drawn symbol selects its own station',()=>{
+  for (const stop of buses.stops) for (const p of spots(stop.id))
+    assert.equal(pickStop(buses.stops,map.positions,p,{radius:6,scale:2.3}).id,stop.id,stop.name);
+});
+test('the bus view draws selected lines only and marks where trains leave the city',()=>{
+  const view=mapView(network,buses,regionId);
+  const drawn=new Set(buses.routes.map(r=>r.id));
+  assert.ok(view.map.dense);
+  assert.ok(view.segments.every(s=>s.routeIds.some(id=>drawn.has(id))));
+  assert.equal(view.continuations.filter(c=>c.label==='BB → Baden').length,1);
+  assert.equal(view.segments.filter(s=>s.id.startsWith('exit-')).length,8);
+  const [x,y,w,h]=view.viewBox;
+  for (const s of buses.stops) {
+    const p=map.positions[s.id];
+    assert.ok(p.x>x && p.y>y && p.x<x+w && p.y<y+h,s.name);
+  }
+});
