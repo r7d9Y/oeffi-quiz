@@ -14,11 +14,13 @@ const visible=bb?.stopIds.filter(id=>rapid.stops.some(s=>s.id===id)) ?? [];
 const points=path=>{const v=path.match(/-?\d+(?:\.\d+)?/g).map(Number);return Array.from({length:v.length/2},(_,i)=>[v[2*i],v[2*i+1]]);};
 const distance=([x,y],[a,b],[c,d])=>{const u=c-a,v=d-b,t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));return Math.hypot(x-a-t*u,y-b-t*v);};
 
-test('the Vienna rapid pool contains the Badner Bahn up to the city boundary',()=>{
+test('the Vienna rapid pool has the Badner Bahn stations of the printed plan, the tram map all',()=>{
   validateNetwork(network);
-  assert.equal(visible.length,21);
-  assert.equal(names.get(visible.at(-2)),'Schönbrunner Allee');
-  assert.ok(!rapid.stops.some(s=>s.name.startsWith('Vösendorf')||s.name.startsWith('Baden')));
+  assert.deepEqual(visible.map(id=>names.get(id)),['Karlsplatz','Matzleinsdorfer Platz','Bahnhof Meidling','Schedifkaplatz','Schöpfwerk',
+    'Gutheil-Schoder-Gasse','Inzersdorf Lokalbahn','Neu Erlaa','Schönbrunner Allee','Vösendorf-Siebenhirten']);
+  assert.ok(!rapid.stops.some(s=>s.name.startsWith('Baden')||s.name==='Kliebergasse'));
+  const full=selectRapidNetwork(network,{regionId,includeTrams:true}).stops.map(s=>s.name);
+  for (const name of ['Kliebergasse','Eichenstraße','Resselgasse','Vösendorf-Siebenhirten']) assert.ok(full.includes(name),name);
   assert.ok(!rapid.routes.some(r=>r.mode==='tram'));
 });
 test('it is drawn on the rapid map with a dotted exit and every stop lies on it',()=>{
@@ -27,7 +29,7 @@ test('it is drawn on the rapid map with a dotted exit and every stop lies on it'
   assert.equal(drawn.filter(s=>s.dash).length,1);
   const line=points(drawn.find(s=>!s.dash).path);
   for (const id of visible) {
-    const p=network.map.positions[id], shape=pack.stationShapes[id];
+    const p=network.map.positions[id], shape=network.map.stationShapes[id];
     const d=Math.min(...line.slice(1).map((q,i)=>distance([p.x,p.y],line[i],q)));
     // Long capsules are entered above their centre.
     assert.ok(d<(shape?Math.max(shape.width,shape.height)/2-7:1),`${names.get(id)} ${d}`);

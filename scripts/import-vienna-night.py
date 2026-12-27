@@ -8,7 +8,7 @@ the plan are ignored: closed S-Bahn sections are drawn as usual.
 """
 import collections, csv, datetime, hashlib, io, json, math, pathlib, re, sys, warnings, zipfile
 warnings.filterwarnings('ignore')
-from shapely.geometry import Point, box
+from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 from plan_drawing import follow, norm, polygons, read_plan, sides
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -68,7 +68,10 @@ plan = read_plan(PLAN, (NIGHT, WORK, OFF, BB), lambda r: (r.x0 > 2050 and r.y0 >
 symbols, connectors, lines, shapes, glyph_tree, nodes, touches, centre, groups, texts = (getattr(plan, k) for k in
     ('symbols', 'connectors', 'lines', 'shapes', 'glyph_tree', 'nodes', 'touches', 'centre', 'groups', 'texts'))
 sequences = [(l, {NIGHT, kind}, seq) for l in night_lines for _, kind, seq in patterns[l]]
-sequences += [(l, color_of.get(l, {SBAHN, TRUNK, CLOSED}), seq) for l, seq in rapid.items()]
+# A line diverted by a closure is only traced where the plan shows its normal track.
+diverted = reviewed['diverted']; cuts = [n for n, x in enumerate(rapid[diverted['line']]) if x in diverted['stations']]
+as_printed = lambda l, seq: [seq[:cuts[0]], seq[cuts[-1]+1:]] if l == diverted['line'] else [seq]
+sequences += [(l, color_of.get(l, {SBAHN, TRUNK, CLOSED}), part) for l, seq in rapid.items() for part in as_printed(l, seq)]
 label_distance, votes, along = follow(plan, sequences, {**day['planLabels'], **reviewed['planLabels']}, set(reviewed['handPlaced']))
 
 # --- One owner per symbol --------------------------------------------------------
@@ -122,6 +125,14 @@ for sid, own in members.items():
                                'width': rnd(x1-x0), 'height': rnd(y1-y0), 'x': rnd((x0+x1)/2), 'y': rnd((y0+y1)/2), 'interchange': True}
         if any(map(thick, own)): station_shapes[sid]['major'] = True
 for n, p in reviewed['handPlaced'].items(): positions.setdefault(stop_id(n), point(p))
+# Stations on the normal track of a diverted line, joined to the night bus stop of the same name.
+for n, p in diverted['stations'].items():
+    sid, symbol = stop_id(n), Point(p).buffer(5); buses = [symbols[i]['q'] for i in members.get(sid, [])]
+    for q in buses: symbol = symbol.union(LineString([p, q.centroid.coords[0]]).buffer(1.8)).union(q)
+    x0, y0, x1, y1 = symbol.bounds; positions[sid] = point(p)
+    if buses and math.dist(p, buses[0].centroid.coords[0]) > 3: positions[sid]['also'] = [point(q.centroid.coords[0]) for q in buses]
+    station_shapes[sid] = {'path': svg(list(symbol.exterior.simplify(.05).coords)[:-1], True), 'width': rnd(x1-x0), 'height': rnd(y1-y0),
+                           'x': rnd((x0+x1)/2), 'y': rnd((y0+y1)/2), 'interchange': True, 'major': True}
 rid = lambda line: 'at-vienna:route:' + line
 modes = {r['name']: r for r in base['routes'] + trams['routes']}
 routes, missing = [], []
@@ -145,6 +156,8 @@ for r in routes:
 colours = {NIGHT: '#3f6fc4', WORK: WORK, OFF: OFF, BB: '#2f7fc1'}
 kind = lambda line: UBAHN.get(line) or {'S45': S45, 'BB': BB}.get(line) or ('s' if line[0] == 'S' else 'bus')
 segments, untraced = [], 0
+gone = LineString(diverted['printed']).buffer(1.5, cap_style=2)
+ends = [(stop_id(n), set(names), d) for n, (names, d) in reviewed['lineEnds'].items()]
 for j, l in enumerate(lines):
     c = l['c']; group = c if c in UBAHN.values() or c in (S45, BB) else FAMILY[c]
     by = {n for n in along[j] if kind(n) == group}
@@ -153,10 +166,25 @@ for j, l in enumerate(lines):
         by = by or {r['name'] for r in routes if kind(r['name']) == group}
     broad = l['w'] > 3
     if c == CLOSED: c = TRUNK if 'S1' in by else SBAHN
-    segments.append({'id': f'night-{j}', 'path': svg(l['p']), 'routeIds': sorted(rid(n) for n in by), 'color': colours.get(c, c),
+    here = LineString(l['p'])
+    if broad: by = next((set(names) for p, names in reviewed['trackLines'] if here.distance(Point(p)) < 1.5), by)
+    kept = here.difference(gone) if broad else here
+    for sid, names, (dx, dy) in ends:
+        if by & names: x, y = positions[sid]['x'], positions[sid]['y']; kept = kept.difference(LineString([(x, y), (x+90*dx, y+90*dy)]).buffer(2.5, cap_style=2))
+    if kept.length < 3 < here.length: continue
+    if kept.geom_type != 'LineString': kept = max(kept.geoms, key=lambda g: g.length)
+    segments.append({'id': f'night-{j}', 'path': svg(kept.coords), 'routeIds': sorted(rid(n) for n in by), 'color': colours.get(c, c),
                      'width': 6 if broad else (1.8 if FAMILY.get(c) == 'bus' else 2.2) if l['w'] > 1.1 else 1.3, 'layer': 20 if broad else 12 if c == BB else 8 if c == NIGHT else 7})
+segments.append({'id': 'night-normal-track', 'path': svg(diverted['track']), 'routeIds': [rid(diverted['line'])], 'color': SBAHN, 'width': 6, 'layer': 20})
+# Dots where trains go on beyond the map.
+tips = []
+for sid, names, (dx, dy) in ends:
+    p = positions[sid]; rail = 'BB' not in names; start, stop = (11, 88) if rail else (6.5, 60)
+    tips.append({'x': p['x']+dx*stop, 'y': p['y']+dy*stop})
+    segments.append({'id': 'night-end-' + sid.split(':')[-1], 'path': svg([(p['x']+dx*start, p['y']+dy*start), (tips[-1]['x'], tips[-1]['y'])]), 'routeIds': sorted(map(rid, names)),
+                     'color': SBAHN if rail else colours[BB], 'width': 6 if rail else 3.4, 'layer': 20 if rail else 12, 'dash': [.1, 9.5] if rail else [.1, 6], 'continuation': True})
 paths = {r['id']: ' '.join(s['path'] for s in segments if r['id'] in s['routeIds']) for r in routes}
-xs, ys = zip(*[(q['x'], q['y']) for s in served for q in [positions[s], *positions[s].get('also', [])]])
+xs, ys = zip(*[(q['x'], q['y']) for s in served for q in [positions[s], *positions[s].get('also', [])]] + [(q['x'], q['y']) for q in tips])
 view = [math.floor(min(xs))-40, math.floor(min(ys))-40, math.ceil(max(xs)-min(xs))+80, math.ceil(max(ys)-min(ys))+80]
 out = ROOT / 'src/data/extensions/vienna-night.json'
 out.write_text(json.dumps({'schemaVersion': 1, 'id': 'vienna-night', 'name': 'Wien',

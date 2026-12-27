@@ -13,8 +13,9 @@ try {
   /* Storage is optional. */
 }
 const saved = readSaved(storage);
-// Vienna, Vienna plus surroundings (an empty ID) or one of the towns with city buses.
-const REGIONS = { "at-vienna": "Wien", "": "Wien und Umland", ...TOWNS };
+// Vienna, the whole region (an empty ID) or one of the towns with city buses.
+const REGIONS = { "at-vienna": "Wien", "": "Ostregion", ...TOWNS };
+const AREAS = { vienna: "Wien", region: "Ostregion", town: "Citynetze" };
 // New visitors start in the city.
 const regionId = ref(
   Object.hasOwn(REGIONS, saved.settings.regionId ?? "at-vienna")
@@ -55,10 +56,16 @@ const draftDifficulty = ref(difficulty.value),
 const draftRegion = ref(regionId.value);
 watch(draftRegion, (region) => {
   if (!region && CITY_POOLS.includes(draftPool.value)) draftPool.value = "trams";
+  if (Object.hasOwn(TOWNS, region)) lastTown.value = region;
 });
-watch(draftPool, (id) => {
-  if (!draftRegion.value && CITY_POOLS.includes(id)) draftRegion.value = "at-vienna";
+const lastTown = ref(Object.hasOwn(TOWNS, regionId.value) ? regionId.value : Object.keys(TOWNS)[0]);
+const draftArea = computed({
+  get: () => Object.hasOwn(TOWNS, draftRegion.value) ? "town" : draftRegion.value ? "vienna" : "region",
+  set: (area) => {
+    draftRegion.value = { vienna: "at-vienna", region: "", town: lastTown.value }[area];
+  },
 });
+const draftPools = computed(() => Object.entries(POOLS).filter(([id]) => draftRegion.value || !CITY_POOLS.includes(id)));
 const dark = ref(
   saved.settings.theme
     ? saved.settings.theme === "dark"
@@ -312,18 +319,34 @@ onMounted(async () => {
       </p>
       <hr />
       <fieldset>
-        <legend><label for="region">Gebiet:</label></legend>
-        <select id="region" v-model="draftRegion" class="region-select">
-          <option v-for="(name, id) in REGIONS" :key="id" :value="id">
+        <legend>Gebiet:</legend>
+        <div class="difficulty-switch">
+          <label
+            v-for="(name, id) in AREAS"
+            :key="id"
+            :class="{ active: draftArea === id }"
+            ><input
+              type="radio"
+              v-model="draftArea"
+              :value="id"
+              name="area"
+            /><span>{{ name }}</span></label
+          >
+        </div>
+      </fieldset>
+      <fieldset v-if="draftArea === 'town'">
+        <legend><label for="town">Stadt:</label></legend>
+        <select id="town" v-model="draftRegion" class="region-select">
+          <option v-for="(name, id) in TOWNS" :key="id" :value="id">
             {{ name }}
           </option>
         </select>
       </fieldset>
-      <fieldset v-if="!Object.hasOwn(TOWNS, draftRegion)">
+      <fieldset v-else>
         <legend>Netz:</legend>
         <div class="option-switch">
           <label
-            v-for="(name, id) in POOLS"
+            v-for="[id, name] in draftPools"
             :key="id"
             :class="{ active: draftPool === id }"
             ><input

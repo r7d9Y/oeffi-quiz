@@ -1,6 +1,7 @@
 /**
  * Extend a pack without changing the rapid-transit source or station identity.
- * `localRail` draws the Badner Bahn on the rapid-transit map and counts it as rail.
+ * `localRail` draws the Badner Bahn on the rapid-transit map and counts it as rail;
+ * there it only has the stations of the printed plan (`stopIds`), elsewhere all.
  */
 export function extendNetwork(base, extension, localRail) {
   const seen = new Set(base.stops.map((stop) => stop.id));
@@ -14,7 +15,7 @@ export function extendNetwork(base, extension, localRail) {
     extensionSource: extension.source,
     stops: [...base.stops, ...extension.stops],
     routes: [...base.routes, ...extension.routes.map((route) =>
-      route.id === localRail?.routeId ? { ...route, mode: 'rail' } : route)],
+      route.id === localRail?.routeId ? { ...route, mode: 'rail', rapidStopIds: localRail.stopIds } : route)],
     map: {
       ...base.map,
       positions: { ...base.map.positions, ...extension.map.positions, ...localRail?.positions },

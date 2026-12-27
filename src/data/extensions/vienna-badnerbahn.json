@@ -1,84 +1,48 @@
 {
  "routeId": "at-vienna:route:BB",
+ "stopIds": [
+  "at-vienna:stop:31",
+  "at-vienna:stop:99",
+  "at-vienna:stop:17",
+  "at-vienna:tram-stop:schedifkaplatz",
+  "at-vienna:tram-stop:schöpfwerk",
+  "at-vienna:tram-stop:gutheilschodergasse",
+  "at-vienna:tram-stop:inzersdorflokalbahn",
+  "at-vienna:tram-stop:neuerlaa",
+  "at-vienna:tram-stop:schönbrunnerallee",
+  "at-vienna:tram-stop:vösendorfsiebenhirten"
+ ],
  "positions": {
-  "at-vienna:tram-stop:operkarlsplatz": {
-   "x": 1252,
-   "y": 1446
-  },
-  "at-vienna:tram-stop:resselgasse": {
-   "x": 1252.0,
-   "y": 1573.49
-  },
-  "at-vienna:tram-stop:paulanergasse": {
-   "x": 1252.0,
-   "y": 1614.7
-  },
-  "at-vienna:tram-stop:mayerhofgasse": {
-   "x": 1237.37,
-   "y": 1650.63
-  },
-  "at-vienna:tram-stop:johannstraußgasse": {
-   "x": 1208.23,
-   "y": 1679.77
-  },
-  "at-vienna:tram-stop:laurenzgasse": {
-   "x": 1179.08,
-   "y": 1708.9
-  },
-  "at-vienna:tram-stop:kliebergasse": {
-   "x": 1139.21,
-   "y": 1714.0
-  },
-  "at-vienna:tram-stop:eichenstraße": {
-   "x": 1065.3,
-   "y": 1699.3
-  },
-  "at-vienna:tram-stop:marxmeidlingerstraße": {
-   "x": 1036.44,
-   "y": 1671.38
-  },
-  "at-vienna:tram-stop:flurschützstraße": {
-   "x": 996.65,
-   "y": 1669.0
-  },
-  "at-vienna:tram-stop:aßmayergasse": {
-   "x": 960.45,
-   "y": 1680.55
-  },
-  "at-vienna:tram-stop:dörfelstraße": {
-   "x": 932.0,
-   "y": 1708.97
-  },
   "at-vienna:tram-stop:schedifkaplatz": {
    "x": 895.5,
    "y": 1862.39
   },
   "at-vienna:tram-stop:schöpfwerk": {
    "x": 895.5,
-   "y": 1918.27
+   "y": 1908.96
   },
   "at-vienna:tram-stop:gutheilschodergasse": {
    "x": 895.5,
-   "y": 1974.15
+   "y": 1955.52
   },
   "at-vienna:tram-stop:inzersdorflokalbahn": {
    "x": 895.5,
-   "y": 2030.03
+   "y": 2002.09
   },
   "at-vienna:tram-stop:neuerlaa": {
    "x": 895.5,
-   "y": 2085.91
+   "y": 2048.66
   },
   "at-vienna:tram-stop:schönbrunnerallee": {
    "x": 895.5,
+   "y": 2095.22
+  },
+  "at-vienna:tram-stop:vösendorfsiebenhirten": {
+   "x": 895.5,
    "y": 2141.79
   },
-  "at-vienna:stop:31": {
-   "x": 1274.2,
-   "y": 1519.55
-  },
   "at-vienna:stop:99": {
-   "x": 1100.0,
+   "x": 1053.15,
    "y": 1742.35
   },
   "at-vienna:stop:17": {
@@ -87,19 +51,11 @@
   }
  },
  "stationShapes": {
-  "at-vienna:stop:31": {
-   "path": "M1251.97 1492.6 L1296.43 1492.6 A14.173 14.173 0 0 1 1310.6 1506.77 L1310.6 1532.33 A14.173 14.173 0 0 1 1296.43 1546.5 L1251.97 1546.5 A14.173 14.173 0 0 1 1237.8 1532.33 L1237.8 1506.77 A14.173 14.173 0 0 1 1251.97 1492.6 Z",
-   "width": 72.8,
-   "height": 53.9,
-   "x": 1274.2,
-   "y": 1519.5,
-   "interchange": true
-  },
   "at-vienna:stop:99": {
-   "path": "M1099.97 1699.8 L1100.03 1699.8 A14.173 14.173 0 0 1 1114.2 1713.97 L1114.2 1770.73 A14.173 14.173 0 0 1 1100.03 1784.9 L1099.97 1784.9 A14.173 14.173 0 0 1 1085.8 1770.73 L1085.8 1713.97 A14.173 14.173 0 0 1 1099.97 1699.8 Z",
-   "width": 28.4,
+   "path": "M1053.17 1699.8 L1053.13 1699.8 A14.173 14.173 0 0 1 1067.3 1713.97 L1067.3 1770.73 A14.173 14.173 0 0 1 1053.13 1784.9 L1053.17 1784.9 A14.173 14.173 0 0 1 1039 1770.73 L1039 1713.97 A14.173 14.173 0 0 1 1053.17 1699.8 Z",
+   "width": 28.3,
    "height": 85.1,
-   "x": 1100.0,
+   "x": 1053.2,
    "y": 1742.3,
    "interchange": true
   },
@@ -115,7 +71,7 @@
  "segments": [
   {
    "id": "badnerbahn",
-   "path": "M1252.00 1446.00 L1252.00 1628.54 L1251.89 1630.56 L1251.55 1632.55 L1250.99 1634.49 L1250.22 1636.35 L1249.24 1638.12 L1248.07 1639.77 L1246.73 1641.27 L1179.27 1708.73 L1177.77 1710.07 L1176.12 1711.24 L1174.35 1712.22 L1172.49 1712.99 L1170.55 1713.55 L1168.56 1713.89 L1166.54 1714.00 L1087.46 1714.00 L1085.44 1713.89 L1083.45 1713.55 L1081.51 1712.99 L1079.65 1712.22 L1077.88 1711.24 L1076.23 1710.07 L1074.73 1708.73 L1040.27 1674.27 L1038.77 1672.93 L1037.12 1671.76 L1035.35 1670.78 L1033.49 1670.01 L1031.55 1669.45 L1029.56 1669.11 L1027.54 1669.00 L979.46 1669.00 L977.44 1669.11 L975.45 1669.45 L973.51 1670.01 L971.65 1670.78 L969.88 1671.76 L968.23 1672.93 L966.73 1674.27 L932.27 1708.73 L930.77 1710.07 L929.12 1711.24 L927.35 1712.22 L925.49 1712.99 L923.55 1713.55 L921.56 1713.89 L919.54 1714.00 L910.93 1714.00 L909.07 1714.11 L907.24 1714.45 L905.46 1715.00 L903.76 1715.77 L902.17 1716.73 L900.70 1717.88 L899.38 1719.20 L898.23 1720.67 L897.27 1722.26 L896.50 1723.96 L895.95 1725.74 L895.61 1727.57 L895.50 1729.43 L895.50 2143.20",
+   "path": "M1296.50 1527.50 L1115.27 1708.73 L1113.77 1710.07 L1112.12 1711.24 L1110.35 1712.22 L1108.49 1712.99 L1106.55 1713.55 L1104.56 1713.89 L1102.54 1714.00 L913.50 1714.00 L911.33 1714.13 L909.19 1714.52 L907.12 1715.17 L905.13 1716.06 L903.27 1717.19 L901.56 1718.53 L900.03 1720.06 L898.69 1721.77 L897.56 1723.63 L896.67 1725.62 L896.02 1727.69 L895.63 1729.83 L895.50 1732.00 L895.50 2143.20",
    "routeIds": [
     "at-vienna:route:BB"
    ],

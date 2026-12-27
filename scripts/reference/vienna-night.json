@@ -65,7 +65,15 @@
    "Strebersdorf"
   ],
   "S7": [
-   "Südtiroler Platz Hauptbahnhof",
+   "Floridsdorf",
+   "Handelskai",
+   "Traisengasse",
+   "Praterstern",
+   "Landstraße (Wien Mitte)",
+   "Rennweg",
+   "St. Marx (Vienna Biocenter)",
+   "Geiselbergstraße",
+   "Zentralfriedhof",
    "Kaiserebersdorf",
    "Schwechat"
   ],
@@ -182,5 +190,153 @@
  "notInPlan": [
   "Welingergasse",
   "Raxstraße, Betriebsgarage"
- ]
+ ],
+ "diverted": {
+  "line": "S7",
+  "printed": [
+   [
+    1494.05,
+    1358.67
+   ],
+   [
+    1649.19,
+    1513.8
+   ],
+   [
+    1714.34,
+    1513.7
+   ]
+  ],
+  "track": [
+   [
+    1349.74,
+    1062
+   ],
+   [
+    1455.61,
+    1167.87
+   ],
+   [
+    1455.61,
+    1254.87
+   ],
+   [
+    1714.34,
+    1513.7
+   ]
+  ],
+  "stations": {
+   "St. Marx (Vienna Biocenter)": [
+    1434.3,
+    1146.7
+   ],
+   "Geiselbergstraße": [
+    1482.21,
+    1281.5
+   ],
+   "Zentralfriedhof": [
+    1701.64,
+    1500.94
+   ]
+  }
+ },
+ "trackLines": [
+  [
+   [
+    1204,
+    1177.79
+   ],
+   [
+    "S80"
+   ]
+  ],
+  [
+   [
+    1284,
+    1194
+   ],
+   [
+    "S80"
+   ]
+  ],
+  [
+   [
+    1420,
+    1284.6
+   ],
+   [
+    "S80"
+   ]
+  ],
+  [
+   [
+    1560,
+    1358.67
+   ],
+   [
+    "S80"
+   ]
+  ],
+  [
+   [
+    1280,
+    1168.08
+   ],
+   [
+    "S1",
+    "S2",
+    "S3"
+   ]
+  ]
+ ],
+ "lineEnds": {
+  "Leopoldau": [
+   [
+    "S1",
+    "S2"
+   ],
+   [
+    0.966,
+    -0.259
+   ]
+  ],
+  "Strebersdorf": [
+   [
+    "S3"
+   ],
+   [
+    -0.707,
+    -0.707
+   ]
+  ],
+  "Liesing": [
+   [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "Schwechat": [
+   [
+    "S7"
+   ],
+   [
+    0.707,
+    0.707
+   ]
+  ],
+  "Vösendorf-Siebenhirten": [
+   [
+    "BB"
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ }
 }

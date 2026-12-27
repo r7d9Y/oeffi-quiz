@@ -45,3 +45,14 @@ test('no closure is drawn: the S-Bahn trunk line keeps all its stations',()=>{
   const view=mapView(network,pool,regionId);
   assert.ok(view.map.dense&&view.segments.length===map.segments.length);
 });
+test('the S7 keeps its normal way past St. Marx, not the detour over the main station',()=>{
+  const s7=network.routes.find(r=>r.name==='S7');
+  assert.deepEqual(s7.stopIds.map(id=>name.get(id)).slice(5),['Rennweg','St. Marx (Vienna Biocenter)','Geiselbergstraße','Zentralfriedhof','Kaiserebersdorf','Schwechat']);
+  const own=map.segments.filter(s=>s.routeIds.includes(s7.id)).map(s=>pairs(s.path)), hbf=network.stops.find(s=>s.name==='Südtiroler Platz Hauptbahnhof').id;
+  assert.ok(Math.min(...own.map(l=>near(hbf,l)))>20);
+});
+test('dots show where trains leave the night map',()=>{
+  const ends=map.segments.filter(s=>s.continuation), [x,y,w,h]=map.viewBox;
+  assert.deepEqual(ends.map(s=>s.routeIds.map(r=>r.split(':').at(-1)).join()).sort(),['BB','S1,S2','S1,S2,S3','S3','S7']);
+  assert.ok(ends.every(s=>s.dash&&pairs(s.path).every(([a,b])=>a>x&&a<x+w&&b>y&&b<y+h)));
+});

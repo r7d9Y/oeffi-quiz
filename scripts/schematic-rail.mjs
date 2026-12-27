@@ -13,8 +13,11 @@ const BEND = [0, 2.5, 9, 40, 400];
  */
 export function layTracks(chains, obstacles, buses, at) {
   const all = [...obstacles.flatMap((o) => o.points), ...chains.flatMap((c) => c.nodes.map(at))];
-  const x0 = Math.floor(Math.min(...all.map((p) => p[0])) / PITCH) - 12, y0 = Math.floor(Math.min(...all.map((p) => p[1])) / PITCH) - 12;
-  const w = Math.ceil(Math.max(...all.map((p) => p[0])) / PITCH) + 12 - x0, h = Math.ceil(Math.max(...all.map((p) => p[1])) / PITCH) + 12 - y0;
+  const [left, right, top, bottom] = [0, 0, 1, 1].map((k, i) => Math[i % 2 ? "max" : "min"](...all.map((p) => p[k])) / PITCH);
+  // Exits stay visible on large maps too.
+  const reach = Math.min(14, Math.max(7, Math.round(Math.max(right - left, bottom - top) * 0.08))), slant = Math.round(reach * 0.71), edge = Math.max(12, reach + 3);
+  const x0 = Math.floor(left) - edge, y0 = Math.floor(top) - edge;
+  const w = Math.ceil(right) + edge - x0, h = Math.ceil(bottom) + edge - y0;
   const cellOf = ([x, y]) => (Math.round(y / PITCH) - y0) * w + Math.round(x / PITCH) - x0, pointOf = (c) => [((c % w) + x0) * PITCH, (Math.floor(c / w) + y0) * PITCH];
   const around = (points, reach, act) => {
     const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
@@ -41,9 +44,9 @@ export function layTracks(chains, obstacles, buses, at) {
   for (const k of order) {
     const { nodes, exit } = chains[k], from = nodes[0], to = nodes.at(-1); let guide = nodes.map(at), away = null;
     if (exit) {
-      const real = (chains[k].toward / (Math.PI / 4) + 8) % 8, steps = 7;
+      const real = (chains[k].toward / (Math.PI / 4) + 8) % 8;
       const best = DIRS.map(([x, y], d) => {
-        let c = cellOf(guide[0]), stops = 0, cost = start(from, d) + 14 * Math.min(Math.abs(real - d), 8 - Math.abs(real - d)); const n = x && y ? steps - 2 : steps;
+        let c = cellOf(guide[0]), stops = 0, cost = start(from, d) + 14 * Math.min(Math.abs(real - d), 8 - Math.abs(real - d)); const n = x && y ? slant : reach;
         for (let i = 0; i < n; i++) { c += y * w + x; stops += hit(c, [from]); cost += Math.min(60, hit(c, [from])) + along[c * 4 + (d % 4)]; }
         return { d, cost, stops, busy: stops + load(cellOf(guide[0]), d, n), end: pointOf(c) };
       }).sort((a, b) => a.cost - b.cost)[0];
@@ -54,7 +57,7 @@ export function layTracks(chains, obstacles, buses, at) {
           const far = Math.hypot(dx, dy), off = sector((Math.atan2(dy, dx) / (Math.PI / 4) + 8) % 8); if (far < 8 || far > 60 || off > 0.8) continue;
           DIRS.forEach(([x, y], d) => {
             if (sector(d) > 1.1) return;
-            const length = x && y ? 5 : 7, cx = (here % w) + dx, cy = Math.floor(here / w) + dy, ex = cx + length * x, ey = cy + length * y;
+            const length = x && y ? slant : reach, cx = (here % w) + dx, cy = Math.floor(here / w) + dy, ex = cx + length * x, ey = cy + length * y;
             if (Math.min(cx, cy, ex, ey) < 0 || Math.max(cx, ex) >= w || Math.max(cy, ey) >= h) return;
             for (let i = 0; i <= length; i++) { const q = (cy + i * y) * w + cx + i * x; if (hit(q, []) || along.subarray(q * 4, q * 4 + 4).some((v) => v > 0)) return; }
             spots.push({ d, cost: far + 8 * off + 6 * sector(d), at: pointOf(cy * w + cx), end: pointOf(ey * w + ex) });

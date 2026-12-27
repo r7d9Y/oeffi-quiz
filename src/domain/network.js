@@ -156,7 +156,12 @@ export function selectRapidNetwork(
   network,
   { regionId = "", includeTrams = false, includeBuses = false } = {},
 ) {
-  return selectNetwork(network, {
+  // Without trams the Badner Bahn only has the stations of the rapid-transit plan.
+  const shown = includeTrams ? network : {
+    ...network,
+    routes: network.routes.map((route) => route.rapidStopIds ? { ...route, stopIds: route.rapidStopIds } : route),
+  };
+  return selectNetwork(shown, {
     regionIds: regionId ? [regionId] : [],
     modes: ["metro", "rail", ...(includeTrams ? ["tram"] : []), ...(includeBuses ? ["bus"] : [])],
   });

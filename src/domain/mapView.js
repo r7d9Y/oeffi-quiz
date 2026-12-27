@@ -42,11 +42,14 @@ export function mapView(network, selection, regionId = '') {
       const from = map.positions[visible.has(a) ? a : b];
       const to = map.positions[visible.has(a) ? b : a];
       const length = Math.hypot(to.x-from.x, to.y-from.y);
-      const ratio = Math.min(0.7, 55 / length);
-      const end = {x:from.x+(to.x-from.x)*ratio,y:from.y+(to.y-from.y)*ratio};
-      if (segment.routeIds.includes('at-vienna:route:BB'))
+      const local = segment.routeIds.includes('at-vienna:route:BB');
+      const ratio = local ? 55 / length : Math.min(0.7, 55 / length);
+      // The Vienna plans let the Badner Bahn run on straight south.
+      const end = local && regionId === 'at-vienna' ? {x:from.x,y:from.y+55} :
+        {x:from.x+(to.x-from.x)*ratio,y:from.y+(to.y-from.y)*ratio};
+      if (local)
         continuations.push({...end, label: regionId === 'at-vienna' ? 'BB → Baden' : 'BB → Wien'});
-      return [{...segment,id:segment.id+'-continuation',path:`M${from.x} ${from.y} L${end.x} ${end.y}`,dash:[.1,10],continuation:true}];
+      return [{...segment,id:segment.id+'-continuation',path:`M${from.x} ${from.y} L${end.x} ${end.y}`,dash:[.1,local ? 7 : 10],continuation:true}];
     });
     // Frame the selected stations, not the hidden rural continuation.
     const points = selection.stops.map(s => map.positions[s.id]).concat(continuations);
@@ -56,7 +59,7 @@ export function mapView(network, selection, regionId = '') {
     }
   }
   // The rapid-transit reference already draws its own dotted exits.
-  const rail = trams && !map.regional ? railContinuations(map, selection) : {segments:[],labels:[]};
+  const rail = trams && !map.regional ? railContinuations(selection) : {segments:[],labels:[]};
   segments = segments.concat(rail.segments);
   continuations.push(...rail.labels);
   if (trams) {

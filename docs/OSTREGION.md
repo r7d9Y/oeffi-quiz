@@ -1,4 +1,4 @@
-# Wien und Umland
+# Ostregion
 
 Die regionale Auswahl enthält das Bahnnetz Wien, Niederösterreich und Burgenland, so weit VOR-Tickets gelten. Stationen, die der VOR-Plan grau als „Weiterführender Streckenverlauf“ zeigt (etwa Bratislava, Znojmo, Hegyeshalom), und die dort nicht eingezeichneten Linzer Vororte sind über `outsideVor` in `supplement.json` ausgeschlossen. Linz Hbf, Enns, Steyr, Garsten, Sopron und Deutschkreutz sind im Plan regulär enthalten. U-Bahn, S-Bahn, R, REX, CJX und die vollständige Badner Bahn gehören zur Standardauswahl; die Wiener Straßenbahnen sind optional. Die Auswahl „Wien“ verwendet weiterhin die bisherige Stadtkarte.
 

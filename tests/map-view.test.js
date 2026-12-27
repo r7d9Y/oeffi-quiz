@@ -37,7 +37,10 @@ test('regional exits are dotted exactly once in both map layouts',()=>{
         assert.ok(view.segments.some(s=>s.dash && s.routeIds.includes('at-vienna:route:'+name)),name);
       continue;
     }
-    assert.equal(exits.length,8);
+    assert.equal(exits.length,9);
+    // Every dotted end starts where a drawn track stops.
+    const drawn=view.segments.filter(s=>!s.continuation&&s.layer>=18).flatMap(s=>{const n=s.path.match(/-?\d+(?:\.\d+)?/g).map(Number);return n.flatMap((v,i)=>i%2?[]:[[v,n[i+1]]]);});
+    for (const s of exits) { const [x,y]=s.path.match(/-?\d+(?:\.\d+)?/g).map(Number); assert.ok(drawn.some(p=>Math.hypot(p[0]-x,p[1]-y)<14),s.id); }
     assert.ok(exits.every(s=>s.continuation && s.dash[0]===.1));
     assert.ok(exits.some(s=>s.routeIds.includes('at-vienna:route:S7')));
     assert.ok(exits.some(s=>s.routeIds.includes('at-vienna:route:S50')));

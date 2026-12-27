@@ -1,50 +1,30 @@
-// Destinations shown beyond the quiz area in the 2025 reference plan.
-// They are labels, not additional selectable stations.
+// Where railway lines leave the tram and bus map of Vienna: the end of the drawn
+// track and its direction. Labels are not additional selectable stations.
 const exits = [
-  ['2025-0', ['S1','S2','S3','S4'], 'Mödling / Wiener Neustadt', [0,1]],
-  ['2025-21', ['S1'], 'Gänserndorf / Marchegg', [.5,-.866]],
-  ['2025-22', ['S2'], 'Mistelbach / Laa', [.966,-.259]],
-  ['2025-28', ['S3','S4'], 'Stockerau', [-.707,-.707]],
-  ['2025-24', ['S40'], 'Tulln', [-.707,-.707]],
-  ['2025-4', ['S50'], 'Eichgraben-Altlengbach', [-.707,-.707]],
-  ['2025-10', ['S60'], 'Bruck an der Leitha', [.707,.707]],
-  ['2025-139', ['S7'], 'Wolfsthal', [.707,.707]],
+  ['liesing', ['S1','S2','S3','S4'], 'Mödling / Wiener Neustadt', [415.4,1639.8], [0,1]],
+  ['suessenbrunn', ['S1'], 'Gänserndorf / Marchegg', [2201.4,31.5], [.966,-.259]],
+  ['gerasdorf', ['S2'], 'Mistelbach / Laa', [2064.9,31.5], [.5,-.866]],
+  ['strebersdorf', ['S3','S4'], 'Stockerau', [1164,31.6], [-.707,-.707]],
+  ['nussdorf', ['S40'], 'Tulln', [882.4,31.6], [-.707,-.707]],
+  ['weidlingau', ['S50'], 'Eichgraben-Altlengbach', [32.2,787.1], [-.707,-.707]],
+  ['kledering', ['S60'], 'Bruck an der Leitha', [1774.8,1639.4], [.707,.707]],
+  ['blumental', ['S60'], 'Wiener Neustadt', [1359.9,1639.1], [.499,.867]],
+  ['schwechat', ['S7'], 'Wolfsthal', [2039.7,1583.5], [.707,.707]],
 ];
 
-export function railContinuations(map, selection) {
-  const visible = new Set(selection.stops.map(s=>s.id));
+export function railContinuations(selection) {
   const selected = new Set(selection.routes.map(r=>r.name));
   const segments=[], labels=[];
-  for (const [stop, names, destination, direction] of exits) {
-    let sid='at-vienna:stop:'+stop;
+  for (const [id, names, destination, [x,y], [dx,dy]] of exits) {
     const routes=names.filter(name=>selected.has(name));
     if (!routes.length) continue;
-    if (!visible.has(sid)) {
-      const route=selection.routes.find(r=>r.name===routes[0]);
-      sid=route?.stopIds.filter(id=>visible.has(id)).at(-1);
-      if (!sid) continue;
-    }
-    let start=map.positions[sid];
-    // Start the dots beyond the existing solid stroke, rather than on top of it.
-    let reach=0;
-    for (const segment of map.segments ?? []) {
-      if (!segment.routeIds.some(id=>routes.some(name=>id==='at-vienna:route:'+name))) continue;
-      const coords=segment.path.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
-      for (let i=0;i+1<coords.length;i+=2) {
-        const dx=coords[i]-start.x,dy=coords[i+1]-start.y;
-        const along=dx*direction[0]+dy*direction[1];
-        const across=Math.abs(dx*direction[1]-dy*direction[0]);
-        if (along>=0 && along<450 && across<8) reach=Math.max(reach,along);
-      }
-    }
-    start={x:start.x+direction[0]*reach,y:start.y+direction[1]*reach};
-    const length=36;
-    const end={x:start.x+direction[0]*length,y:start.y+direction[1]*length};
-    segments.push({id:'exit-'+stop,path:`M${start.x} ${start.y} L${end.x} ${end.y}`,
+    // The first dot follows the solid track, the last one stays inside the frame.
+    const end={x:x+dx*77,y:y+dy*77};
+    segments.push({id:'exit-'+id,path:`M${x+dx*10} ${y+dy*10} L${end.x} ${end.y}`,
       routeIds:routes.map(name=>'at-vienna:route:'+name), color:'#009ee3',
-      width:4, dash:[.1,12], layer:22, continuation:true});
+      width:6, dash:[.1,9.5], layer:22, continuation:true});
     labels.push({...end,label:routes.join('/')+' → '+destination,
-      anchor:direction[0]<0?'start':direction[0]>0?'end':'start'});
+      anchor:dx<0?'start':dx>0?'end':'start'});
   }
   return {segments,labels};
 }

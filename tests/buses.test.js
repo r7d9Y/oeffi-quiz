@@ -70,7 +70,9 @@ test('the bus view draws selected lines only and marks where trains leave the ci
   assert.ok(view.map.dense);
   assert.ok(view.segments.every(s=>s.routeIds.some(id=>drawn.has(id))));
   assert.equal(view.continuations.filter(c=>c.label==='BB → Baden').length,1);
-  assert.equal(view.segments.filter(s=>s.id.startsWith('exit-')).length,8);
+  assert.equal(view.segments.filter(s=>s.id.startsWith('exit-')).length,9);
+  const ends=view.segments.filter(s=>!s.continuation&&!(s.layer<18)).flatMap(s=>{const n=numbers(s.path);return n.flatMap((v,i)=>i%2?[]:[[v,n[i+1]]]);});
+  for (const s of view.segments.filter(s=>s.id.startsWith('exit-'))) { const [a,b]=numbers(s.path); assert.ok(ends.some(p=>Math.hypot(p[0]-a,p[1]-b)<14),s.id); }
   const [x,y,w,h]=view.viewBox;
   for (const s of buses.stops) {
     const p=map.positions[s.id];

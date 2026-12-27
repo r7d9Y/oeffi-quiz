@@ -58,3 +58,15 @@ test('the Rudolfsbahn goes on from Waidhofen to Upper Austria',()=>{
   const ends=map.segments.filter(s=>s.continuation).filter(s=>s.routeIds.includes(routes.find(r=>r.name==='R5').id));
   assert.equal(ends.length,2);
 });
+test('every railway that goes on beyond a town ends in dots',()=>{
+  for (const [id,{map}] of maps) {
+    const {exits}=JSON.parse(readFileSync(new URL(`../scripts/reference/schematic/${id}.json`,import.meta.url))).rail;
+    const ends=map.segments.filter(s=>s.continuation), [x,y,w,h]=map.viewBox;
+    assert.ok(exits.length>1,id); assert.equal(ends.length,exits.length,id);
+    for (const s of ends) {
+      const n=s.path.match(/-?\d+(?:\.\d+)?/g).map(Number), long=Math.hypot(n.at(-2)-n[0],n.at(-1)-n[1]);
+      assert.ok(s.dash&&long>=45&&long>=.05*Math.max(w,h),`${id}: ${s.id} too short to see`);
+      assert.ok(n.at(-2)>x&&n.at(-2)<x+w&&n.at(-1)>y&&n.at(-1)<y+h,`${id}: ${s.id} outside`);
+    }
+  }
+});

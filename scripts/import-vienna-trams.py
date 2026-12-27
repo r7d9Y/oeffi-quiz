@@ -95,7 +95,8 @@ border=wlbnames.index('Vösendorf-Siebenhirten')
 start=positions[wlbids[border-1]]
 for j,sid in enumerate(wlbids[border:]):
     positions[sid]={'x':round(start['x']+min(j+1,5)*65,3),'y':round(start['y']+(j+1)*75,3)}
-    next(s for s in new_stops if s['id']==sid)['regionIds']=['at-surroundings']
+    # The Vienna plans still show the first stop beyond the city boundary.
+    next(s for s in new_stops if s['id']==sid)['regionIds']=['at-vienna']*(sid==wlbids[border])+['at-surroundings']
 for s in new_stops:
     if s['id'] not in wlbids[border:]:s['regionIds']=['at-vienna']
 line_routes=[]; segments={}; paths={}; route_patterns={}

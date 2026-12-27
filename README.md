@@ -15,8 +15,8 @@ Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.
 
 ## Spielen
 
-- **Gebiet:** Wien oder Wien und Umland (Ostregion laut VOR-Bahnnetzplan, nur Stationen im VOR-Tarifgebiet). Dazu 14 Städte mit eigenen Stadtbussen samt Bahnlinien, von Amstetten bis Ybbs.
-- **Netz:** Schnellverbindungen, Schnellverbindungen/Bims oder (nur in Wien) Schnellverbindungen/Bims/Busse mit allen 119 Stadtbuslinien (A und B), oder die Wiener Nachtlinien (32 N-Linien, U-Bahn, S-Bahn und Badner Bahn). Die Badner Bahn gehört zu den Schnellverbindungen (in Wien bis Schönbrunner Allee), im Umland auch die Regionalzüge.
+- **Gebiet:** Wien, Ostregion (laut VOR-Bahnnetzplan, nur Stationen im VOR-Tarifgebiet) oder Citynetze: 14 Städte mit eigenen Stadtbussen samt Bahnlinien, von Amstetten bis Ybbs.
+- **Netz:** Schnellverbindungen, Schnellverbindungen/Bims oder (nur in Wien) Schnellverbindungen/Bims/Busse mit allen 119 Stadtbuslinien (A und B), oder die Wiener Nachtlinien (32 N-Linien, U-Bahn, S-Bahn und Badner Bahn). Die Badner Bahn gehört zu den Schnellverbindungen (auf der Schnellverbindungskarte von Wien mit den Stationen des offiziellen Plans bis Vösendorf-Siebenhirten, sonst mit allen), im Umland auch die Regionalzüge.
 - Karte zoomen und verschieben (am Handy mit zwei Fingern); Stationen antippen, anklicken oder per Tab und Enter auswählen. Liegen Stationen für den Finger zu eng, zoomt der Tipp zuerst hinein.
 - Standard: 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. Schwer: doppelte Punkte. Lernen: ohne Punkte.
 - Hinweise und Überspringen ergeben keine Punkte. Einstellungen und die letzten 20 abgeschlossenen Runden bleiben lokal im Browser gespeichert.
