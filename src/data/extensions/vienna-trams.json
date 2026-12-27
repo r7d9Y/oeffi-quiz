@@ -4068,7 +4068,7 @@
       "id": "at-vienna:route:1",
       "name": "1",
       "mode": "tram",
-      "color": "#941c38",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -4180,7 +4180,7 @@
       "id": "at-vienna:route:10",
       "name": "10",
       "mode": "tram",
-      "color": "#862c32",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -4265,7 +4265,7 @@
       "id": "at-vienna:route:11",
       "name": "11",
       "mode": "tram",
-      "color": "#e74630",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -4386,7 +4386,7 @@
       "id": "at-vienna:route:12",
       "name": "12",
       "mode": "tram",
-      "color": "#b84059",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -4483,7 +4483,7 @@
       "id": "at-vienna:route:18",
       "name": "18",
       "mode": "tram",
-      "color": "#801b2c",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -4587,7 +4587,7 @@
       "id": "at-vienna:route:2",
       "name": "2",
       "mode": "tram",
-      "color": "#f05a50",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -4712,7 +4712,7 @@
       "id": "at-vienna:route:25",
       "name": "25",
       "mode": "tram",
-      "color": "#eb687e",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -4795,7 +4795,7 @@
       "id": "at-vienna:route:26",
       "name": "26",
       "mode": "tram",
-      "color": "#ac1826",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -4893,7 +4893,7 @@
       "id": "at-vienna:route:27",
       "name": "27",
       "mode": "tram",
-      "color": "#ef735c",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5000,7 +5000,7 @@
       "id": "at-vienna:route:30",
       "name": "30",
       "mode": "tram",
-      "color": "#8c243e",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5059,7 +5059,7 @@
       "id": "at-vienna:route:31",
       "name": "31",
       "mode": "tram",
-      "color": "#ee3e30",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5157,7 +5157,7 @@
       "id": "at-vienna:route:37",
       "name": "37",
       "mode": "tram",
-      "color": "#f06a75",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5223,7 +5223,7 @@
       "id": "at-vienna:route:38",
       "name": "38",
       "mode": "tram",
-      "color": "#913526",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5292,7 +5292,7 @@
       "id": "at-vienna:route:40",
       "name": "40",
       "mode": "tram",
-      "color": "#d33955",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5354,7 +5354,7 @@
       "id": "at-vienna:route:41",
       "name": "41",
       "mode": "tram",
-      "color": "#a62039",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5418,7 +5418,7 @@
       "id": "at-vienna:route:42",
       "name": "42",
       "mode": "tram",
-      "color": "#f17b86",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5473,7 +5473,7 @@
       "id": "at-vienna:route:43",
       "name": "43",
       "mode": "tram",
-      "color": "#c62327",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5541,7 +5541,7 @@
       "id": "at-vienna:route:44",
       "name": "44",
       "mode": "tram",
-      "color": "#883831",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5606,7 +5606,7 @@
       "id": "at-vienna:route:46",
       "name": "46",
       "mode": "tram",
-      "color": "#ee4b5c",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5670,7 +5670,7 @@
       "id": "at-vienna:route:49",
       "name": "49",
       "mode": "tram",
-      "color": "#ad3c32",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5764,7 +5764,7 @@
       "id": "at-vienna:route:5",
       "name": "5",
       "mode": "tram",
-      "color": "#a33021",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5860,7 +5860,7 @@
       "id": "at-vienna:route:52",
       "name": "52",
       "mode": "tram",
-      "color": "#e62d2d",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -5935,7 +5935,7 @@
       "id": "at-vienna:route:6",
       "name": "6",
       "mode": "tram",
-      "color": "#df233b",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -6012,7 +6012,7 @@
       "id": "at-vienna:route:60",
       "name": "60",
       "mode": "tram",
-      "color": "#f18473",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -6112,7 +6112,7 @@
       "id": "at-vienna:route:62",
       "name": "62",
       "mode": "tram",
-      "color": "#9b294b",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -6217,7 +6217,7 @@
       "id": "at-vienna:route:71",
       "name": "71",
       "mode": "tram",
-      "color": "#e45640",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -6339,7 +6339,7 @@
       "id": "at-vienna:route:9",
       "name": "9",
       "mode": "tram",
-      "color": "#f07868",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -6554,7 +6554,7 @@
       "id": "at-vienna:route:D",
       "name": "D",
       "mode": "tram",
-      "color": "#b7314c",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],
@@ -6673,7 +6673,7 @@
       "id": "at-vienna:route:O",
       "name": "O",
       "mode": "tram",
-      "color": "#d45b62",
+      "color": "#d8323c",
       "regionIds": [
         "at-vienna"
       ],

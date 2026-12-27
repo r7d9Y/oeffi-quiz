@@ -14,7 +14,8 @@ extension_file = ROOT / 'src/data/extensions/vienna-trams.json'
 extension = json.loads(extension_file.read_text())
 tram_colors = load('scripts/reference/vienna-tram-colors.json')
 for route in extension['routes']:
-    if route['name'] in tram_colors: route['color'] = tram_colors[route['name']]
+    # Badges share one red; only the strokes of the tram map have shades.
+    if route['name'] in tram_colors: route['color'] = '#d8323c'
 
 anchors = ref['anchors']; edges = center_corridors(ref['edges'])
 
@@ -132,7 +133,7 @@ for r in extension['routes']:
             assert len(ps)>=2, f'Coincident ports: {stops[a]["name"]} / {stops[b]["name"]}'
             segment={'id':f'full-{r["name"]}-{len(records)}','path':line(ps),'routeIds':[r['id']], 'stopIds':[a,b],
                      'width':3.5 if r['name']=='BB' else 3,'layer':25 if r['name']=='BB' else 10,
-                     'color':'#278bc1' if r['name']=='BB' else r['color'],'sourceEdges':sources}
+                     'color':'#278bc1' if r['name']=='BB' else tram_colors.get(r['name'],r['color']),'sourceEdges':sources}
             segments.append(segment)
             records.append({'from':stops[a]['name'],'to':stops[b]['name'],'sourceEdges':sources})
     audit.append({'line':r['name'],'stops':len(r['stopIds']),'connections':records})
