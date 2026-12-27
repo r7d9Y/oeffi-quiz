@@ -1,12 +1,15 @@
 import vienna from "./networks/vienna.json";
 import trams from "./extensions/vienna-trams.json";
+import tramPlan from "./extensions/vienna-tram-plan.json";
 import badnerBahn from "./extensions/vienna-badnerbahn.json";
 import ostregion from "./networks/ostregion.json";
-import { extendNetwork, extendWithBuses } from "../domain/extensions.js";
+import { extendNetwork, extendWithBuses, extendWithRegion } from "../domain/extensions.js";
 import { withFullNames } from "../domain/names.js";
 import fullNames from "./full-names.json";
 import { validateNetwork } from "../domain/network.js";
 export const cityNetwork = validateNetwork(withFullNames(extendNetwork(vienna, trams, badnerBahn), fullNames));
+/** Trams as in the official network plan: one lane per line. */
+export const tramNetwork = validateNetwork(withFullNames(extendWithBuses(cityNetwork, tramPlan, "trams"), fullNames));
 export const regionalNetwork = validateNetwork(withFullNames(ostregion, fullNames));
 /** Towns of the region with their own bus network. */
 export const TOWNS = {
@@ -15,9 +18,9 @@ export const TOWNS = {
   moedling: "Mödling", "st-poelten": "St. Pölten", stockerau: "Stockerau", waidhofen: "Waidhofen an der Ybbs",
   "wiener-neustadt": "Wiener Neustadt", ybbs: "Ybbs an der Donau",
 };
-const towns = import.meta.glob("./towns/*.json", { import: "default" });
+const maps = import.meta.glob("./towns/*.json", { import: "default" });
 export async function loadTown(id) {
-  return validateNetwork(await towns[`./towns/${id}.json`]());
+  return validateNetwork(await maps[`./towns/${id}.json`]());
 }
 export async function loadNightNetwork() {
   const { default: night } = await import("./extensions/vienna-night.json");
@@ -27,4 +30,10 @@ export async function loadNightNetwork() {
 export async function loadBusNetwork() {
   const { default: buses } = await import("./extensions/vienna-buses.json");
   return validateNetwork(withFullNames(extendWithBuses(cityNetwork, buses), fullNames));
+}
+/** Every stop of the region: the bus map of Vienna with all regional buses around it. */
+export async function loadRegionNetwork() {
+  const [{ default: buses }, { default: region }] = await Promise.all([
+    import("./extensions/vienna-buses.json"), import("./extensions/region-buses.json")]);
+  return validateNetwork(withFullNames(extendWithRegion(extendWithBuses(cityNetwork, buses), ostregion, region), fullNames));
 }

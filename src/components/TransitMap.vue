@@ -17,7 +17,7 @@ const activeMap = computed(() => presentation.value.map);
 const base = computed(() => presentation.value.viewBox);
 const viewport = shallowRef({ width: 1200, height: 800 });
 const view = shallowRef({ x: 0, y: 0, zoom: 1 });
-const maxZoom = computed(() => (activeMap.value.regional || activeMap.value.dense ? 30 : 12));
+const maxZoom = computed(() => activeMap.value.vast ? 120 : (activeMap.value.regional || activeMap.value.dense ? 30 : 12));
 const liveScale = computed(() => fitScale(base.value, viewport.value) * view.value.zoom);
 // Symbol sizes and labels follow only once a gesture has ended. While fingers
 // move, just the viewBox changes, so hundreds of stations need no re-render.
@@ -27,8 +27,26 @@ let settleTimer = null;
 function settle(delay = 0) {
   clearTimeout(settleTimer);
   if (delay) settleTimer = setTimeout(settle, delay);
-  else mapScale.value = liveScale.value;
+  else {
+    mapScale.value = liveScale.value;
+    if (activeMap.value.vast) reframe(0.4);
+  }
 }
+// The map of the whole region has over 10,000 stops: only what lies in this
+// frame around the visible part is drawn, and only close up as single symbols.
+const frame = shallowRef([-Infinity, -Infinity, Infinity, Infinity]);
+function visibleBox() {
+  const w = viewport.value.width / liveScale.value / 2, h = viewport.value.height / liveScale.value / 2;
+  return [view.value.x - w, view.value.y - h, view.value.x + w, view.value.y + h];
+}
+function reframe(margin) {
+  const [x0, y0, x1, y1] = visibleBox(), dx = (x1 - x0) * margin, dy = (y1 - y0) * margin;
+  frame.value = [x0 - dx, y0 - dy, x1 + dx, y1 + dy];
+}
+const meets = ([a, b, c, d]) => {
+  const [x0, y0, x1, y1] = frame.value;
+  return a < x1 && c > x0 && b < y1 && d > y0;
+};
 // Centre of the underground network, the most useful part to start with.
 const focus = computed(() => {
   const rail = props.selection.routes.filter((route) => /^U\d/.test(route.name));
@@ -79,14 +97,21 @@ watchEffect(() => {
     h = viewport.value.height / liveScale.value;
   svg.value?.setAttribute("viewBox", `${x - w / 2} ${y - h / 2} ${w} ${h}`);
 }, { flush: "post" });
+watch(view, () => {
+  if (!activeMap.value.vast) return;
+  const now = visibleBox(), had = frame.value;
+  if (now[0] < had[0] || now[1] < had[1] || now[2] > had[2] || now[3] > had[3]) reframe(0.4);
+});
 watch([base, () => props.network.id], home);
 const railStops = computed(() => new Set(
   props.selection.routes.filter((route) => route.mode !== "tram").flatMap((route) => route.stopIds),
 ));
 function markerRadius(id) {
+  if (activeMap.value.positions[id].r) return activeMap.value.positions[id].r;
   if (activeMap.value.stopRadius) return activeMap.value.stopRadius;
   // The regional plan is dense: symbols keep the size of the printed plan.
   if (activeMap.value.regional) return railStops.value.has(id) ? 5.2 : 2.7;
+  if (activeMap.value.stopSize) return Math.min(4.4, Math.max(activeMap.value.stopSize, 2.6 / mapScale.value));
   if (activeMap.value.dense) return 2.3;
   if (activeMap.value.symbolScale)
     return Math.min(19, Math.max(4.5, (narrow.value ? 3 : 4.5) / mapScale.value));
@@ -198,6 +223,11 @@ function up(event) {
 function tap(event) {
   if (dragged) return;
   const at = fromCentre(event);
+  // Too far away to tell stops apart: a click brings this place closer.
+  if (activeMap.value.vast && liveScale.value < 0.5) {
+    animateTo(moved(view.value, at, { x: at.x / 3, y: at.y / 3 }, Math.min(6, 0.9 / liveScale.value)));
+    return;
+  }
   const picked = pickStop(props.selection.stops, activeMap.value.positions, {
     x: view.value.x + at.x / liveScale.value,
     y: view.value.y + at.y / liveScale.value,
@@ -219,14 +249,50 @@ const expert = computed(
 function trackColor(track) {
   if (expert.value) return "var(--line-color)";
   // Buses and trams follow the theme: one shade cannot be clear on black and on white.
+  if (activeMap.value.vast && track.layer === 6) return "var(--regional-bus-line)";
   if (activeMap.value.dense && track.layer === 8) return "var(--bus-line)";
   if (activeMap.value.dense && track.layer === 10) return "var(--tram-line)";
   return track.color;
 }
 const tracks = computed(() => presentation.value.segments);
-const orderedTracks = computed(() =>
+const sortedTracks = computed(() =>
   [...tracks.value].sort((a, b) => (a.layer ?? a.width) - (b.layer ?? b.width)),
 );
+const orderedTracks = computed(() =>
+  activeMap.value.vast ? sortedTracks.value.filter((t) => !t.box || meets(t.box)) : sortedTracks.value,
+);
+// From far away, lines keep a minimum width on screen.
+function trackWidth(track) {
+  if (!activeMap.value.vast) return track.width;
+  return Math.max(track.width, (track.layer <= 8 ? 0.7 : track.layer === 10 ? 0.9 : track.layer < 20 && mapScale.value > 0.25 ? 1.4 : 1.8) / mapScale.value);
+}
+/** All stops as plain dots, one path per square and size. */
+const dotTiles = computed(() => {
+  if (!activeMap.value.vast) return [];
+  const tiles = new Map(), size = 600;
+  for (const { id } of props.selection.stops) {
+    if (activeMap.value.stationShapes[id]) continue;
+    const p = activeMap.value.positions[id], r = p.r ?? 2.3;
+    const x = Math.floor(p.x / size), y = Math.floor(p.y / size), key = `${x},${y},${r}`;
+    if (!tiles.has(key)) tiles.set(key, { key, r, path: "", box: [x * size - 9, y * size - 9, (x + 1) * size + 9, (y + 1) * size + 9] });
+    tiles.get(key).path += `M${p.x} ${p.y}h0`;
+  }
+  return [...tiles.values()];
+});
+const pills = computed(() => {
+  if (!activeMap.value.vast) return [];
+  const shapes = Object.values(activeMap.value.stationShapes);
+  return [false, true].map((major) => ({ major, path: shapes.filter((s) => Boolean(s.major) === major).map((s) => s.path).join("") }));
+});
+const dots = computed(() => mapScale.value < 0.28 ? [] : dotTiles.value.filter((tile) => meets(tile.box)));
+const drawnStops = computed(() => {
+  if (!activeMap.value.vast) return props.selection.stops;
+  const at = activeMap.value.positions;
+  const near = props.selection.stops.filter(({ id }) => meets([at[id].x, at[id].y, at[id].x, at[id].y]));
+  if (mapScale.value >= 0.5 && near.length <= 900) return near;
+  const marked = new Set([...(props.game?.wrongIds ?? []), ...(expert.value ? [] : props.game?.solved ?? []), props.target]);
+  return near.filter(({ id }) => marked.has(id) && (id !== props.target || hinted(id)));
+});
 const stationLabels = computed(() => {
   const map = activeMap.value;
   if (!map.regional || mapScale.value < 0.6) return [];
@@ -297,8 +363,9 @@ watch(() => props.target && hinted(props.target) && props.target, (id) => {
   const p = activeMap.value.positions[id];
   // The buttons cover the lower edge, so more room is needed there.
   const outside = (d, pixels, margin) => Math.abs(d) * liveScale.value > pixels / 2 - margin;
-  if (outside(p.x - view.value.x, viewport.value.width, 40) || outside(p.y - view.value.y, viewport.value.height, 85))
-    animateTo({ ...p, zoom: view.value.zoom });
+  const closer = activeMap.value.vast && liveScale.value < 0.6;
+  if (closer || outside(p.x - view.value.x, viewport.value.width, 40) || outside(p.y - view.value.y, viewport.value.height, 85))
+    animateTo({ ...p, zoom: closer ? 1.2 / fitScale(base.value, viewport.value) : view.value.zoom });
 });
 const hoverStop = computed(() =>
   props.selection.stops.find(
@@ -323,7 +390,7 @@ const tooltip = computed(() => {
   <div class="map-canvas">
     <svg
       ref="svg"
-      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional, 'dense-map': activeMap.dense, 'town-map': activeMap.stopRadius }"
+      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional, 'dense-map': activeMap.dense, 'vast-map': activeMap.vast, 'tram-plan': activeMap.stopSize, 'town-map': activeMap.stopRadius }"
       aria-label="Interaktiver Netzplan. Stationen mit Tab auswählen und mit Enter bestätigen."
       @pointerdown="down"
       @pointermove="move"
@@ -346,7 +413,9 @@ const tooltip = computed(() => {
           :key="water.id"
           :d="water.path"
           :stroke-width="water.width"
-          fill="none"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          :fill="water.area ? 'var(--water-color)' : 'none'"
           stroke="var(--water-color)"
         />
         <path v-for="bridge in activeMap.bridges" :key="bridge.id"
@@ -385,7 +454,7 @@ const tooltip = computed(() => {
             :stroke="
               track.filled ? 'none' : trackColor(track)
             "
-            :stroke-width="track.width"
+            :stroke-width="trackWidth(track)"
             :stroke-dasharray="track.dash?.join(' ')"
             stroke-linecap="round"
           />
@@ -399,10 +468,20 @@ const tooltip = computed(() => {
           />
         </g>
       </g>
+      <g v-if="activeMap.vast" class="stop-dots" fill="none" stroke-linecap="round" aria-hidden="true">
+        <template v-for="tile in dots" :key="tile.key">
+          <path :d="tile.path" :stroke-width="tile.r * 2 + 0.8" class="dot-edge" />
+          <path :d="tile.path" :stroke-width="tile.r * 2 - 0.8" class="dot-fill" />
+        </template>
+        <template v-if="mapScale >= 0.28">
+          <path v-for="pill in pills" :key="String(pill.major)" :d="pill.path" class="station-dot" :class="{ interchange: true, major: pill.major }" />
+        </template>
+      </g>
       <g
-        v-for="(stop, index) in selection.stops"
+        v-for="(stop, index) in drawnStops"
         :key="stop.id"
         class="map-stop"
+        :class="{ 'rail-stop': activeMap.positions[stop.id].r > 4 }"
         :data-stop-id="stop.id"
         role="button"
         :tabindex="game && !game.done ? 0 : -1"

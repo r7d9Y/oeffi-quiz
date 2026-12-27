@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, shallowRef, watch, onMounted } from "vue";
 import TransitMap from "./components/TransitMap.vue";
-import { TOWNS, cityNetwork, loadBusNetwork, loadNightNetwork, loadTown, regionalNetwork } from "./data/catalog.js";
+import { TOWNS, cityNetwork, loadBusNetwork, loadNightNetwork, loadRegionNetwork, loadTown, regionalNetwork, tramNetwork } from "./data/catalog.js";
 import { selectRapidNetwork } from "./domain/network.js";
 import { DIFFICULTIES } from "./domain/game.js";
 import { readSaved, writeSaved } from "./domain/storage.js";
@@ -15,6 +15,7 @@ try {
 const saved = readSaved(storage);
 // Vienna, the whole region (an empty ID) or one of the towns with city buses.
 const REGIONS = { "at-vienna": "Wien", "": "Ostregion", ...TOWNS };
+const hasOwnMap = (region) => Object.hasOwn(TOWNS, region);
 const AREAS = { vienna: "Wien", region: "Ostregion", town: "Citynetze" };
 // New visitors start in the city.
 const regionId = ref(
@@ -28,8 +29,8 @@ const POOLS = {
   buses: "Schnellverbindungen/Bims/Busse",
   night: "Nachtlinien",
 };
-// City buses and night lines only exist on the Vienna map.
-const CITY_POOLS = ["buses", "night"];
+// Night lines only exist on the Vienna map.
+const CITY_POOLS = ["night"];
 const pool = ref(
   Object.hasOwn(POOLS, saved.settings.pool ?? "")
     ? saved.settings.pool
@@ -41,10 +42,11 @@ const loaded = shallowRef({}),
   loading = ref(false),
   loadFailed = ref(false);
 const extraMap = (region, choice) =>
-  Object.hasOwn(TOWNS, region) ? region : region && CITY_POOLS.includes(choice) ? choice : "";
+  hasOwnMap(region) ? region : !["buses", "night"].includes(choice) ? "" : region ? choice : "region";
 const network = computed(() => {
-  if (!regionId.value) return regionalNetwork;
-  return loaded.value[extraMap(regionId.value, pool.value)] ?? cityNetwork;
+  const extra = loaded.value[extraMap(regionId.value, pool.value)];
+  if (!regionId.value) return extra ?? regionalNetwork;
+  return extra ?? (pool.value === "rapid" ? cityNetwork : tramNetwork);
 });
 const difficulty = ref(
   DIFFICULTIES[saved.settings.difficulty]
@@ -60,7 +62,7 @@ watch(draftRegion, (region) => {
 });
 const lastTown = ref(Object.hasOwn(TOWNS, regionId.value) ? regionId.value : Object.keys(TOWNS)[0]);
 const draftArea = computed({
-  get: () => Object.hasOwn(TOWNS, draftRegion.value) ? "town" : draftRegion.value ? "vienna" : "region",
+  get: () => Object.hasOwn(TOWNS, draftRegion.value) ? "town" : draftRegion.value === "at-vienna" ? "vienna" : "region",
   set: (area) => {
     draftRegion.value = { vienna: "at-vienna", region: "", town: lastTown.value }[area];
   },
@@ -168,7 +170,7 @@ async function loadMap(id) {
   loading.value = true;
   loadFailed.value = false;
   try {
-    const map = await (id === "buses" ? loadBusNetwork() : id === "night" ? loadNightNetwork() : loadTown(id));
+    const map = await (id === "buses" ? loadBusNetwork() : id === "night" ? loadNightNetwork() : id === "region" ? loadRegionNetwork() : loadTown(id));
     loaded.value = { ...loaded.value, [id]: map };
   } catch {
     loadFailed.value = true;
@@ -388,6 +390,10 @@ onMounted(async () => {
           <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~" target="_blank" rel="noopener noreferrer">ÖBB</a>,
           jeweils
           <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+        </p>
+        <p>
+          Regionalbusse, bearbeitet: Datenquelle: Mobilitätsverbünde Österreich OG –
+          <a href="https://data.mobilitaetsverbuende.at/" target="_blank" rel="noopener noreferrer">data.mobilitaetsverbuende.at</a>.
         </p>
         <p>
           Stadtbusse außerhalb Wiens und Flüsse:

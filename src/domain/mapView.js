@@ -1,4 +1,4 @@
-import { railContinuations } from './continuations.js';
+import { railContinuations, regionContinuations } from './continuations.js';
 /** Region-aware track geometry: keep a short continuation at the boundary. */
 export function mapView(network, selection, regionId = '') {
   const routes = new Set(selection.routes.map(r => r.id));
@@ -59,8 +59,8 @@ export function mapView(network, selection, regionId = '') {
     }
   }
   // The rapid-transit reference already draws its own dotted exits.
-  const rail = trams && !map.regional ? railContinuations(selection) : {segments:[],labels:[]};
-  segments = segments.concat(rail.segments);
+  const rail = trams && !map.regional && !map.vast ? railContinuations(selection) : {segments:[],labels:[]};
+  segments = segments.concat(rail.segments, !regionId && (map.regional || map.vast) ? regionContinuations(map, selection) : []);
   continuations.push(...rail.labels);
   if (trams) {
     const [x,y,w,h]=viewBox;

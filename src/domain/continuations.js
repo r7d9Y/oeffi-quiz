@@ -28,3 +28,43 @@ export function railContinuations(selection) {
   }
   return {segments,labels};
 }
+
+// Stations of the regional map where trains run on beyond the region (railway
+// timetable 2027): station, end of the dotted stub, colour of the track.
+const regionalExits = [
+  ['linz-donau-hauptbahnhof', [140.9,1127.2], '#009fdc'],   // Wels
+  ['kittsee-bahnhof', [2607.4,1501.9], '#7b8085'],          // Bratislava-Petržalka
+  ['nickelsdorf-bahnhof', [2582.2,1637.1], '#7b8085'],      // Hegyeshalom
+  ['unterretzbach-bahnhof', [1397,347.5], '#7b8085'],       // Šatov
+  ['garsten-bahnhof', [182.8,1477.6], '#7b8085'],           // Kleinreifling
+  ['st-pantaleon', [317.7,1106.5], '#7b8085'],              // Mauthausen
+  ['friedberg-bahnhof', [1739.2,2062.5], '#7b8085'],        // Hartberg
+  ['gmund-bahnhof', [281.9,592.9], '#7b8085'],              // České Velenice
+  ['bernhardsthal-bahnhof', [2395.8,352.7], '#7b8085'],     // Břeclav
+  ['marchegg-bahnhof', [2477,1245], '#7b8085'],             // Bratislava
+  ['mogersdorf', [1979,2022.1], '#7b8085'],                 // Szentgotthárd
+  ['jennersdorf', [1868.3,2022.1], '#7b8085'],              // Fehring
+  ['weyer-enns-bahnhof', [281.3,1704.5], '#a3b1b9'],        // Kleinreifling
+  ['pamhagen-bahnhof', [2526.2,1871.7], '#7b8085'],         // Fertőszentmiklós
+  ['semmering-bahnhof', [1033.9,2087.3], '#a3b1b9'],        // Mürzzuschlag
+  ['sopron-palyaudvar', [2363.4,1915.8], '#7b8085'],        // Győr
+];
+
+/** Dotted stubs at the edge of the region; the large bus map brings its own `exits`. */
+export function regionContinuations(map, selection) {
+  const thin = selection.routes.some((r) => r.mode === "tram");
+  const stub = (id, stopId, from, to, { gap, ...style }) => {
+    const dx = to.x - from.x, dy = to.y - from.y, start = gap / (Math.hypot(dx, dy) || 1);
+    return { id: `onward-${id}`, path: `M${from.x + dx * start} ${from.y + dy * start} L${to.x} ${to.y}`, ...style,
+      dash: [0.1, style.width * 1.6], continuation: true,
+      routeIds: selection.routes.filter((r) => r.stopIds.includes(stopId)).map((r) => r.id) };
+  };
+  const stubs = map.vast
+    ? (map.exits ?? []).map(({ stopId, to, bus }, i) => stub(i, stopId, map.positions[stopId], to,
+        bus ? { color: "#0a295d", width: 2, layer: 6, gap: 6 } : { color: regionalExits.find(([id]) => stopId.endsWith(`:${id}`))[2], width: 2.8, layer: 19, gap: 9 }))
+    : regionalExits.map(([id, [x, y], color]) => {
+        const stopId = `at-ostregion:stop:${id}`;
+        return stub(id, stopId, map.positions[stopId], { x, y }, { color, width: thin ? 3.4 : 4.7, layer: 20, gap: 11 });
+      });
+  return stubs.filter((s) => s.routeIds.length);
+}

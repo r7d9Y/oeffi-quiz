@@ -1,5 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
-import { extendNetwork, extendWithBuses } from "../src/domain/extensions.js";
+import { extendNetwork, extendWithBuses, extendWithRegion } from "../src/domain/extensions.js";
 import { validateNetwork } from "../src/domain/network.js";
 const directory = new URL("../src/data/networks/", import.meta.url);
 for (const file of await readdir(directory)) {
@@ -20,3 +20,7 @@ console.log(`Wien mit Straßenbahnen/BB: ${combined.stops.length} stops, ${combi
 const buses = JSON.parse(await readFile(new URL("../src/data/extensions/vienna-buses.json", import.meta.url), "utf8"));
 const withBuses = validateNetwork(extendWithBuses(combined, buses));
 console.log(`Wien mit Straßenbahnen/BB und Stadtbussen: ${withBuses.stops.length} stops, ${withBuses.routes.length} routes — valid`);
+const ostregion = JSON.parse(await readFile(new URL("ostregion.json", directory), "utf8"));
+const region = JSON.parse(await readFile(new URL("../src/data/extensions/region-buses.json", import.meta.url), "utf8"));
+const everything = validateNetwork(extendWithRegion(extendWithBuses(combined, buses), ostregion, region));
+console.log(`Ostregion mit allen Bussen: ${everything.stops.length} stops, ${everything.routes.length} routes — valid`);
