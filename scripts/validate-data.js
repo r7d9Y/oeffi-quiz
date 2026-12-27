@@ -28,7 +28,7 @@ console.log(`Ostregion mit allen Bussen: ${everything.stops.length} stops, ${eve
 const lands = new URL("../src/data/lands/", import.meta.url);
 for (const file of (await readdir(lands)).filter((name) => name.endsWith(".json"))) {
   const land = JSON.parse(await readFile(new URL(file, lands), "utf8"));
-  for (const pool of ["rapid", "buses"]) {
+  for (const pool of ["rapid", "trams", "buses"].filter((p) => land[p])) {
     const map = validateNetwork(landNetwork(land, file.replace(".json", ""), pool));
     console.log(`${land.name}, ${pool}: ${map.stops.length} stops, ${map.routes.length} routes — valid`);
   }

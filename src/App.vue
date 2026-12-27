@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, shallowRef, watch, onMounted } from "vue";
 import TransitMap from "./components/TransitMap.vue";
-import { LANDS, TOWNS, cityNetwork, loadBusNetwork, loadLand, loadNightNetwork, loadRegionNetwork, loadTown, regionalNetwork, tramNetwork } from "./data/catalog.js";
+import { LANDS, TOWNS, TRAM_LANDS, cityNetwork, loadBusNetwork, loadLand, loadNightNetwork, loadRegionNetwork, loadTown, regionalNetwork, tramNetwork } from "./data/catalog.js";
 import { selectRapidNetwork } from "./domain/network.js";
 import { DIFFICULTIES } from "./domain/game.js";
 import { readSaved, writeSaved } from "./domain/storage.js";
@@ -33,14 +33,16 @@ const POOLS = {
 // Night lines only exist on the Vienna map.
 const CITY_POOLS = ["night"];
 // Outside the Ostregion there are the railways or everything.
-const LAND_POOLS = { rapid: "Schnellverbindungen", buses: "Schnellverbindungen/Busse" };
+const landPools = (land) => TRAM_LANDS.includes(land)
+  ? { rapid: POOLS.rapid, trams: POOLS.trams, buses: POOLS.buses }
+  : { rapid: POOLS.rapid, buses: "Schnellverbindungen/Busse" };
 const pool = ref(
   Object.hasOwn(POOLS, saved.settings.pool ?? "")
     ? saved.settings.pool
     : saved.settings.includeTrams === true ? "trams" : "rapid",
 );
 if (!regionId.value && CITY_POOLS.includes(pool.value)) pool.value = "trams";
-if (isLand(regionId.value) && !LAND_POOLS[pool.value]) pool.value = "rapid";
+if (isLand(regionId.value) && !landPools(regionId.value)[pool.value]) pool.value = "rapid";
 // Larger maps are only fetched once somebody selects them.
 const loaded = shallowRef({}),
   loading = ref(false),
@@ -62,7 +64,7 @@ const draftDifficulty = ref(difficulty.value),
 const draftRegion = ref(regionId.value);
 watch(draftRegion, (region) => {
   if (!region && CITY_POOLS.includes(draftPool.value)) draftPool.value = "trams";
-  if (isLand(region) && !LAND_POOLS[draftPool.value]) draftPool.value = "rapid";
+  if (isLand(region) && !landPools(region)[draftPool.value]) draftPool.value = "rapid";
   if (hasOwnMap(region)) lastTown.value = region;
   if (isLand(region)) lastLand.value = region;
 });
@@ -74,7 +76,7 @@ const draftArea = computed({
     draftRegion.value = { vienna: "at-vienna", region: "", town: lastTown.value, land: lastLand.value }[area];
   },
 });
-const draftPools = computed(() => isLand(draftRegion.value) ? Object.entries(LAND_POOLS) : Object.entries(POOLS).filter(([id]) => draftRegion.value || !CITY_POOLS.includes(id)));
+const draftPools = computed(() => isLand(draftRegion.value) ? Object.entries(landPools(draftRegion.value)) : Object.entries(POOLS).filter(([id]) => draftRegion.value || !CITY_POOLS.includes(id)));
 const dark = ref(
   saved.settings.theme
     ? saved.settings.theme === "dark"
@@ -411,8 +413,9 @@ onMounted(async () => {
           <a href="https://data.mobilitaetsverbuende.at/" target="_blank" rel="noopener noreferrer">data.mobilitaetsverbuende.at</a>.
         </p>
         <p>
-          Stadtbusse außerhalb Wiens und Flüsse:
+          Stadtbusse außerhalb Wiens, Walserbus, Bergbahnen und Gewässer:
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a>, ODbL.
+          Schiffe ab Bregenz: Schiffsfahrplan Bodensee 2026.
         </p>
         <p>
           Schematische Anordnung nach Netzplänen von Wiener Linien und VOR.

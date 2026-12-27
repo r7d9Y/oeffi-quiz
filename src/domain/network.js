@@ -4,6 +4,8 @@ export const MODES = Object.freeze({
   tram: "Straßenbahn",
   bus: "Bus",
   rail: "Bahn",
+  cable: "Bergbahn",
+  ship: "Schiff",
 });
 export function validateNetwork(network) {
   const fail = (message) => {
@@ -100,7 +102,9 @@ export function validateNetwork(network) {
         fail("invalid track dashes");
     }
     for (const route of network.routes) {
+      // A line with one stop inside the region only shows where it goes on.
       if (!segments.some((s) => s.routeIds.includes(route.id)) &&
+          !network.map.exits?.some((e) => e.routeIds?.includes(route.id)) &&
           !network.map.combinedMap?.segments?.some(s => s.routeIds.includes(route.id)))
         fail(`missing segments: ${route.id}`);
     }
@@ -163,6 +167,6 @@ export function selectRapidNetwork(
   };
   return selectNetwork(shown, {
     regionIds: regionId ? [regionId] : [],
-    modes: ["metro", "rail", ...(includeTrams ? ["tram"] : []), ...(includeBuses ? ["bus"] : [])],
+    modes: ["metro", "rail", "cable", "ship", ...(includeTrams ? ["tram"] : []), ...(includeBuses ? ["bus"] : [])],
   });
 }

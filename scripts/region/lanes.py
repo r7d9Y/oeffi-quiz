@@ -8,7 +8,7 @@ import collections, heapq, json, math, os, re, sys
 from shapely import STRtree
 from shapely.geometry import LineString, Point
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"
-ORDER = ["S", "REX", "CJX", "R", "IC", "BB"]
+ORDER = ["S", "REX", "CJX", "R", "IC", "BB", "F", "T", "TB", "RB", "W"] # F mountain railway, T tram, TB and RB town and regional bus on the same way, W ship
 WIDTH, PITCH, GRID = 2.8, 3.2, 6
 BASE = 5 # radius of a station
 half = lambda kinds: 1.3 if kinds == {"BB"} else (len(kinds) * PITCH - (PITCH - WIDTH)) / 2
@@ -118,8 +118,9 @@ def lanes(rail, stations, stops, roads, water, log=print):
         sections[-1] = (way[1], *sections[-1][1:])
     return draw(sections, stations, points, roads, river, kind, log)
 
-def draw(sections, stations, points, roads, river, kind, log=print):
-    """sections: (points, kinds, routes); returns the lanes, the tracks below them and the stations with their size"""
+def draw(sections, stations, points, roads, river, kind, log=print, base={}):
+    """sections: (points, kinds, routes); returns the lanes, the tracks below them and the stations with their size;
+    base: radius of stations that are smaller than BASE"""
     for _ in range(4):
         found = clashes(sections); log("Bahnen zu nah", [round(c[0]) for c in found])
         done = set()
@@ -161,8 +162,8 @@ def draw(sections, stations, points, roads, river, kind, log=print):
     size = {}
     for c, ends in at.items():
         h = max(half(sections[i][1]) for i, _ in ends)
-        if h > BASE: size[c] = round(h + .4, 1)
-    return out, [dict(path=text(q), half=round(half(k), 2), routes=r) for q, k, r in sections], {k: [*v, size.get(tuple(v), BASE)] for k, v in stations.items()}
+        size[c] = h
+    return out, [dict(path=text(q), half=round(half(k), 2), routes=r) for q, k, r in sections], {k: [*v, round(h + .4, 1) if (h := size.get(tuple(v), 0)) > base.get(k, BASE) else base.get(k, BASE)] for k, v in stations.items()}
 
 def apply(pack):
     roads = [read("M" + p) for t in pack["roads"] for p in t["path"][1:].split("M")]

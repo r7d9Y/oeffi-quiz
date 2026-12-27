@@ -40,6 +40,8 @@ export async function loadRegionNetwork() {
 }
 /** Bundesländer beyond the Ostregion, each with a railway map and a map of all buses. */
 export const LANDS = { vorarlberg: "Vorarlberg" };
+/** These have trams as well. */
+export const TRAM_LANDS = ["oberoesterreich", "steiermark", "tirol"];
 const lands = import.meta.glob("./lands/*.json", { import: "default" });
 export async function loadLand(id, pool) {
   return validateNetwork(landNetwork(await lands[`./lands/${id}.json`](), id, pool));

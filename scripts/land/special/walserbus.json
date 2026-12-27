@@ -1,0 +1,931 @@
+{
+ "source": "OpenStreetMap, Walserbus",
+ "lines": [
+  {
+   "name": "1",
+   "title": "Bus 7942/1: Oberstdorf => Baad",
+   "stops": [
+    [
+     "Oberstdorf",
+     47.4104,
+     10.2766
+    ],
+    [
+     "Riezlern Walserschanz",
+     47.3867,
+     10.22914
+    ],
+    [
+     "Riezlern Wald",
+     47.37912,
+     10.2169
+    ],
+    [
+     "Riezlern Waldhaus",
+     47.37314,
+     10.20732
+    ],
+    [
+     "Riezlern Schwand",
+     47.3685,
+     10.20174
+    ],
+    [
+     "Riezlern Unterwestegg",
+     47.36451,
+     10.19827
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Post",
+     47.35897,
+     10.19
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35589,
+     10.18397
+    ],
+    [
+     "Riezlern Breitachbrücke",
+     47.35436,
+     10.17873
+    ],
+    [
+     "Hirschegg Köpfle",
+     47.3506,
+     10.17549
+    ],
+    [
+     "Hirschegg Außerhirschegg",
+     47.34825,
+     10.17208
+    ],
+    [
+     "Hirschegg Adler",
+     47.34505,
+     10.16808
+    ],
+    [
+     "Hirschegg Walserhaus",
+     47.3429,
+     10.16728
+    ],
+    [
+     "Hirschegg Schlössleweg",
+     47.33961,
+     10.16638
+    ],
+    [
+     "Mittelberg Tobel",
+     47.33285,
+     10.16128
+    ],
+    [
+     "Mittelberg Alpenrose",
+     47.3271,
+     10.15812
+    ],
+    [
+     "Mittelberg",
+     47.32373,
+     10.15475
+    ],
+    [
+     "Mittelberg Helgenweg",
+     47.32412,
+     10.15705
+    ],
+    [
+     "Mittelberg Sonnwinkl",
+     47.32055,
+     10.15415
+    ],
+    [
+     "Mittelberg Bödmen",
+     47.3184,
+     10.15108
+    ],
+    [
+     "Mittelberg Gemse",
+     47.31509,
+     10.14558
+    ],
+    [
+     "Mittelberg Weiher",
+     47.31358,
+     10.14122
+    ],
+    [
+     "Mittelberg Campingplatz",
+     47.31201,
+     10.13249
+    ],
+    [
+     "Baad",
+     47.30941,
+     10.12214
+    ]
+   ]
+  },
+  {
+   "name": "5",
+   "title": "Bus 9773/5: Riezlen => Hirschegg",
+   "stops": [
+    [
+     "Riezlern Unterwestegg",
+     47.36451,
+     10.19827
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Post",
+     47.35897,
+     10.19
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35589,
+     10.18397
+    ],
+    [
+     "Riezlern Parsenn",
+     47.35521,
+     10.17758
+    ],
+    [
+     "Hirschegg Haldenhöhe",
+     47.35374,
+     10.16942
+    ],
+    [
+     "Hirschegg Fuchsfarm",
+     47.34868,
+     10.15964
+    ],
+    [
+     "Hirschegg Schröflesäge",
+     47.34596,
+     10.15171
+    ],
+    [
+     "Hirschegg Schröfle",
+     47.34591,
+     10.15162
+    ],
+    [
+     "Hirschegg Klettergarten",
+     47.34414,
+     10.14823
+    ],
+    [
+     "Hirschegg Ifen",
+     47.34269,
+     10.13783
+    ]
+   ]
+  },
+  {
+   "name": "4",
+   "title": "Bus 9774/4: Höfle => Mittelberg",
+   "stops": [
+    [
+     "Mittelberg Höfle",
+     47.32871,
+     10.16748
+    ],
+    [
+     "Mittelberg IFA Wildental",
+     47.32718,
+     10.16812
+    ],
+    [
+     "Mittelberg IFA Breitach",
+     47.32594,
+     10.1674
+    ],
+    [
+     "Mittelberg Schwendle",
+     47.32111,
+     10.16151
+    ],
+    [
+     "Mittelberg Aparthotel",
+     47.31845,
+     10.15326
+    ],
+    [
+     "Mittelberg Bödmen",
+     47.3184,
+     10.15108
+    ],
+    [
+     "Mittelberg Sonnwinkl",
+     47.32055,
+     10.15415
+    ],
+    [
+     "Mittelberg Helgenweg",
+     47.32484,
+     10.1575
+    ],
+    [
+     "Mittelberg",
+     47.32373,
+     10.15475
+    ]
+   ]
+  },
+  {
+   "name": "4",
+   "title": "Bus 9774/4: Mittelberg => Höfle",
+   "stops": [
+    [
+     "Mittelberg",
+     47.32373,
+     10.15475
+    ],
+    [
+     "Mittelberg Helgenweg",
+     47.32412,
+     10.15705
+    ],
+    [
+     "Mittelberg Sonnwinkl",
+     47.32055,
+     10.15415
+    ],
+    [
+     "Mittelberg Bödmen",
+     47.3184,
+     10.15108
+    ],
+    [
+     "Mittelberg Aparthotel",
+     47.31845,
+     10.15326
+    ],
+    [
+     "Mittelberg Schwendle",
+     47.32111,
+     10.16151
+    ],
+    [
+     "Mittelberg IFA Breitach",
+     47.32594,
+     10.1674
+    ],
+    [
+     "Mittelberg IFA Wildental",
+     47.32718,
+     10.16812
+    ],
+    [
+     "Mittelberg Höfle",
+     47.32871,
+     10.16748
+    ]
+   ]
+  },
+  {
+   "name": "2",
+   "title": "Bus 9772/2: Egg => Schwende",
+   "stops": [
+    [
+     "Riezlern Egg",
+     47.36267,
+     10.18052
+    ],
+    [
+     "Riezlern Sonnegg",
+     47.36044,
+     10.17819
+    ],
+    [
+     "Riezlern Erlebach",
+     47.3585,
+     10.17752
+    ],
+    [
+     "Riezlern Seite",
+     47.35623,
+     10.17702
+    ],
+    [
+     "Riezlern Breitachbrücke",
+     47.35443,
+     10.17905
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35622,
+     10.1844
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Post",
+     47.359,
+     10.19015
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Unterwestegg",
+     47.365,
+     10.19829
+    ],
+    [
+     "Riezlern Schwendebrücke",
+     47.36719,
+     10.1895
+    ],
+    [
+     "Riezlern Innerschwende",
+     47.36803,
+     10.1825
+    ],
+    [
+     "Riezlern Mahdtalhaus",
+     47.36805,
+     10.17439
+    ],
+    [
+     "Riezlern Innerschwende",
+     47.36803,
+     10.1825
+    ],
+    [
+     "Riezlern Sonnenburg",
+     47.3695,
+     10.1915
+    ],
+    [
+     "Riezlern Schwende Bergblick",
+     47.37118,
+     10.19156
+    ],
+    [
+     "Riezlern Schwende Au",
+     47.374,
+     10.18932
+    ],
+    [
+     "Riezlern Gatter",
+     47.37813,
+     10.18605
+    ],
+    [
+     "Riezlern Klausenwald",
+     47.38001,
+     10.18869
+    ],
+    [
+     "Riezlern Hörnlepass",
+     47.38524,
+     10.18563
+    ]
+   ]
+  },
+  {
+   "name": "3",
+   "title": "Bus 9761/3: Riezlern => Hirschegg",
+   "stops": [
+    [
+     "Riezlern Unterwestegg",
+     47.36451,
+     10.19827
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Post",
+     47.35897,
+     10.19
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35589,
+     10.18397
+    ],
+    [
+     "Riezlern Breitachbrücke",
+     47.35443,
+     10.17905
+    ],
+    [
+     "Riezlern Parsenn",
+     47.35521,
+     10.17758
+    ],
+    [
+     "Hirschegg Haldenhöhe",
+     47.35374,
+     10.16942
+    ],
+    [
+     "Hirschegg Sportplatz Au",
+     47.35532,
+     10.16497
+    ],
+    [
+     "Hirschegg Marburger Haus",
+     47.35563,
+     10.16129
+    ],
+    [
+     "Hirschegg Sonnblick",
+     47.35343,
+     10.15298
+    ],
+    [
+     "Hirschegg Wäldele",
+     47.35073,
+     10.14766
+    ]
+   ]
+  },
+  {
+   "name": "1",
+   "title": "Bus 7942/1: Baad => Oberstdorf",
+   "stops": [
+    [
+     "Baad",
+     47.30941,
+     10.12214
+    ],
+    [
+     "Mittelberg Campingplatz",
+     47.31201,
+     10.13249
+    ],
+    [
+     "Mittelberg Weiher",
+     47.31358,
+     10.14122
+    ],
+    [
+     "Mittelberg Gemse",
+     47.31509,
+     10.14558
+    ],
+    [
+     "Mittelberg Bödmen",
+     47.3184,
+     10.15108
+    ],
+    [
+     "Mittelberg Sonnwinkl",
+     47.32055,
+     10.15415
+    ],
+    [
+     "Mittelberg Helgenweg",
+     47.32484,
+     10.1575
+    ],
+    [
+     "Mittelberg",
+     47.32373,
+     10.15475
+    ],
+    [
+     "Mittelberg Alpenrose",
+     47.3271,
+     10.15812
+    ],
+    [
+     "Mittelberg Tobel",
+     47.33321,
+     10.16149
+    ],
+    [
+     "Hirschegg Schlössleweg",
+     47.33961,
+     10.16638
+    ],
+    [
+     "Hirschegg Walserhaus",
+     47.34268,
+     10.16757
+    ],
+    [
+     "Hirschegg Adler",
+     47.34505,
+     10.16808
+    ],
+    [
+     "Hirschegg Außerhirschegg",
+     47.34825,
+     10.17208
+    ],
+    [
+     "Hirschegg Köpfle",
+     47.35098,
+     10.17636
+    ],
+    [
+     "Riezlern Breitachbrücke",
+     47.35443,
+     10.17905
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35622,
+     10.1844
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Post",
+     47.359,
+     10.19015
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Unterwestegg",
+     47.365,
+     10.19829
+    ],
+    [
+     "Riezlern Schwand",
+     47.3685,
+     10.20174
+    ],
+    [
+     "Riezlern Waldhaus",
+     47.37314,
+     10.20732
+    ],
+    [
+     "Riezlern Wald",
+     47.37912,
+     10.2169
+    ],
+    [
+     "Riezlern Walserschanz",
+     47.387,
+     10.22973
+    ],
+    [
+     "Oberstdorf",
+     47.4104,
+     10.2766
+    ]
+   ]
+  },
+  {
+   "name": "5",
+   "title": "Bus 9773/5: Hirschegg => Riezlern",
+   "stops": [
+    [
+     "Hirschegg Ifen",
+     47.34269,
+     10.13783
+    ],
+    [
+     "Hirschegg Klettergarten",
+     47.34414,
+     10.14823
+    ],
+    [
+     "Hirschegg Schröflesäge",
+     47.34596,
+     10.15171
+    ],
+    [
+     "Hirschegg Schröfle",
+     47.34591,
+     10.15162
+    ],
+    [
+     "Hirschegg Fuchsfarm",
+     47.34868,
+     10.15964
+    ],
+    [
+     "Hirschegg Haldenhöhe",
+     47.35374,
+     10.16942
+    ],
+    [
+     "Riezlern Parsenn",
+     47.35521,
+     10.17758
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35622,
+     10.1844
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Post",
+     47.359,
+     10.19015
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Unterwestegg",
+     47.365,
+     10.19829
+    ]
+   ]
+  },
+  {
+   "name": "2",
+   "title": "Bus 9772/2: Schwende => Egg",
+   "stops": [
+    [
+     "Riezlern Mahdtalhaus",
+     47.36805,
+     10.17439
+    ],
+    [
+     "Riezlern Innerschwende",
+     47.36803,
+     10.1825
+    ],
+    [
+     "Riezlern Schwende Bergblick",
+     47.37118,
+     10.19156
+    ],
+    [
+     "Riezlern Sonnenburg",
+     47.3695,
+     10.1915
+    ],
+    [
+     "Riezlern Bellevue",
+     47.36769,
+     10.18953
+    ],
+    [
+     "Riezlern Schwendebrücke",
+     47.36719,
+     10.1895
+    ],
+    [
+     "Riezlern Unterwestegg",
+     47.36451,
+     10.19827
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Post",
+     47.35897,
+     10.19
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35589,
+     10.18397
+    ],
+    [
+     "Riezlern Breitachbrücke",
+     47.35443,
+     10.17905
+    ],
+    [
+     "Riezlern Seite",
+     47.35623,
+     10.17702
+    ],
+    [
+     "Riezlern Erlebach",
+     47.3585,
+     10.17752
+    ],
+    [
+     "Riezlern Sonnegg",
+     47.36044,
+     10.17819
+    ],
+    [
+     "Riezlern Egg",
+     47.36267,
+     10.18052
+    ]
+   ]
+  },
+  {
+   "name": "2",
+   "title": "Bus 9772/2: Hörnlepass => Egg",
+   "stops": [
+    [
+     "Riezlern Hörnlepass",
+     47.38524,
+     10.18563
+    ],
+    [
+     "Riezlern Klausenwald",
+     47.38001,
+     10.18869
+    ],
+    [
+     "Riezlern Gatter",
+     47.37813,
+     10.18605
+    ],
+    [
+     "Riezlern Schwende Au",
+     47.374,
+     10.18932
+    ],
+    [
+     "Riezlern Schwende Bergblick",
+     47.37118,
+     10.19156
+    ],
+    [
+     "Riezlern Sonnenburg",
+     47.3695,
+     10.1915
+    ],
+    [
+     "Riezlern Bellevue",
+     47.36769,
+     10.18953
+    ],
+    [
+     "Riezlern Schwendebrücke",
+     47.36719,
+     10.1895
+    ],
+    [
+     "Riezlern Unterwestegg",
+     47.36451,
+     10.19827
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Post",
+     47.35897,
+     10.19
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35589,
+     10.18397
+    ],
+    [
+     "Riezlern Breitachbrücke",
+     47.35443,
+     10.17905
+    ],
+    [
+     "Riezlern Seite",
+     47.35623,
+     10.17702
+    ],
+    [
+     "Riezlern Erlebach",
+     47.3585,
+     10.17752
+    ],
+    [
+     "Riezlern Sonnegg",
+     47.36044,
+     10.17819
+    ],
+    [
+     "Riezlern Egg",
+     47.36267,
+     10.18052
+    ]
+   ]
+  },
+  {
+   "name": "3",
+   "title": "Bus 9761/3: Hirschegg => Riezlern",
+   "stops": [
+    [
+     "Hirschegg Wäldele",
+     47.35073,
+     10.14766
+    ],
+    [
+     "Hirschegg Sonnblick",
+     47.35343,
+     10.15298
+    ],
+    [
+     "Hirschegg Marburger Haus",
+     47.35563,
+     10.16129
+    ],
+    [
+     "Hirschegg Sportplatz Au",
+     47.35532,
+     10.16497
+    ],
+    [
+     "Hirschegg Haldenhöhe",
+     47.35374,
+     10.16942
+    ],
+    [
+     "Riezlern Parsenn",
+     47.35521,
+     10.17758
+    ],
+    [
+     "Riezlern Breitachbrücke",
+     47.35443,
+     10.17905
+    ],
+    [
+     "Riezlern Kanzelwandbahn",
+     47.35622,
+     10.1844
+    ],
+    [
+     "Riezlern Gemeindeamt",
+     47.35755,
+     10.18615
+    ],
+    [
+     "Riezlern Post",
+     47.359,
+     10.19015
+    ],
+    [
+     "Riezlern Außerriezlern",
+     47.36222,
+     10.19391
+    ],
+    [
+     "Riezlern Unterwestegg",
+     47.365,
+     10.19829
+    ]
+   ]
+  }
+ ]
+}

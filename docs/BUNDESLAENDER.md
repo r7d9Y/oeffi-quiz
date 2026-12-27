@@ -1,12 +1,12 @@
 # Karten der Bundesländer
 
-`src/data/lands/<land>.json` enthält je Bundesland zwei Karten: `rapid` (alle Bahnhöfe) und `buses` (Bahnhöfe und alle Bushaltestellen).
+`src/data/lands/<land>.json` enthält je Bundesland die Karten `rapid` (alle Bahnhöfe), `trams` (dazu Bims, Bergbahnen und Schiffe, nur wo es Bims gibt) und `buses` (alles samt Bushaltestellen).
 
 ```bash
 python3 scripts/build-land.py vorarlberg
 ```
 
-Mit `--rail` oder `--buses` wird nur eine der beiden Karten neu gerechnet, mit `--draw` bleibt die Lage der Haltestellen und nur die Linien werden neu gezeichnet. Ein voller Lauf dauert rund zehn Minuten, weil mehrere Varianten gerechnet werden und die beste gewinnt. Zwischenergebnisse liegen in `tmp/land/<land>/`.
+Mit `--rail`, `--trams` oder `--buses` wird nur diese Karte neu gerechnet, mit `--draw` bleibt die Lage der Haltestellen und nur die Linien werden neu gezeichnet. Ein voller Lauf dauert rund zehn Minuten, weil mehrere Varianten gerechnet werden und die beste gewinnt. Zwischenergebnisse liegen in `tmp/land/<land>/`.
 
 Benötigt werden Python mit numpy, scipy und shapely, g++ und im Projektordner die Fahrplandaten der [Mobilitätsverbünde](https://data.mobilitaetsverbuende.at/): der Datensatz des Verbunds und jener der Eisenbahnen (`*_gtfs_evu_*.zip`). Grenze und Gewässer kommen von OpenStreetMap und werden beim ersten Lauf geladen.
 
@@ -17,6 +17,11 @@ Benötigt werden Python mit numpy, scipy und shapely, g++ und im Projektordner d
 - Eine Bushaltestelle am Bahnhof und der Bahnhof sind eine Station.
 - Stadtbusse sind heller als Regionalbusse; welche Betreiber dazu zählen, steht in der Konfiguration.
 - Namen werden ausgeschrieben.
+- Bims, Bergbahnen und Schiffe liegen neben Bahn und Bus. Skilifte fehlen.
+
+## Ergänzungen zum Fahrplan
+
+`scripts/land/special/<land>.json` enthält Bergbahnen und Schiffe mit Stationen und Quelle. Buslinien, die kein Verbund veröffentlicht, stehen in einer eigenen Datei und werden mit `osm_lines` eingebunden, bisher der Walserbus im Kleinwalsertal (OpenStreetMap). Liegt ein Halt jenseits der Grenze, geht die Linie dort gepunktet weiter.
 
 ## Ein weiteres Bundesland
 

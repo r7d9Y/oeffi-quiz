@@ -1,0 +1,189 @@
+[
+ {
+  "name": "Pfänderbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Bregenz Pfänderbahn",
+    47.5049,
+    9.7531
+   ],
+   [
+    "Pfänder Bergstation",
+    47.506,
+    9.7791
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Karrenseilbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Dornbirn Karrenseilbahn",
+    47.4005,
+    9.7536
+   ],
+   [
+    "Karren Bergstation",
+    47.3881,
+    9.751
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Seilbahn Bezau",
+  "kind": "cable",
+  "stops": [
+   [
+    "Bezau Seilbahn",
+    47.3855,
+    9.9206
+   ],
+   [
+    "Bezau Seilbahn Bergstation",
+    47.3992,
+    9.9372
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Lünerseebahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Brand Lünerseebahn",
+    47.0667,
+    9.7552
+   ],
+   [
+    "Lünersee Bergstation",
+    47.0596,
+    9.7543
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Muttersbergbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Bludenz Oberdaneu/Seilbahn Muttersberg",
+    47.1673,
+    9.8212
+   ],
+   [
+    "Muttersberg Bergstation",
+    47.1809,
+    9.825
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Kristbergbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Silbertal Kristbergbahn",
+    47.0945,
+    9.9806
+   ],
+   [
+    "Kristberg Bergstation",
+    47.107,
+    9.9869
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Seilbahn Sonntag-Stein",
+  "kind": "cable",
+  "stops": [
+   [
+    "Sonntag Seilbahn Stein",
+    47.2396,
+    9.9054
+   ],
+   [
+    "Stein Bergstation",
+    47.2311,
+    9.9217
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Seilbahn Schnifisberg",
+  "kind": "cable",
+  "stops": [
+   [
+    "Schnifis Seilbahn",
+    47.2149,
+    9.732
+   ],
+   [
+    "Schnifisberg Bergstation",
+    47.2288,
+    9.738
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Bergbahn Lech–Oberlech",
+  "kind": "cable",
+  "stops": [
+   [
+    "Lech Dorfhus",
+    47.2113,
+    10.1428
+   ],
+   [
+    "Oberlech Bergstation",
+    47.2171,
+    10.1361
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Schiff Konstanz–Bregenz",
+  "kind": "ship",
+  "stops": [
+   [
+    "Bregenz Hafen",
+    47.5066,
+    9.7476
+   ],
+   [
+    "Lindau",
+    47.5437,
+    9.6822
+   ]
+  ],
+  "source": "Schiffsfahrplan Bodensee 2026 der Vereinigten Schifffahrtsunternehmen"
+ },
+ {
+  "name": "Schiff Romanshorn–Bregenz",
+  "kind": "ship",
+  "stops": [
+   [
+    "Bregenz Hafen",
+    47.5066,
+    9.7476
+   ],
+   [
+    "Rorschach",
+    47.4789,
+    9.4936
+   ]
+  ],
+  "source": "Schiffsfahrplan Bodensee 2026 der Vereinigten Schifffahrtsunternehmen"
+ }
+]

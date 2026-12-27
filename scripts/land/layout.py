@@ -146,7 +146,7 @@ def arrange(places, roads, rails, water, work, tag, size, sweeps=40, moves=300, 
             close = len(cKDTree(Q[:N0]).query_pairs(20 if not roads else 12)); corners = sum(1 - (v[i] * (1 if allE[i][1] == w else -1)) @ (v[j] * (-1 if allE[j][1] == w else 1)) / (m[i] * m[j]) for w, i, j, _ in turns if i >= nb)
             segs = [LineString([Q[a], Q[b]]) for a, b in allE]; i, j = STRtree(segs).query(segs, predicate="crosses"); extra = len({(int(a), int(b)) for a, b in zip(i, j) if a < b} - set(crossing))
             return round(float(off * 4 + bent * 2 + wrong * 20 + close * 5 + corners * 3 + extra * 3 + (m[own] > 130).sum()), 2), wrong, int(bent), round(float(corners), 1), extra, out
-        jobs = [(8, seed) for seed in (1, 2, 3)] if roads else [(hot, seed) for hot in (1, 2, 3.5, 6) for seed in range(1, 6)] # several tries, the best one wins
+        jobs = [(8, seed) for seed in range(1, 1 + int(os.environ.get("LAND_TRIES", 3)))] if roads else [(hot, seed) for hot in (1, 2, 3.5, 6) for seed in range(1, 6)] # several tries, the best one wins
         with ThreadPool(3 if roads else 6) as pool: tries = pool.map(attempt, jobs, chunksize=1)
         print(tag, "beste", sorted(tries)[:3], flush=True); os.replace(min(tries)[-1], path + ".out")
         for t in tries:

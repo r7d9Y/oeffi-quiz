@@ -9,10 +9,10 @@ const folder = new URL('../src/data/lands/',import.meta.url);
 const lines = path => path.split('M').slice(1).map(p=>p.split('L').map(q=>q.trim().split(/[ ,]+/).map(Number)));
 const toLine = ([x,y],[a,b],[c,d]) => {const u=c-a,v=d-b,t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));return Math.hypot(x-a-t*u,y-b-t*v);};
 const expected = { vorarlberg: { stations: 40, stops: 1700, exits: 4,
-  names: ['Bregenz','Bregenz Hafen','Langen am Arlberg','Schruns','Dornbirn Treffpunkt an der Ach','Lech Schlosskopf','Damüls Kirchdorf'], gone: /^(Vaduz|Schaan|Ruggell|Buchs|Lindau|St\. Margrethen)/ } };
+  names: ['Bregenz','Bregenz Hafen','Langen am Arlberg','Schruns','Dornbirn Treffpunkt an der Ach','Lech Schlosskopf','Pfänder Bergstation','Riezlern Walserschanz','Mittelberg Höfle','Damüls Kirchdorf'], gone: /^(Vaduz|Schaan|Ruggell|Buchs|Lindau|St\. Margrethen)/ } };
 for (const file of readdirSync(folder).filter(n=>n.endsWith('.json'))) {
   const id = file.replace('.json',''), land = JSON.parse(readFileSync(new URL(file,folder))), want = expected[id];
-  for (const pool of ['rapid','buses']) {
+  for (const pool of ['rapid','trams','buses'].filter(p=>land[p])) {
     const pack = land[pool], network = validateNetwork(landNetwork(land,id,pool)), chosen = selectRapidNetwork(network,{regionId:id,includeBuses:pool==='buses',includeTrams:true});
     const view = mapView(network,chosen,id), at = view.map.positions, all = network.stops, label = `${land.name} ${pool}`;
     const cells = new Map(), key = (x,y) => Math.floor(x/60)+','+Math.floor(y/60);
@@ -22,7 +22,7 @@ for (const file of readdirSync(folder).filter(n=>n.endsWith('.json'))) {
       assert.equal(chosen.stops.length,all.length);
       const names=all.map(s=>s.name), served=new Set(network.routes.flatMap(r=>r.stopIds));
       assert.deepEqual(names.filter((n,i)=>names.indexOf(n)!==i),[]);
-      assert.equal(pack.stations.length,want.stations);
+      assert.equal(new Set(pack.trains.filter(t=>/^(S|REX|CJX|R|IC)$/.test(t[1])).flatMap(t=>t[2])).size,want.stations);
       if (pool==='buses') {assert.ok(pack.stops.length>=want.stops-want.stations); for (const n of want.names) assert.ok(names.includes(n),n);}
       assert.deepEqual(names.filter(n=>want.gone.test(n)),[]);
       assert.deepEqual(names.filter(n=>/str\.|\bAbzw?\.|\bBhf\.|\bHbf\b|\bStr\.|\ba\. ?A\.|\bi\. ?M\.|\bGh\b|\b[A-Z]\.-/.test(n)),[]);
@@ -55,7 +55,7 @@ for (const file of readdirSync(folder).filter(n=>n.endsWith('.json'))) {
       }
       assert.deepEqual(holes,[]);
       const onward=view.segments.filter(s=>s.continuation);
-      assert.equal(onward.length,pack.exits.length); assert.equal(pack.exits.filter(e=>!e.bus).length,want.exits);
+      assert.equal(onward.length,pack.exits.length); assert.equal(pack.exits.filter(e=>!e.bus&&!'FW'.includes(e.kind)).length,want.exits);
       assert.ok(onward.every(s=>s.dash&&s.routeIds.length));
     });
     test(`${label}: a click hits the stop under it`,()=>{
