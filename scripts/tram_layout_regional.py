@@ -6,10 +6,17 @@ street run side by side and share an elongated stop symbol.
 """
 import collections,itertools,math,re
 from tram_warp import spline,nearest
-from vor_layout import cut,length,rounded,shift,unit
+from vor_layout import cut,length,project,rounded,shift,unit
 LANE=2.9;WIDTH=2.3;COLOR='#d8323c';STOP=2.6;GAP=8.5
 # Line D runs west of the Franz-Josefs-Bahn instead of on its tracks.
-VIA={('Nußdorf','Spittelau'):[(1601,785.5),(1601,839.1)]}
+# Line 31 crosses the whole Danube before it turns towards Floridsdorf; the 27
+# stays north of the 26 after Prinzgasse.
+VIA={('Nußdorf','Spittelau'):[(1601,785.5),(1601,839.1)],('Friedrich-Engels-Platz','Floridsdorf'):[(1798,752.6),(1818.6,752.6)],
+     ('Prinzgasse','Aspern Nord'):[(2326,925),(2354,953)],('Prinzgasse','Hausfeldstraße'):[(2271.6,934.6),(2312,934.6),(2320,942.6)]}
+# Stops kept on their own bank of the Danube and Donaukanal or side of the railway.
+AT={'Obere Augartenstraße':(1742.3,940.5),'Obere Donaustraße':(1742.3,956),'Karmeliterplatz':(1803.9,1002.5),'Gredlerstraße':(1803.9,1011.8),'Marienbrücke':(1803.9,1021),
+    'Floridsdorfer Brücke':(1773.3,777.3),'Hubertusdamm':(1795.3,755.3),'Matthäus-Jiszda-Straße':(1804.8,752.6),
+    'Prinzgasse':(2262,925),'Schukowitzgasse':(2329.5,928.5),'Aspern Nord, Mayrederbrücke':(2338.5,937.5),'Zanggasse':(2291,934.6),'Am Heidjöchl':(2310,934.6)}
 def parse(path):
     v=list(map(float,re.findall(r'-?\d+(?:\.\d+)?',path)));return list(zip(v[::2],v[1::2]))
 key=lambda a,b:(a,b) if a<b else (b,a)
@@ -26,7 +33,7 @@ def corridors(m,routes,xy):
                 n=nearest(xy[k],p,q);d=math.dist(n,xy[k])
                 if d<best[0]:best=(d,run+math.dist(p,n))
                 run+=math.dist(p,q)
-            if best[0]<3 and 4<best[1]<run-4:on.append((best[1],k))
+            if best[0]<3 and 5.2<best[1]<run-5.2:on.append((best[1],k))
         seq=[a]+[k for _,k in sorted(on)]+[c]
         for x,y in zip(seq,seq[1:]):edges[key(x,y)]|=set(only)
     return edges
@@ -94,12 +101,14 @@ class Field:
             q=k[:2];self.cache[k]=min((math.dist(q,nearest(q,*l)) for l in (self.lines[i] for i in self.cells.get((q[0]//12,q[1]//12),())) if (d:=math.dist(*l))>.05 and abs(u[0]*(l[1][1]-l[0][1])-u[1]*(l[1][0]-l[0][0]))/d<.35),default=12)
         return self.cache[k]
     def symbol(self,p):
-        return min((math.dist(p,nearest(p,a,b))-r for a,b,r in self.symbols if abs(p[0]-a[0])<60 and abs(p[1]-a[1])<60),default=50)
+        k=('s',p[0]//60,p[1]//60)
+        if k not in self.cache:self.cache[k]=[(a,b,r) for a,b,r in self.symbols if abs(k[1]*60+30-a[0])<=90 and abs(k[2]*60+30-a[1])<=90]
+        return min((math.dist(p,nearest(p,a,b))-r for a,b,r in self.cache[k] if abs(p[0]-a[0])<60 and abs(p[1]-a[1])<60),default=50)
 def layout(m,positions,routes,byid,rail,places):
     old={k:(p['x'],p['y']) for k,p in m['positions'].items()};fixed={k:(p['x'],p['y']) for k,p in positions.items()}
     f=spline([(old[s],p) for s,p in fixed.items() if s in old and 'at-vienna' in byid[s]['regionIds']],2e-4)
     edges=corridors(m,routes,old);knots,chains=split(edges,fixed)
-    goal={s:fixed.get(s) or f(old[s]) for c,_ in chains for s in c};pos={s:goal[s] for s in knots}
+    goal={s:fixed.get(s) or f(old[s]) for c,_ in chains for s in c};pos={s:goal[s] if s in fixed else AT.get(byid[s]['name'],goal[s]) for s in knots}
     symbols=[((x-dx,y-dy),(x+dx,y+dy),r) for x,y,(dx,dy),r in places.values()];field=Field(rail,symbols)
     paths={};taken=collections.defaultdict(set);cell=lambda p:(int(p[0]//10),int(p[1]//10))
     def marks(i,ps):
@@ -139,6 +148,7 @@ def layout(m,positions,routes,byid,rail,places):
             if t=='t' and end>7:
                 d=field.track(p)
                 if d<4+half*.6:total+=(4+half*.6-d)*.4
+            if total>limit:return total
             x,y=cell(p)
             for k in ((x+u,y+v) for u in(-1,0,1) for v in(-1,0,1)):
                 for j,o,q in taken.get(k,()):
@@ -156,14 +166,18 @@ def layout(m,positions,routes,byid,rail,places):
         ends=(byid[c[0]]['name'],byid[c[-1]]['name'])
         for e,step in ((ends,1),(ends[::-1],-1)):
             if e in VIA:return 0,0,[at(c[0]),*VIA[e][::step],at(c[-1])]
-        return min(((cost(i,p),k,p) for k,p in enumerate(shapes(at(c[0]),at(c[-1])))),default=(1e9,0,None))
+        top=(1e9,0,None)
+        for k,p in enumerate(shapes(at(c[0]),at(c[-1]))):
+            t=cost(i,p,top[0])
+            if t<top[0]:top=(t,k,p)
+        return top
     touching=collections.defaultdict(list)
     for i,(c,_) in enumerate(chains):
         for s in {c[0],c[-1]}:touching[s].append(i)
     def loop(i):return chains[i][0][0]==chains[i][0][-1]
     for i in range(len(chains)):
         if not loop(i):put(i,best(i,pos.get)[2])
-    free=sorted(s for s in knots if s not in fixed)
+    free=sorted(s for s in knots if s not in fixed and byid[s]['name'] not in AT)
     def knot(s,p):
         t=math.dist(p,goal[s])**2/110;d=field.track(p);e=field.symbol(p)
         if d<7:t+=(7-d)**2*.6
@@ -211,7 +225,7 @@ def order(rid):
     n=rid.rsplit(':',1)[1];return (int(n),'') if n.isdigit() else (999,n)
 def build(m,positions,routes,byid,rail,places):
     chains,pos,paths,fixed,besides,field=layout(m,positions,routes,byid,rail,places)
-    out=[];spots={};symbol={};ends=collections.defaultdict(list);lanes=[]
+    out=[];spots={};symbol={};ends=collections.defaultdict(list);lanes=[];share={}
     for i,(c,rs) in enumerate(chains):
         if i not in paths:
             # A terminal loop back to the same knot: a small diamond next to it.
@@ -227,9 +241,9 @@ def build(m,positions,routes,byid,rail,places):
         for k,r in enumerate(rs):
             off=((k-(len(rs)-1)/2)*LANE)*sign+((4.8+(len(rs)-1)*LANE/2)*side if i in besides else 0);poly=rounded(shift(ps,off),5+abs(off) ,off) if len(ps)>1 else ps
             lanes.append((i,r,poly));ends[c[0],r].append(poly[0]);ends[c[-1],r].append(poly[-1])
-        B=length(base)
+        B=length(base);share[i]=[project(AT[s],base)[1]/B if (s:=byid[x]['name']) in AT else k/n for k,x in enumerate(c)]
         for k,s in enumerate(c):
-            piece=cut(base,max(0,B*k/n-1),min(B,B*k/n+1));p=cut(base,max(0,B*k/n-.01),min(B,B*k/n+.01))[0]
+            t=B*share[i][k];piece=cut(base,max(0,t-1),min(B,t+1));p=cut(base,max(0,t-.01),min(B,t+.01))[0]
             u=unit(piece[0],piece[-1]);h=(len(rs)-1)*LANE/2
             if s not in fixed:
                 if 0<k<n:spots[s]=p
@@ -239,7 +253,7 @@ def build(m,positions,routes,byid,rail,places):
         c=chains[i][0];n=len(c)-1;L=length(poly)
         mean=lambda s:tuple(sum(v)/len(ends[s,r]) for v in zip(*ends[s,r]))
         for k in range(n):
-            pts=cut(poly,L*k/n,L*(k+1)/n)
+            pts=cut(poly,L*share[i][k],L*share[i][k+1])
             if k==0:pts=[mean(c[0])]+pts
             if k==n-1:pts=pts+[mean(c[-1])]
             pts=[p for j,p in enumerate(pts) if j==0 or math.dist(p,pts[j-1])>.05]

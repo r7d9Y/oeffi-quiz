@@ -44,22 +44,25 @@ const POOLS = {
   trams: "Schnellverbindungen + Bims",
   buses: "Schnellverbindungen + Bims + Busse",
 };
+// City buses only exist on the Vienna map: choosing them switches to it.
 const draftPools = computed(() =>
-  Object.entries(POOLS).filter(([id]) => id !== "buses" || draftRegion.value),
+  Object.entries(POOLS).map(([id, name]) =>
+    [id, id === "buses" && !draftRegion.value ? `${name} (nur Wien)` : name]),
 );
 watch(draftRegion, (region) => {
   if (!region && draftPool.value === "buses") draftPool.value = "trams";
 });
+watch(draftPool, (id) => {
+  if (id === "buses" && !draftRegion.value) draftRegion.value = "at-vienna";
+});
 const poolDescription = computed(() => {
   const rail = draftRegion.value
-    ? "U-Bahn und S-Bahn"
+    ? "U-Bahn, S-Bahn und Badner Bahn in Wien"
     : "U-Bahn, S-Bahn, Regionalzüge und Badner Bahn";
   if (draftPool.value === "rapid") return `${rail}.`;
   if (draftPool.value === "buses")
-    return `${rail}, dazu alle Straßenbahnen, die Badner Bahn und alle Stadtbuslinien (A und B). Sehr groß: rund 1.700 Stationen.`;
-  return draftRegion.value
-    ? `${rail}, dazu alle Straßenbahnen und die Badner Bahn in Wien.`
-    : `${rail}, dazu alle Wiener Straßenbahnen.`;
+    return `${rail}, dazu alle Straßenbahnen und alle Stadtbuslinien (A und B). Sehr groß: rund 1.700 Stationen.`;
+  return `${rail}, dazu alle Wiener Straßenbahnen.`;
 });
 const dark = ref(
   saved.settings.theme

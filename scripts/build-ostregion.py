@@ -142,6 +142,8 @@ for r in rail:r['color']=vor_layout.COLORS[vor_layout.kind(r['name'])]
 # Draw the plan and trace every line along it.
 places,lanes,graph,problems=vor_layout.build()
 assert not problems,'\n'.join(problems)
+# Along their own line onto the Donauinsel and the bank of the Neue Donau.
+for n,d in (('Donauinsel',2.3),('Neue Donau',3)):x,y,*rest=places[n];places[n]=(x+d,y-d,*rest)
 name_of={s['id']:s['name'] for s in stops};rail_ids={x for r in rail for x in r['stopIds']}
 id_of={name_of[x]:x for x in rail_ids};assert len(id_of)==len(rail_ids)
 missing=sorted(set(id_of)-set(places)),sorted(n for n in set(places)-set(id_of) if n[0]!='*')
@@ -176,11 +178,14 @@ for r in trams:r['color']=tram_layout.COLOR
 tram_positions,tram_segments,tram_symbols=tram_layout.build(t['map']['combinedMap'],positions,trams,byid,segments,places)
 for sid,(dx,dy) in tram_symbols.items():shapes[sid]=capsule(tram_positions[sid]['x'],tram_positions[sid]['y'],dx,dy,tram_layout.STOP)
 positions={**tram_positions,**positions};segments+=tram_segments
+# The VOR plan has no trams, so its Donaukanal runs through their stops. This one
+# keeps to the U4 and leaves every tram stop on the bank where it really is.
+CANAL=[(1676.4,712),(1676.4,908.4),(1845,1077),(1909,1077),(1955,1123),(1955,1155),(2123,1323),(2288,1323)]
 # Remove unused source feed records; every quiz stop is served and has a marker.
 served={s for r in routes for s in r['stopIds']};stops=[s for s in stops if s['id'] in served]
 positions={s['id']:positions[s['id']] for s in stops}
 xs,ys=zip(*[(positions[x]['x'],positions[x]['y']) for x in rail_ids])
-city={'source':manual['source'],'viewBox':[round(v,1) for v in (min(xs)-60,min(ys)-60,max(xs)-min(xs)+120,max(ys)-min(ys)+120)],'regional':True,'positions':positions,'stationShapes':shapes,'segments':segments,'backgroundAreas':load('scripts/reference/ostregion/plan-water.json')}
+city={'source':manual['source'],'viewBox':[round(v,1) for v in (min(xs)-60,min(ys)-60,max(xs)-min(xs)+120,max(ys)-min(ys)+120)],'regional':True,'positions':positions,'stationShapes':shapes,'segments':segments,'backgroundAreas':load('scripts/reference/ostregion/plan-water.json'),'backgroundPaths':[{'id':'donaukanal','path':line(vor_layout.rounded(CANAL,26)),'width':13}]}
 city['routePaths']={r['id']:' '.join(s['path'] for s in segments if r['id'] in s['routeIds']) for r in routes}
 network={**b,'name':'Wien und Umland','description':'Wien, Niederösterreich und Burgenland','source':manual['source'],'stops':stops,'routes':routes,'map':city}
 (ROOT/'src/data/networks/ostregion.json').write_text(json.dumps(network,ensure_ascii=False,separators=(',',':'))+'\n')

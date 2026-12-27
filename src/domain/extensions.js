@@ -1,5 +1,8 @@
-/** Extend a pack without changing the rapid-transit source or station identity. */
-export function extendNetwork(base, extension) {
+/**
+ * Extend a pack without changing the rapid-transit source or station identity.
+ * `localRail` draws the Badner Bahn on the rapid-transit map and counts it as rail.
+ */
+export function extendNetwork(base, extension, localRail) {
   const seen = new Set(base.stops.map((stop) => stop.id));
   for (const stop of extension.stops) {
     if (seen.has(stop.id)) throw new Error(`Duplicate extension stop: ${stop.id}`);
@@ -10,12 +13,15 @@ export function extendNetwork(base, extension) {
     regions: base.regions.map((r) => r.id === 'at-surroundings' ? { ...r, name: 'Umland' } : r),
     extensionSource: extension.source,
     stops: [...base.stops, ...extension.stops],
-    routes: [...base.routes, ...extension.routes],
+    routes: [...base.routes, ...extension.routes.map((route) =>
+      route.id === localRail?.routeId ? { ...route, mode: 'rail' } : route)],
     map: {
       ...base.map,
-      positions: { ...base.map.positions, ...extension.map.positions },
-      segments: [...base.map.segments, ...extension.map.segments],
-      routePaths: { ...base.map.routePaths, ...extension.map.routePaths },
+      positions: { ...base.map.positions, ...extension.map.positions, ...localRail?.positions },
+      stationShapes: { ...base.map.stationShapes, ...localRail?.stationShapes },
+      segments: [...base.map.segments, ...extension.map.segments, ...(localRail?.segments ?? [])],
+      routePaths: { ...base.map.routePaths, ...extension.map.routePaths,
+        ...(localRail && { [localRail.routeId]: localRail.segments[0].path }) },
       tramViewBox: extension.map.tramViewBox,
       combinedMap: extension.map.combinedMap,
     },

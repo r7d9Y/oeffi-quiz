@@ -456,6 +456,13 @@ for sid, own in members.items():
         station_shapes[sid] = {'path': ' '.join(svg(list(p.exterior.simplify(.05).coords)[:-1], True) for p in polygons(merged)),
                                'width': rnd(x1-x0), 'height': rnd(y1-y0), 'x': rnd((x0+x1)/2), 'y': rnd((y0+y1)/2), 'interchange': True}
         if any(symbols[i].get('thick', 0) > 1.4 for i in own): station_shapes[sid]['major'] = True
+# The bus plan prints Donauinsel beyond the island, i.e. in the water of the tram map.
+island = next(s['id'] for s in base['stops'] if s['name'] == 'Donauinsel')
+if island in positions:
+    old, new = positions[island], city['positions'][island]; dx, dy = new['x'] - old['x'], new['y'] - old['y']
+    for part in (old, station_shapes.get(island, {'x': 0, 'y': 0})): part['x'] = rnd(part['x'] + dx); part['y'] = rnd(part['y'] + dy)
+    if island in station_shapes:
+        station_shapes[island]['path'] = re.sub(r'(-?[\d.]+) (-?[\d.]+)', lambda m: f'{rnd(float(m[1]) + dx)} {rnd(float(m[2]) + dy)}', station_shapes[island]['path'])
 for n, p in reviewed['handPlaced'].items():
     if stop_id(n) not in positions: positions[stop_id(n)] = point(p)
 new_stops, missing = [], []

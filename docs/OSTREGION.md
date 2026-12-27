@@ -23,7 +23,7 @@ npm run build
 
 Sperren und Umleitungen sind bewusst nicht abgebildet. `scripts/import-regular-service.py` wertet den Zeitraum 15.12.2025–31.1.2026 vor den im VOR-Plan genannten Sperren aus und schreibt nach `irregular-stops.json`, welche Halte eine Linie mit weniger als 10 % ihrer Züge bedient. Der Generator lässt diese Zuordnungen weg, sofern keine andere Linie dort hält. In Wien legt der Schnellverbindungsplan die Halte der S-Bahn und des REX7 fest; Ausnahmen laut VOR-Plan stehen in `planStops`.
 
-Der Generator erzeugt `src/data/networks/ostregion.json` und die Linienübersicht `ostregion-audit.json`. Er braucht wegen der Bim-Anordnung etwa sechs Minuten.
+Der Generator erzeugt `src/data/networks/ostregion.json` und die Linienübersicht `ostregion-audit.json`. Er braucht wegen der Bim-Anordnung knapp eine Minute.
 
 ## Aufbau der Karte
 
@@ -35,3 +35,7 @@ Der Generator erzeugt `src/data/networks/ostregion.json` und die Linienübersich
 - `python3 scripts/check-parallel.py` prüft, dass keine Straßenbahn unter einer parallelen U-Bahn, S-Bahn oder der Badner Bahn verschwindet.
 
 Die Regressionstests prüfen Netzvalidität, Endpunkte, Stationsreihenfolge, Spurabstände, Lage jeder Station auf ihrer Strecke und Symbolabstände.
+
+## Donaukanal und Bims
+
+Der VOR-Plan enthält keine Bims, sein Donaukanal liegt deshalb quer über ihren Haltestellen. `build-ostregion.py` zeichnet den Kanal daher als eigene Linie (`CANAL`) neben der U4. Haltestellen direkt am Ufer oder an der Bahn stehen in `AT`, Linienwege mit fester Führung in `VIA` (beides in `tram_layout_regional.py`). `scripts/check-layout.py` prüft das Ergebnis.

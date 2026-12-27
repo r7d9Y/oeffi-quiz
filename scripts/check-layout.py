@@ -77,5 +77,27 @@ check_rail_corridor('at-vienna:route:S80',[
 # The old extra diagonal formed a false triangle alongside the source corridor.
 if rail_covers([350,1165],'at-vienna:route:S80'):
     errors.append('Spurious S80 diagonal west of Speising')
+# Every map a player can open: no station in the water, and no tram drawn past a
+# stop it serves (the 25 once skipped Hardeggasse, leaving it on a dead end).
+o=json.loads((root/'src/data/networks/ostregion.json').read_text());bus=json.loads((root/'src/data/extensions/vienna-buses.json').read_text())
+def wet(point,n):
+    for a,polys in n['areas']:
+        # Same fill rules as the browser: islands are contours in the other direction.
+        hit=[1 if a.get('fillRule')=='evenodd' or sum(x*v-u*y for (x,y),(u,v) in zip(q,q[1:]+q[:1]))>0 else -1 for q in polys if inside(point,q)]
+        if (len(hit)%2 if a.get('fillRule')=='evenodd' else sum(hit)):return True
+    return any(segment_distance(point,p,q)<w/2+1.5 for w,ps in n['strokes'] for p,q in zip(ps,ps[1:]))
+def rivers(n):return {'areas':[(a,contours(a['path'])) for a in n['backgroundAreas']],'strokes':[(w['width'],ps) for w in n.get('backgroundPaths',[]) for ps in contours(w['path'])]}
+for label,rivers_,places,named in (('Wien und Umland',rivers(o['map']),o['map']['positions'],o['stops']),('Wien mit Bussen',rivers(m),{**positions,**bus['map']['positions']},[*stops.values(),*bus['stops']])):
+    called={s['id']:s['name'] for s in named}
+    errors+=[f'{label}: station in water: {called[s]}' for s,p in places.items() if wet([p['x'],p['y']],rivers_)]
+for label,n,routes in (('Wien',m,json.loads((root/'src/data/extensions/vienna-trams.json').read_text())['routes']),('Wien und Umland',o['map'],[r for r in o['routes'] if r['mode']=='tram'])):
+    called={**{s['id']:s['name'] for s in o['stops']},**{k:s['name'] for k,s in stops.items()}}
+    for r in routes:
+        linked={}
+        for s in n['segments']:
+            if r['id'] in s['routeIds'] and s.get('stopIds'):
+                for x,y in (s['stopIds'],s['stopIds'][::-1]):linked.setdefault(x,set()).add(y)
+        ends={x for p in [r]+r.get('patterns',[]) for x in (p['stopIds'][0],p['stopIds'][-1])}
+        errors+=[f'{label}: {r["name"]} ends at {called[x]}' for x,ys in linked.items() if len(ys)==1 and x not in ends and (r['name'],called[x])!=('9','Schöffelgasse')]  # loop at the terminus
 assert not errors, '\n'.join(errors)
-print(f'{len(positions)} stations on land and touching their lines; no coincident symbols or tram/rapid capsule overlaps; no tram crossing of Alte Donau; line 30 straight.')
+print(f'{len(positions)} stations on land and touching their lines; no coincident symbols or tram/rapid capsule overlaps; no tram crossing of Alte Donau; line 30 straight. {len(o["map"]["positions"])} regional and {len(bus["map"]["positions"])} bus-map stations on land; no tram dead ends.')

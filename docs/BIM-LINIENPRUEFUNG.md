@@ -44,7 +44,7 @@ Parallele Gleisspuren aus dem PDF werden für die Quizkarte zu gemeinsamen Mitte
 ## Nachprüfbare Kontrollen
 
 - `npm test`: Standardauswahl, Punkte, Regionsfilter, alle Richtungsfolgen und 18er-Endschleife.
-- `python3 scripts/check-layout.py`: alle Stationszentren auf Land, Linienkontakt jedes Markers, Abstand der Symbole, kein Bim-Symbol auf einer U-/S-Bahn-Kapsel, keine Bim-Querung der Alten Donau und gerader Verlauf der 30 ab Brünner Straße.
+- `python3 scripts/check-layout.py`: alle Stationszentren auf Land, Linienkontakt jedes Markers, Abstand der Symbole, kein Bim-Symbol auf einer U-/S-Bahn-Kapsel, keine Bim-Querung der Alten Donau und gerader Verlauf der 30 ab Brünner Straße. Zusätzlich auf der Karte „Wien und Umland“ und der Buskarte: keine Station im Wasser; auf den Bim-Karten endet keine Linie an einer Zwischenstation.
 - `docs/tram-route-audit.json`: jeder Haltestellenabschnitt mit Referenzen auf die importierten Quellkorridore.
 - `scripts/reference/vienna-full-plan.json`: überprüfbare Stationsanker, Originalgeometrie der Korridore und Gewässer; keine automatische Verdrängung ins nächste freie Kartenfeld.
 

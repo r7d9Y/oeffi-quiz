@@ -57,7 +57,9 @@ def cut(poly,lo,hi):
         run+=L
     return out
 def touches(sym,poly,margin=2):
-    x,y,(dx,dy),r=sym;n=9
+    x,y,(dx,dy),r=sym;n=9;w=abs(dx)+r+margin;h=abs(dy)+r+margin
+    # Only pieces of the track whose bounding box reaches the symbol can touch it.
+    if not any(min(a[0],b[0])<=x+w and max(a[0],b[0])>=x-w and min(a[1],b[1])<=y+h and max(a[1],b[1])>=y-h for a,b in zip(poly,poly[1:])):return False
     return min(min(project((x+dx*k*s,y+dy*k*s),poly)[0] for k in [i/n for i in range(n+1)]) for s in(1,-1))<r+margin
 def orient(sym,poly):
     # The bounding box hides whether a slanted capsule rises or falls: it always lies across the track.
