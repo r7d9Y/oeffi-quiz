@@ -1,0 +1,158 @@
+[
+ {
+  "name": "Schloßbergbahn",
+  "kind": "funicular",
+  "stops": [
+   [
+    "Graz Schloßbergbahn Talstation",
+    47.07488,
+    15.43511
+   ],
+   [
+    "Graz Schloßbergbahn Bergstation",
+    47.076,
+    15.43666
+   ]
+  ],
+  "source": "Verkehrsverbund Steiermark, GTFS 2027 (20261226-2328_gtfs_flex_verbundlinie_2027.zip), Linie SBB"
+ },
+ {
+  "name": "Schöckl-Seilbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "St. Radegund Schöckl Seilbahn Talstation",
+    47.18587,
+    15.48576
+   ],
+   [
+    "Schöckl Seilbahn Bergstation",
+    47.19873,
+    15.46769
+   ]
+  ],
+  "source": "Verkehrsverbund Steiermark, GTFS 2027 (20261226-2328_gtfs_flex_verbundlinie_2027.zip), Linie SSB"
+ },
+ {
+  "name": "Bürgeralpe-Express",
+  "kind": "cable",
+  "stops": [
+   [
+    "Mariazell Seilbahn Talstation",
+    47.7753,
+    15.3168
+   ],
+   [
+    "Bürgeralpe Seilbahn Bergstation",
+    47.78516,
+    15.32837
+   ]
+  ],
+  "source": "Verkehrsverbund Steiermark, GTFS 2027 (20261226-2328_gtfs_flex_verbundlinie_2027.zip), Linie MBE"
+ },
+ {
+  "name": "Dachstein-Gletscherbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Dachstein Seilbahn Talstation",
+    47.45101,
+    13.61789
+   ],
+   [
+    "Dachstein Hunerkogel Seilbahn Bergstation",
+    47.46755,
+    13.62619
+   ]
+  ],
+  "source": "Verkehrsverbund Steiermark, GTFS 2027 (20261226-2328_gtfs_flex_verbundlinie_2027.zip), Linie DSB (Bergstation heißt dort „Obertraun Hunerkogelseilbahn Bergstation“)"
+ },
+ {
+  "name": "Museumstramway",
+  "kind": "tram",
+  "stops": [
+   [
+    "Mariazell Promenadenweg/Grazer Bundesstraße",
+    47.77771,
+    15.31203
+   ],
+   [
+    "Mariazell Bahnhof",
+    47.78286,
+    15.30757
+   ],
+   [
+    "Mariazell Freizeitzentrum (JUFA)",
+    47.7853,
+    15.30285
+   ],
+   [
+    "Mariazell Sportplatz",
+    47.78532,
+    15.30064
+   ],
+   [
+    "Erlaufsee Herrenhaus",
+    47.79029,
+    15.2825
+   ]
+  ],
+  "source": "Verkehrsverbund Steiermark, GTFS 2027 (20261226-2328_gtfs_flex_verbundlinie_2027.zip), Linie MT"
+ },
+ {
+  "name": "Schiff Grundlsee",
+  "kind": "ship",
+  "stops": [
+   [
+    "Grundlsee Seehotel",
+    47.62336,
+    13.83094
+   ],
+   [
+    "Grundlsee Pavillon",
+    47.62568,
+    13.83721
+   ],
+   [
+    "Gößl Strandbad",
+    47.63888,
+    13.90137
+   ]
+  ],
+  "source": "Verkehrsverbund Steiermark, GTFS 2027 (20261226-2328_gtfs_flex_verbundlinie_2027.zip), Linie GRU"
+ },
+ {
+  "name": "Schiff Toplitzsee",
+  "kind": "ship",
+  "stops": [
+   [
+    "Toplitzsee Fischerhütte",
+    47.64157,
+    13.91971
+   ],
+   [
+    "Toplitzsee Zugang Kammersee",
+    47.64804,
+    13.94017
+   ]
+  ],
+  "source": "Verkehrsverbund Steiermark, GTFS 2027 (20261226-2328_gtfs_flex_verbundlinie_2027.zip), Linie TOP"
+ },
+ {
+  "name": "Schiff Altausseer See",
+  "kind": "ship",
+  "stops": [
+   [
+    "Altaussee Madlmaier",
+    47.63832,
+    13.77001
+   ],
+   [
+    "Altaussee Seewiese/Jagdhaus",
+    47.64852,
+    13.79405
+   ]
+  ],
+  "source": "Verkehrsverbund Steiermark, GTFS 2027 (20261226-2328_gtfs_flex_verbundlinie_2027.zip), Linie ALT"
+ }
+]

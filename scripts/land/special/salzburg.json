@@ -1,0 +1,226 @@
+[
+ {
+  "name": "Festungsbahn",
+  "kind": "funicular",
+  "stops": [
+   [
+    "Salzburg Festungsbahn Talstation",
+    47.79642,
+    13.04603
+   ],
+   [
+    "Salzburg Festungsbahn Bergstation",
+    47.79485,
+    13.04636
+   ]
+  ],
+  "source": "OpenStreetMap",
+  "note": "Salzburg AG, runs daily"
+ },
+ {
+  "name": "Mönchsbergaufzug",
+  "kind": "funicular",
+  "stops": [
+   [
+    "Salzburg Mönchsbergaufzug Anton-Neumayr-Platz",
+    47.80087,
+    13.03876
+   ],
+   [
+    "Salzburg Mönchsbergaufzug Museum der Moderne",
+    47.80088,
+    13.0375
+   ]
+  ],
+  "source": "OpenStreetMap",
+  "note": "a vertical lift: both stations share one place, so it needs a schematic offset or stays out; the bus stop is 'Salzburg Mönchsbergaufzug'. Name of the lower station from the square, not from OSM"
+ },
+ {
+  "name": "Untersbergbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Untersbergbahn Talstation",
+    47.72566,
+    13.04208
+   ],
+   [
+    "Untersbergbahn Bergstation",
+    47.72293,
+    13.00892
+   ]
+  ],
+  "source": "OpenStreetMap",
+  "note": "lower station next to the bus stop 'Grödig Untersbergbahn'"
+ },
+ {
+  "name": "Schafbergbahn",
+  "kind": "rack",
+  "stops": [
+   [
+    "St. Wolfgang im Salzkammergut Schafbergbahnhof",
+    47.739422,
+    13.439809
+   ],
+   [
+    "Schafbergalm",
+    47.769861,
+    13.422147
+   ],
+   [
+    "Schafbergspitze",
+    47.775129,
+    13.433995
+   ]
+  ],
+  "source": "OpenStreetMap Stationen SKGB; ab Schafbergalm nahe/über der Grenze zu Salzburg",
+  "season": "März–Jänner"
+ },
+ {
+  "name": "Wolfgangsee-Schifffahrt",
+  "kind": "ship",
+  "stops": [
+   [
+    "St. Gilgen Schiffsanlegestelle",
+    47.765703,
+    13.368463
+   ],
+   [
+    "Fürberg Schiffsanlegestelle",
+    47.767905,
+    13.387471
+   ],
+   [
+    "Ried-Falkenstein Schiffsanlegestelle",
+    47.746522,
+    13.422027
+   ],
+   [
+    "St. Wolfgang im Salzkammergut Schafbergbahn Schiffsanlegestelle",
+    47.738973,
+    13.440689
+   ],
+   [
+    "St. Wolfgang im Salzkammergut Markt Schiffsanlegestelle",
+    47.736885,
+    13.449566
+   ],
+   [
+    "Gschwendt Schiffsanlegestelle",
+    47.727286,
+    13.43825
+   ],
+   [
+    "Strobl Schiffsanlegestelle",
+    47.719881,
+    13.481463
+   ]
+  ],
+  "source": "OpenStreetMap Wege 39640499 und 41245590",
+  "season": "April–Oktober"
+ },
+ {
+  "name": "Zeller See Esplanade–Thumersbach",
+  "kind": "ship",
+  "stops": [
+   [
+    "Zell am See Esplanade",
+    47.32289,
+    12.80017
+   ],
+   [
+    "Thumersbach Kurpark",
+    47.32861,
+    12.81174
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Zeller See Südkurs",
+  "kind": "ship",
+  "stops": [
+   [
+    "Zell am See Esplanade",
+    47.32289,
+    12.80017
+   ],
+   [
+    "Thumersbach Bellevue",
+    47.32356,
+    12.81584
+   ],
+   [
+    "Thumersbach Sonnhof",
+    47.31937,
+    12.81531
+   ],
+   [
+    "Schüttdorf Seespitz",
+    47.31343,
+    12.79463
+   ],
+   [
+    "Zell am See Esplanade",
+    47.32289,
+    12.80017
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Zeller See Nordkurs",
+  "kind": "ship",
+  "stops": [
+   [
+    "Zell am See Esplanade",
+    47.32289,
+    12.80017
+   ],
+   [
+    "Zell am See Seecamp",
+    47.33854,
+    12.80896
+   ],
+   [
+    "Thumersbach Kurpark",
+    47.32861,
+    12.81174
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Taurachbahn",
+  "kind": "train",
+  "stops": [
+   [
+    "Mauterndorf",
+    47.13025,
+    13.68435
+   ],
+   [
+    "Gröbendorf",
+    47.13589,
+    13.72371
+   ],
+   [
+    "Mariapfarr",
+    47.14069,
+    13.74333
+   ],
+   [
+    "Lintsching",
+    47.14206,
+    13.77298
+   ],
+   [
+    "St. Andrä-Andlwirt",
+    47.14661,
+    13.79204
+   ]
+  ],
+  "source": "OpenStreetMap",
+  "note": "museum railway, summer weekends; same class as Museumstramway Mariazell. The track continues to Tamsweg without trains"
+ }
+]

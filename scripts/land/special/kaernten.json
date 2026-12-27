@@ -1,0 +1,340 @@
+[
+ {
+  "name": "Wörthersee Schifffahrt",
+  "kind": "ship",
+  "stops": [
+   [
+    "Klagenfurt Schiffsanlegestelle",
+    46.6222,
+    14.2525
+   ],
+   [
+    "Krumpendorf Schiffsanlegestelle",
+    46.6222,
+    14.2222
+   ],
+   [
+    "Reifnitz Schiffsanlegestelle",
+    46.6069,
+    14.1839
+   ],
+   [
+    "Maria Wörth Schiffsanlegestelle",
+    46.6185,
+    14.1641
+   ],
+   [
+    "Pörtschach Landspitz Schiffsanlegestelle",
+    46.6283,
+    14.1438
+   ],
+   [
+    "Pörtschach Werzer Schiffsanlegestelle",
+    46.6337,
+    14.1387
+   ],
+   [
+    "Dellach am Wörthersee Schiffsanlegestelle",
+    46.6238,
+    14.1195
+   ],
+   [
+    "Weißes Rössl Schiffsanlegestelle",
+    46.6199,
+    14.1029
+   ],
+   [
+    "Kraftwerk Forstsee Schiffsanlegestelle",
+    46.6227,
+    14.0744
+   ],
+   [
+    "Velden Schlosshotel Schiffsanlegestelle",
+    46.6119,
+    14.0443
+   ]
+  ],
+  "source": "woertherseeschifffahrt.at (Anlegestellen), OpenStreetMap (Lage)",
+  "note": "März bis Oktober und Advent"
+ },
+ {
+  "name": "Ossiacher See Schifffahrt",
+  "kind": "ship",
+  "stops": [
+   [
+    "Villach Landskron Schiffstation (L49)",
+    46.6507,
+    13.9004
+   ],
+   [
+    "Annenheim Kanzelbahn Talstation (B94)",
+    46.658,
+    13.9013
+   ],
+   [
+    "Sattendorf Schiffsstation",
+    46.6626,
+    13.917
+   ],
+   [
+    "Berghof Schiffsstation",
+    46.6553,
+    13.9346
+   ],
+   [
+    "Heiligen Gestade Schiffsstation",
+    46.6584,
+    13.9439
+   ],
+   [
+    "St. Urban am Ossiacher See Schiffsstation",
+    46.6735,
+    13.9604
+   ],
+   [
+    "Bodensdorf Schiffsstation",
+    46.6805,
+    13.9748
+   ],
+   [
+    "Ossiach Schiffsstation",
+    46.6768,
+    13.9807
+   ],
+   [
+    "Steindorf Schiffsstation",
+    46.6943,
+    14.0072
+   ]
+  ],
+  "source": "OpenStreetMap",
+  "note": "Mai bis Oktober"
+ },
+ {
+  "name": "Millstätter See Schifffahrt",
+  "kind": "ship",
+  "stops": [
+   [
+    "Seeboden Steiner Schiffsanlegestelle",
+    46.8128,
+    13.5112
+   ],
+   [
+    "Seeboden Pichler Schiffsanlegestelle",
+    46.8147,
+    13.5232
+   ],
+   [
+    "Millstatt Schiffsanlegestelle",
+    46.8018,
+    13.5697
+   ],
+   [
+    "Großegg Schuster Schiffsanlegestelle",
+    46.7941,
+    13.568
+   ],
+   [
+    "Pesenthein",
+    46.7946,
+    13.597
+   ],
+   [
+    "Laggerhof Schiffsanlegestelle",
+    46.7787,
+    13.5926
+   ],
+   [
+    "Dellach am Millstätter See Schiffsanlegestelle",
+    46.7896,
+    13.6106
+   ],
+   [
+    "Döbriach Glanz Schiffsanlegestelle",
+    46.7677,
+    13.6447
+   ]
+  ],
+  "source": "OpenStreetMap",
+  "note": "Mai bis Oktober"
+ },
+ {
+  "name": "Weißensee Schifffahrt",
+  "kind": "ship",
+  "stops": [
+   [
+    "Gatschach Schiffsanlegestelle",
+    46.7183,
+    13.2794
+   ],
+   [
+    "Techendorf Schiffsanlegestelle",
+    46.7155,
+    13.2946
+   ],
+   [
+    "Neusach Schiffsanlegestelle",
+    46.7154,
+    13.3112
+   ],
+   [
+    "Naggl Schiffsanlegestelle",
+    46.7098,
+    13.3221
+   ],
+   [
+    "Ronacherfels Schiffsanlegestelle",
+    46.7096,
+    13.3442
+   ],
+   [
+    "Paterzipf Schiffsanlegestelle",
+    46.7026,
+    13.3437
+   ],
+   [
+    "Kleine Steinwand Schiffsanlegestelle",
+    46.7043,
+    13.3737
+   ],
+   [
+    "Ortsee-Dolomitenblick Schiffsanlegestelle",
+    46.6992,
+    13.4104
+   ]
+  ],
+  "source": "OpenStreetMap, weissenseeschifffahrt.at",
+  "note": "Mai bis Oktober"
+ },
+ {
+  "name": "Kanzelbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Annenheim Kanzelbahn Talstation (B94)",
+    46.6595,
+    13.9016
+   ],
+   [
+    "Kanzelhöhe Bergstation",
+    46.6814,
+    13.8997
+   ],
+   [
+    "Gerlitzen Bergstation",
+    46.6954,
+    13.9137
+   ]
+  ],
+  "source": "OpenStreetMap, bahndampf.de (Betrieb)"
+ },
+ {
+  "name": "Goldeckbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Baldramsdorf Schwaig Goldeckbahn Talstation",
+    46.7922,
+    13.4702
+   ],
+   [
+    "Goldeck Bergstation",
+    46.7699,
+    13.4548
+   ]
+  ],
+  "source": "OpenStreetMap, bahndampf.de (Betrieb)"
+ },
+ {
+  "name": "Ankogelbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Seebachtal Ankogelbahn Station",
+    47.0138,
+    13.1863
+   ],
+   [
+    "Ankogelbahn Mittelstation",
+    47.0278,
+    13.194
+   ],
+   [
+    "Ankogelbahn Bergstation",
+    47.0425,
+    13.2154
+   ]
+  ],
+  "source": "OpenStreetMap, bahndampf.de (Betrieb)"
+ },
+ {
+  "name": "Petzen Kabinenbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Petzen Talstation",
+    46.5404,
+    14.774
+   ],
+   [
+    "Petzen Bergstation",
+    46.5181,
+    14.7716
+   ]
+  ],
+  "source": "OpenStreetMap"
+ },
+ {
+  "name": "Kreuzeckbahn",
+  "kind": "funicular",
+  "stops": [
+   [
+    "Kreuzeckbahn Talstation",
+    46.8705,
+    13.3097
+   ],
+   [
+    "Roßwiese Bergstation",
+    46.8608,
+    13.3028
+   ]
+  ],
+  "source": "OpenStreetMap, bahndampf.de (Betrieb)",
+  "note": "Juni bis September"
+ },
+ {
+  "name": "Mölltaler Gletscher Express",
+  "kind": "funicular",
+  "stops": [
+   [
+    "Innerfragant Mölltaler Gletscherbahn",
+    46.9811,
+    13.0509
+   ],
+   [
+    "Gletscher Express Bergstation",
+    47.016,
+    13.0157
+   ]
+  ],
+  "source": "OpenStreetMap, moelltaler-gletscher.at"
+ },
+ {
+  "name": "Gurktalbahn",
+  "kind": "train",
+  "stops": [
+   [
+    "Treibach-Althofen",
+    46.8687,
+    14.4652
+   ],
+   [
+    "Pöckstein-Zwischenwässern",
+    46.8899,
+    14.4395
+   ]
+  ],
+  "source": "meinbezirk.at, bahndampf.de (Betriebstage 2026)",
+  "note": "Museumsbahn, nur sonntags von Juli bis Anfang September"
+ }
+]

@@ -48,9 +48,65 @@ def octilinear(points):
             if p != out[-1]: out.append((float(p[0]), float(p[1])))
     return out
 
+def fitted(way, stops, step=12, wide=84):
+    """river at 45 degrees that stays close to its way, passes between the stops and has few bends (shortest path on a grid)"""
+    line = LineString(way); tree = cKDTree(stops); near = {}; D = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]; bend = (0, 60, 260)
+    def cell(c): # cost per length, how far along the river
+        if c not in near:
+            p = Point(c[0] * step, c[1] * step); d = line.distance(p); s = tree.query((p.x, p.y))[0]
+            near[c] = ((d / 22) ** 2 + 5 * max(0, 1 - s / 26) + .15, line.project(p)) if d <= wide else None
+        return near[c]
+    at = lambda p: (round(p[0] / step), round(p[1] / step)); a, b = at(way[0]), at(way[-1]); todo = [(0, a, -1)]; cost = {(a, -1): 0}; back = {}
+    while todo:
+        c, p, d = heapq.heappop(todo)
+        if c > cost[p, d]: continue
+        if p == b: break
+        for k, (dx, dy) in enumerate(D):
+            turn = 0 if d < 0 else min((k - d) % 8, (d - k) % 8); q = (p[0] + dx, p[1] + dy)
+            if turn > 2 or not cell(q) or abs(cell(q)[1] - cell(p)[1]) > 70: continue
+            n = c + bend[turn] + (cell(p)[0] + cell(q)[0]) / 2 * step * math.hypot(dx, dy)
+            if n < cost.get((q, k), 1e18): cost[q, k] = n; back[q, k] = (p, d); heapq.heappush(todo, (n, q, k))
+    else: return None
+    out = [(p, d)]
+    while out[-1] in back: out.append(back[out[-1]])
+    out = [(float(x * step), float(y * step)) for (x, y), _ in out[::-1]]
+    return [out[0], *[q for p, q, r in zip(out, out[1:], out[2:]) if (q[0] - p[0], q[1] - p[1]) != (r[0] - q[0], r[1] - q[1])], out[-1]]
+
 def sample(line, step): n = max(2, round(line.length / step) + 1); return [line.interpolate(t, normalized=True).coords[0] for t in np.linspace(0, 1, n)]
 
-def arrange(places, roads, rails, water, work, tag, size, sweeps=40, moves=300, repair=32, reuse=False):
+def settle(P, G, N0, F, R, edges, lines):
+    """Lines without a connection to the rest have drifted: they go back next to the stops they are close to in reality."""
+    group = list(range(F))
+    def root(i):
+        while group[i] != i: group[i] = group[group[i]]; i = group[i]
+        return i
+    for a, b in edges: group[root(a)] = root(b)
+    parts = collections.defaultdict(list)
+    for i in range(F): parts[root(i)].append(i)
+    parts = sorted(parts.values(), key=len, reverse=True); fixed = list(parts[0]); steps = sorted(((x, y) for x in range(-90, 91) for y in range(-90, 91)), key=lambda s: math.hypot(*s))
+    for part in parts[1:]:
+        stops = [i for i in part if i < N0]; base = [i for i in fixed if i < N0]; tree = cKDTree(G[base]); move, total = np.zeros(2), 0
+        for i in stops:
+            for d, j in zip(*tree.query(G[i], 4)):
+                j = base[j]; d = max(d, 1); move += (P[j] + (G[i] - G[j]) / d * SPACE * 1.15 * np.clip(d / 600, .8, 30) ** .4 - P[i]) / d; total += 1 / d
+        move /= total; others = set(part); known = STRtree([Point(P[i]) for i in base])
+        ways = [LineString([P[a], P[b]]) for a, b in edges if a not in others]; net = STRtree([*ways, *map(LineString, lines.values())]); own = [(a, b) for a, b in edges if a in others]
+        wide = [*[4] * len(ways), *[20 if k == "river" else 6 for k in lines]]; pools = [Polygon(l).buffer(0) for k, l in lines.items() if k == "lake"]
+        if np.hypot(*move) > 60:
+            for x, y in steps:
+                at = np.round((P[stops[0]] + move) / GRID) * GRID + np.array([x, y]) * GRID - P[stops[0]]; spots = [Point(P[i] + at) for i in stops]
+                if len(known.query(spots, predicate="dwithin", distance=26)[0]) or any(net.geometries[k].distance(p) < R[i] + wide[k] + 4 for i, p in zip(stops, spots) for k in net.query(p.buffer(40))) or any(l.contains(p) for l in pools for p in spots): continue
+                new = [LineString([P[a] + at, P[b] + at]) for a, b in own]
+                if new and (len(net.query(new, predicate="intersects")[0]) or len(known.query(new, predicate="dwithin", distance=12)[0])): continue
+                P[part] += at; break
+        fixed += part
+    return P
+
+def spiky(line):
+    d = np.diff(np.array(line), axis=0); d = d[np.hypot(*d.T) > 1e-6]
+    return bool(((d[1:] * d[:-1]).sum(1) < -1e-6).any())
+
+def arrange(places, roads, rails, water, work, tag, size, sweeps=40, moves=300, repair=32, reuse=False, smooth=55, fit=False):
     """places: geographic points; roads, rails: index pairs; returns stop positions, rail bends and water on the map"""
     G = [tuple(p) for p in places]; N0 = len(G); chains = {}
     step = 1500 if roads else 4000 # as far apart as the stops, so that the water keeps its shape next to them
@@ -79,7 +135,16 @@ def arrange(places, roads, rails, water, work, tag, size, sweeps=40, moves=300, 
     for k, c in chains.items():
         P = [tuple(X[i]) for i in c]
         if k == "lake": P.append(P[0])
-        lines[k] = octilinear(np.array(LineString(P).simplify(55).coords))
+        P = np.array(LineString(P).simplify(smooth).coords)
+        while k == "river" and len(P) > 3: # where the towns next to it are pulled apart the river can fold back on itself
+            v = P[1:] - P[:-1]; v /= np.maximum(np.hypot(*v.T), 1e-6)[:, None]; turn = (v[:-1] * v[1:]).sum(1)
+            if turn.min() > -.3: break
+            P = np.delete(P, turn.argmin() + 1, 0)
+        tol = smooth; lines[k] = octilinear(P)
+        while k == "river" and tol < 400 and spiky(lines[k]): tol *= 1.3; lines[k] = octilinear(np.array(LineString(P).simplify(tol).coords)) # a narrow bend would lie on top of itself
+    if fit and roads and "river" in lines:
+        way = fitted([tuple(X[i]) for i in chains["river"]], X[:N0])
+        if way and LineString(way).is_simple: lines["river"] = way
     if len(lines) == 2: # the river ends in the lake
         for end in (0, -1):
             if water["river"].coords and water["lake"].distance(Point(water["river"].coords[end])) < 2500:
@@ -94,18 +159,23 @@ def arrange(places, roads, rails, water, work, tag, size, sweeps=40, moves=300, 
         tracks.append([*c, b])
     Z, ZG = np.array(Z), np.array(ZG); F = len(Z); allE = pairs([*roads, *[e for c in tracks for e in zip(c, c[1:])]]); nb = len(roads)
     real = [LineString([ZG[a], ZG[b]]) for a, b in allE]; i, j = STRtree(real).query(real, predicate="crosses"); crossing = [(int(a), int(b)) for a, b in zip(i, j) if a < b]
+    count = lambda g: 0 if g.is_empty else len(getattr(g, "geoms", [g])); bow = {} # bend points of tracks whose straight line only cuts off a bow of the river
+    if "river" in water: bow = {j: c[0] for c in tracks for j in c[1:-1] if count(LineString([ZG[c[0]], ZG[c[-1]]]).intersection(water["river"])) % 2 == 0}
     # every stop starts on its real side of the water
     if "river" in lines:
         rl, ml = water["river"], LineString(lines["river"])
-        def side(line, p): # sign of the nearest piece
-            s = line.project(Point(p)); a, b = (np.array(line.interpolate(max(0, min(line.length, s + d))).coords[0]) for d in (-line.length * .004, line.length * .004)); u = b - a; return np.sign(u[0] * (p[1] - a[1]) - u[1] * (p[0] - a[0])), a, u / (np.hypot(*u) or 1)
+        def side(line, p): # sign of the nearest piece; at a bend the piece that faces the point more
+            C = np.array(line.coords); A, U = C[:-1], C[1:] - C[:-1]; n = np.maximum((U ** 2).sum(1), 1e-9); q = np.array(p) - A; t = np.clip((q * U).sum(1) / n, 0, 1); d = np.hypot(*(q - U * t[:, None]).T)
+            k = np.where(d < d.min() + 1e-6 * (1 + d.min()))[0]; off = (U[k, 0] * q[k, 1] - U[k, 1] * q[k, 0]) / np.sqrt(n[k]); j = k[np.argmax(abs(off))]
+            return np.sign(off[np.argmax(abs(off))]), A[j], U[j] / math.sqrt(n[j])
         for i in range(F):
             d = ml.distance(Point(Z[i])); inner = lambda line, p: 1e-6 < line.project(Point(p), normalized=True) < 1 - 1e-6
-            if d < 300 and inner(rl, ZG[i]) and inner(ml, Z[i]) and (side(rl, ZG[i])[0] != side(ml, Z[i])[0] or d < 17):
-                want_ = side(rl, ZG[i])[0]; p = np.array(ml.interpolate(ml.project(Point(Z[i]))).coords[0]); u = side(ml, Z[i])[2]
+            if d < 300 and inner(rl, ZG[i]) and inner(ml, Z[i]) and (side(rl, ZG[bow.get(i, i)])[0] != side(ml, Z[i])[0] or d < 17):
+                want_ = side(rl, ZG[bow.get(i, i)])[0]; p = np.array(ml.interpolate(ml.project(Point(Z[i]))).coords[0]); u = side(ml, Z[i])[2]
                 for f in (1, 1.6, 2.4):
                     z = p + np.array([-u[1], u[0]]) * want_ * (24 + min(d, 60) * .3 + (i * 7 % 5) * 3) * f
                     if side(ml, z)[0] == want_ and ml.distance(Point(z)) > 16: break
+                else: z = Z[i] if side(ml, Z[i])[0] == want_ and d > 9 else z
                 Z[i] = z
     if "lake" in lines:
         lake = Polygon(lines["lake"]).buffer(0); shore = LineString(lines["lake"])
@@ -113,7 +183,7 @@ def arrange(places, roads, rails, water, work, tag, size, sweeps=40, moves=300, 
             p = Point(Z[i])
             if lake.contains(p) or shore.distance(p) < 12:
                 s = np.array(shore.interpolate(shore.project(p)).coords[0]); u = s - Z[i] if lake.contains(p) else Z[i] - s; Z[i] = s + u / (np.hypot(*u) or 1) * (18 + i * 7 % 13)
-    count = lambda g: 0 if g.is_empty else len(getattr(g, "geoms", [g])); need = [count(g.intersection(water["river"])) % 2 if "river" in water else 0 for g in real]
+    need = [count(g.intersection(water["river"])) % 2 if "river" in water and not (a in bow or b in bow) else 0 for g, (a, b) in zip(real, allE.tolist())]
     at = collections.defaultdict(list); turns = []; rail_turn = 6 if roads else 2.6 # straight railways through all the buses
     for i, (u, v) in enumerate(allE): at[u].append((i, v)); at[v].append((i, u))
     for v, around in at.items():
@@ -133,7 +203,7 @@ def arrange(places, roads, rails, water, work, tag, size, sweeps=40, moves=300, 
     program = work + "/layout"; source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../region/layout.cpp")
     if not os.path.exists(program) or os.path.getmtime(program) < os.path.getmtime(source): subprocess.run(["g++", "-O3", "-march=native", "-std=c++17", "-pthread", "-o", program, source], check=True)
     if not (reuse and os.path.exists(path + ".out") and len(np.loadtxt(path + ".out")) == F): # --draw keeps the places and only draws again
-        threads = str(max(1, ((os.cpu_count() or 4) - 2) // 4) if roads else 2)
+        threads = os.environ.get("LAND_THREADS") or str(max(1, ((os.cpu_count() or 4) - 2) // 4) if roads else 2)
         def attempt(job):
             hot, seed = job; out = f"{path}.{hot}.{seed}"; first = out + ".long"
             with open(out + ".log", "w") as log:
@@ -145,11 +215,14 @@ def arrange(places, roads, rails, water, work, tag, size, sweeps=40, moves=300, 
             wrong = sum(count(LineString([Q[a], Q[b]]).intersection(river_)) % 2 != need[i] for i, (a, b) in enumerate(allE)) if "river" in lines else 0
             close = len(cKDTree(Q[:N0]).query_pairs(20 if not roads else 12)); corners = sum(1 - (v[i] * (1 if allE[i][1] == w else -1)) @ (v[j] * (-1 if allE[j][1] == w else 1)) / (m[i] * m[j]) for w, i, j, _ in turns if i >= nb)
             segs = [LineString([Q[a], Q[b]]) for a, b in allE]; i, j = STRtree(segs).query(segs, predicate="crosses"); extra = len({(int(a), int(b)) for a, b in zip(i, j) if a < b} - set(crossing))
-            return round(float(off * 4 + bent * 2 + wrong * 20 + close * 5 + corners * 3 + extra * 3 + (m[own] > 130).sum()), 2), wrong, int(bent), round(float(corners), 1), extra, out
-        jobs = [(8, seed) for seed in range(1, 1 + int(os.environ.get("LAND_TRIES", 3)))] if roads else [(hot, seed) for hot in (1, 2, 3.5, 6) for seed in range(1, 6)] # several tries, the best one wins
-        with ThreadPool(3 if roads else 6) as pool: tries = pool.map(attempt, jobs, chunksize=1)
+            wet = 0 if roads or "river" not in lines else sum(river_.distance(Point(q)) < 24 for q in Q[:N0]) # stations in the river
+            wade = 0 if roads or "river" not in lines else sum(LineString([Q[a], Q[b]]).intersection(river_.buffer(15)).length for a, b in allE[nb:]) / 30 # along the river, but not in it
+            return round(float(wade + wet * 15 + off * 4 + bent * 2 + wrong * 20 + close * 5 + corners * 3 + extra * (3 if roads else 15) + (m[own] > 130).sum()), 2), wrong, int(bent), round(float(corners), 1), extra, out
+        jobs = [(8, seed) for seed in range(1, 1 + int(os.environ.get("LAND_TRIES", 3)))] if roads else [(hot, seed) for hot in (1, 2, 3.5, 6) for seed in range(1, 1 + int(os.environ.get("LAND_SEEDS", 5)))] # several tries, the best one wins
+        with ThreadPool(int(os.environ.get("LAND_POOL", 3 if roads else 6))) as pool: tries = pool.map(attempt, jobs, chunksize=1)
         print(tag, "beste", sorted(tries)[:3], flush=True); os.replace(min(tries)[-1], path + ".out")
         for t in tries:
             for old in (t[-1], t[-1] + ".long", t[-1] + ".log"):
                 if os.path.exists(old): os.remove(old)
-    return np.round(np.loadtxt(path + ".out"), 1), R, allE.tolist(), need, tracks, lines
+    P = settle(np.loadtxt(path + ".out"), G, N0, F, R, allE.tolist(), lines)
+    return np.round(P, 1), R, allE.tolist(), need, tracks, lines

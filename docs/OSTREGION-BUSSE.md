@@ -5,7 +5,7 @@ Die Auswahl „Ostregion · Schnellverbindungen/Bims/Busse“ zeigt alle Haltest
 ## Quellen
 
 - [Fahrplandaten der Mobilitätsverbünde Österreich](https://data.mobilitaetsverbuende.at/) für 2027: VOR-Busse (alle Fahrten des Jahres) und Bahnhöfe. Der Download braucht ein Konto; die beiden ZIP-Dateien liegen nur lokal im Projektordner.
-- [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL): Donau, March, Thaya, Neusiedler See.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL): Donau, March, Thaya, Neusiedler See; Enns, Ybbs, Traisen, Kamp und Leitha (`scripts/land/rivers.json`, eingezeichnet von `scripts/region/rivers.py`).
 
 Anrufsammeltaxis, Schienenersatz und die neun Halte der Linien B1 und B2 in Graz sind nicht enthalten. Abkürzungen im Fahrplan werden ausgeschrieben („Abzw.“ → „Abzweigung“, „Weiden/See“ → „Weiden am See“).
 

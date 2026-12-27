@@ -8,8 +8,18 @@ import { pickStop } from '../src/domain/viewport.js';
 const folder = new URL('../src/data/lands/',import.meta.url);
 const lines = path => path.split('M').slice(1).map(p=>p.split('L').map(q=>q.trim().split(/[ ,]+/).map(Number)));
 const toLine = ([x,y],[a,b],[c,d]) => {const u=c-a,v=d-b,t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));return Math.hypot(x-a-t*u,y-b-t*v);};
-const expected = { vorarlberg: { stations: 40, stops: 1700, exits: 4,
-  names: ['Bregenz','Bregenz Hafen','Langen am Arlberg','Schruns','Dornbirn Treffpunkt an der Ach','Lech Schlosskopf','Pfänder Bergstation','Riezlern Walserschanz','Mittelberg Höfle','Damüls Kirchdorf'], gone: /^(Vaduz|Schaan|Ruggell|Buchs|Lindau|St\. Margrethen)/ } };
+const expected = {
+  steiermark: { stations: 210, stops: 6850, exits: 11,
+  names: ['Graz Hauptbahnhof','Weststeiermark','Murau','Bruck an der Mur','Reith Ort (Paldau)','Reith Ort (Sölk)','Lannach Bahnhofstraße','Graz Schloßbergbahn Bergstation','St. Kathrein am Offenegg Zisler Kapelle'], gone: /^(Tamsweg|Radstadt|Friesach(?! bei Peggau)|Šentilj|Spielfeld Tarifpunkt|Güssing)/ },
+  vorarlberg: { stations: 40, stops: 1700, exits: 4,
+  names: ['Bregenz','Bregenz Hafen','Langen am Arlberg','Schruns','Dornbirn Treffpunkt an der Ach','Lech Schlosskopf','Pfänder Bergstation','Riezlern Walserschanz','Mittelberg Höfle','Damüls Kirchdorf'], gone: /^(Vaduz|Schaan|Ruggell|Buchs|Lindau|St\. Margrethen)/ },
+  kaernten: { stations: 97, stops: 2800, exits: 7,
+  names: ['Klagenfurt Hauptbahnhof','Villach Hauptbahnhof','Klagenfurt Heiligengeistplatz','St. Veit an der Glan','St. Paul im Lavanttal','Feistritz an der Drau Ortsmitte','Thörl-Maglern','Maria Luggau Ort','Pöckstein-Zwischenwässern','Klagenfurt Schiffsanlegestelle'], gone: /^(Lienz|Nikolsdorf|Tarvisio|Jesenice|Maribor|Weststeiermark|Neumarkt|Bad Gastein|Böckstein|Mikro ÖV|SEV|TP )/ },
+  oberoesterreich: { stations: 297, stops: 4700, exits: 13,
+  names: ['Linz Hauptbahnhof','Linz Rudolfstraße','Linz Bergbahnhof/Talstation','Linz Urfahr','Leonding','Vorchdorf Lindacher Straße Bahnhaltestelle','Attersee','Gmunden Rathausplatz','Mondsee Busterminal (Franz-Kreutzberger-Straße)','Maria Neustift Ortsmitte','Wels Hauptbahnhof','Linz Pöstlingberg'], gone: /^(Passau|Salzburg|Straßwalchen Bahnhof|St\. Valentin|TP )/ },
+  tirol: { stations: 110, stops: 3500, exits: 9, names: ['Innsbruck Hauptbahnhof','Reutte in Tirol','Lienz','Kals am Großglockner Lucknerhaus','St. Anton am Arlberg','Hopfgarten in Defereggen Gemeindeamt','Mayrhofen','Wörgl Franz Grillparzer-Straße/Skaterpark'], gone: /^(Mittenwald|Garmisch|Brennero|Mittersill|Leogang|Lofer|Füssen|TP )/ },
+  salzburg: { stations: 129, stops: 2300, exits: 8,
+  names: ['Salzburg Hauptbahnhof','Krimml','Lintsching','Böckstein','Tamsweg','St. Martin am Tennengebirge Ortsmitte','St. Martin bei Lofer Abzweigung Ort','Salzburg Fanny-von-Lehnert-Straße','Mühlbach Ortsmitte','Mühlbach am Hochkönig Ortsmitte','Strobl Hotel Seethurn'], gone: /^(Freilassing|Bad Reichenhall|Bad Ischl|Mondsee|Hochfilzen|Schladming|Bischofswiesen)/ } };
 for (const file of readdirSync(folder).filter(n=>n.endsWith('.json'))) {
   const id = file.replace('.json',''), land = JSON.parse(readFileSync(new URL(file,folder))), want = expected[id];
   for (const pool of ['rapid','trams','buses'].filter(p=>land[p])) {
@@ -25,7 +35,7 @@ for (const file of readdirSync(folder).filter(n=>n.endsWith('.json'))) {
       assert.equal(new Set(pack.trains.filter(t=>/^(S|REX|CJX|R|IC)$/.test(t[1])).flatMap(t=>t[2])).size,want.stations);
       if (pool==='buses') {assert.ok(pack.stops.length>=want.stops-want.stations); for (const n of want.names) assert.ok(names.includes(n),n);}
       assert.deepEqual(names.filter(n=>want.gone.test(n)),[]);
-      assert.deepEqual(names.filter(n=>/str\.|\bAbzw?\.|\bBhf\.|\bHbf\b|\bStr\.|\ba\. ?A\.|\bi\. ?M\.|\bGh\b|\b[A-Z]\.-/.test(n)),[]);
+      assert.deepEqual(names.filter(n=>/str\.|\bAbzw?\.|\bBhf\.|\bHbf\b|\bStr\.|\ba\. ?A\.|\bi\. ?M\.|\bGh\b|(?<!-)\b[A-Z]\.-/.test(n)),[]);
       for (const s of all) {assert.ok(served.has(s.id),s.name);const p=at[s.id];for (const t of around(p.x,p.y,p.x,p.y)) if (t!==s) assert.ok(Math.hypot(p.x-at[t.id].x,p.y-at[t.id].y)>=10,`${s.name} / ${t.name}`);}
     });
     test(`${label}: only 45° angles, no line through a stop of another line`,()=>{
@@ -51,11 +61,15 @@ for (const file of readdirSync(folder).filter(n=>n.endsWith('.json'))) {
         const next=new Map(), link=(a,b)=>next.set(a,[...(next.get(a)??[]),b]);
         for (const t of pack.tracks) if (t.routes.includes(name)) {const line=lines(t.path)[0],[a,b]=[line[0],line.at(-1)].map(p=>station.get(p.join(' '))); link(a,b); link(b,a);}
         const own=list.map(k=>[...pack.stops,...pack.stations][k][0]), seen=new Set([own[0]]); for (const a of seen) for (const b of next.get(a)??[]) seen.add(b);
-        for (const n of own) if (!seen.has(n)) holes.push(`${name} ${n}`);
+        // A line may leave the Land and come back (REX1 at St. Valentin): then every part has to run on beyond the border.
+        const parts=[seen]; for (const n of own) if (!parts.some(p=>p.has(n))) {const part=new Set([n]); for (const a of part) for (const b of next.get(a)??[]) part.add(b); parts.push(part);}
+        const leaves=part=>pack.exits.some(e=>!e.bus&&e.lines.includes(name.split('|').at(-1))&&part.has([...pack.stops,...pack.stations][e.stop][0]));
+        const main=parts.reduce((a,b)=>b.size>a.size?b:a); // the longest part may also begin and end here
+        for (const part of parts) if (part!==main && !leaves(part)) holes.push(`${name} ${[...part].join(', ')}`);
       }
       assert.deepEqual(holes,[]);
       const onward=view.segments.filter(s=>s.continuation);
-      assert.equal(onward.length,pack.exits.length); assert.equal(pack.exits.filter(e=>!e.bus&&!'FW'.includes(e.kind)).length,want.exits);
+      assert.equal(onward.length,pack.exits.length); assert.equal(pack.exits.filter(e=>/^(S|REX|CJX|R|IC)$/.test(e.kind)).length,want.exits);
       assert.ok(onward.every(s=>s.dash&&s.routeIds.length));
     });
     test(`${label}: a click hits the stop under it`,()=>{

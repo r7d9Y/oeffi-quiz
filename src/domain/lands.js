@@ -1,6 +1,6 @@
 import { LANES, REGIONAL_BUS } from "./extensions.js";
 const TOWN_BUS = "#3f6fc4";
-const TRAM = "#e3000f", MOUNTAIN = "#8a5a2b", SHIP = "#1f8fa8";
+const TRAM = "#d8323c", MOUNTAIN = "#8a5a2b", SHIP = "#1f8fa8";
 /** Colour, layer, width and mode of everything that is drawn like a railway. */
 const KINDS = {
   T: [TRAM, 10, 2.4, "tram"], F: [MOUNTAIN, 12, 2.4, "cable"], W: [SHIP, 5, 2, "ship"],
@@ -20,7 +20,7 @@ export function landNetwork(land, id, pool) {
   ];
   const stopIds = (list) => list.map((k) => stops[k].id);
   const trains = pack.trains.map(([name, kind, list, label]) =>
-    ({ id: `${id}:train:${name}`, name: label ?? TRAIN_NAMES[name] ?? name, mode: KINDS[kind]?.[3] ?? "rail", color: (KINDS[kind] ?? LANES[kind])[0], regionIds, stopIds: stopIds(list) }));
+    ({ id: `${id}:train:${name}`, name: label ?? TRAIN_NAMES[name] ?? name.split(" · ")[0], mode: KINDS[kind]?.[3] ?? "rail", color: (KINDS[kind] ?? LANES[kind])[0], regionIds, stopIds: stopIds(list) }));
   const buses = pack.routes.map(([name, town, list], i) =>
     ({ id: `${id}:bus:${i}`, name, mode: "bus", color: town ? TOWN_BUS : REGIONAL_BUS, regionIds, stopIds: stopIds(list) }));
   const busIds = buses.map((r) => r.id);

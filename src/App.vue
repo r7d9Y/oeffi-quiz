@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, shallowRef, watch, onMounted } from "vue";
 import TransitMap from "./components/TransitMap.vue";
-import { LANDS, TOWNS, TRAM_LANDS, cityNetwork, loadBusNetwork, loadLand, loadNightNetwork, loadRegionNetwork, loadTown, regionalNetwork, tramNetwork } from "./data/catalog.js";
+import { LANDS, TRAM_LANDS, cityNetwork, loadBusNetwork, loadLand, loadNightNetwork, loadRegionNetwork, regionalNetwork, tramNetwork } from "./data/catalog.js";
 import { selectRapidNetwork } from "./domain/network.js";
 import { DIFFICULTIES } from "./domain/game.js";
 import { readSaved, writeSaved } from "./domain/storage.js";
@@ -13,11 +13,10 @@ try {
   /* Storage is optional. */
 }
 const saved = readSaved(storage);
-// Vienna, the whole region (an empty ID), one of the towns with city buses or another Bundesland.
-const REGIONS = { "at-vienna": "Wien", "": "Ostregion", ...TOWNS, ...LANDS };
-const hasOwnMap = (region) => Object.hasOwn(TOWNS, region);
+// Vienna, the whole region (an empty ID) or another Bundesland.
+const REGIONS = { "at-vienna": "Wien", "": "Ostregion", ...LANDS };
 const isLand = (region) => Object.hasOwn(LANDS, region);
-const AREAS = { vienna: "Wien", region: "Ostregion", town: "Citynetze", land: "Bundesländer" };
+const AREAS = { vienna: "Wien", region: "Ostregion", land: "Bundesländer" };
 // New visitors start in the city.
 const regionId = ref(
   Object.hasOwn(REGIONS, saved.settings.regionId ?? "at-vienna")
@@ -48,7 +47,7 @@ const loaded = shallowRef({}),
   loading = ref(false),
   loadFailed = ref(false);
 const extraMap = (region, choice) =>
-  isLand(region) ? `${region}:${choice}` : hasOwnMap(region) ? region : !["buses", "night"].includes(choice) ? "" : region ? choice : "region";
+  isLand(region) ? `${region}:${choice}` : !["buses", "night"].includes(choice) ? "" : region ? choice : "region";
 const network = computed(() => {
   const extra = loaded.value[extraMap(regionId.value, pool.value)];
   if (!regionId.value) return extra ?? regionalNetwork;
@@ -65,15 +64,13 @@ const draftRegion = ref(regionId.value);
 watch(draftRegion, (region) => {
   if (!region && CITY_POOLS.includes(draftPool.value)) draftPool.value = "trams";
   if (isLand(region) && !landPools(region)[draftPool.value]) draftPool.value = "rapid";
-  if (hasOwnMap(region)) lastTown.value = region;
   if (isLand(region)) lastLand.value = region;
 });
-const lastTown = ref(Object.hasOwn(TOWNS, regionId.value) ? regionId.value : Object.keys(TOWNS)[0]);
 const lastLand = ref(isLand(regionId.value) ? regionId.value : Object.keys(LANDS)[0]);
 const draftArea = computed({
-  get: () => isLand(draftRegion.value) ? "land" : hasOwnMap(draftRegion.value) ? "town" : draftRegion.value === "at-vienna" ? "vienna" : "region",
+  get: () => isLand(draftRegion.value) ? "land" : draftRegion.value === "at-vienna" ? "vienna" : "region",
   set: (area) => {
-    draftRegion.value = { vienna: "at-vienna", region: "", town: lastTown.value, land: lastLand.value }[area];
+    draftRegion.value = { vienna: "at-vienna", region: "", land: lastLand.value }[area];
   },
 });
 const draftPools = computed(() => isLand(draftRegion.value) ? Object.entries(landPools(draftRegion.value)) : Object.entries(POOLS).filter(([id]) => draftRegion.value || !CITY_POOLS.includes(id)));
@@ -179,7 +176,7 @@ async function loadMap(id) {
   loading.value = true;
   loadFailed.value = false;
   try {
-    const map = await (id === "buses" ? loadBusNetwork() : id === "night" ? loadNightNetwork() : id === "region" ? loadRegionNetwork() : id.includes(":") ? loadLand(...id.split(":")) : loadTown(id));
+    const map = await (id === "buses" ? loadBusNetwork() : id === "night" ? loadNightNetwork() : id === "region" ? loadRegionNetwork() : loadLand(...id.split(":")));
     loaded.value = { ...loaded.value, [id]: map };
   } catch {
     loadFailed.value = true;
@@ -345,14 +342,6 @@ onMounted(async () => {
           >
         </div>
       </fieldset>
-      <fieldset v-if="draftArea === 'town'">
-        <legend><label for="town">Stadt:</label></legend>
-        <select id="town" v-model="draftRegion" class="region-select">
-          <option v-for="(name, id) in TOWNS" :key="id" :value="id">
-            {{ name }}
-          </option>
-        </select>
-      </fieldset>
       <fieldset v-if="draftArea === 'land'">
         <legend><label for="land">Bundesland:</label></legend>
         <select id="land" v-model="draftRegion" class="region-select">
@@ -361,7 +350,7 @@ onMounted(async () => {
           </option>
         </select>
       </fieldset>
-      <fieldset v-if="draftArea !== 'town'">
+      <fieldset>
         <legend>Netz:</legend>
         <div class="option-switch">
           <label
@@ -413,7 +402,7 @@ onMounted(async () => {
           <a href="https://data.mobilitaetsverbuende.at/" target="_blank" rel="noopener noreferrer">data.mobilitaetsverbuende.at</a>.
         </p>
         <p>
-          Stadtbusse außerhalb Wiens, Walserbus, Bergbahnen und Gewässer:
+          Walserbus, Bergbahnen und Gewässer:
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a>, ODbL.
           Schiffe ab Bregenz: Schiffsfahrplan Bodensee 2026.
         </p>

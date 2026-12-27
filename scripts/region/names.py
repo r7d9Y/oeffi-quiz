@@ -29,6 +29,9 @@ def full(n):
     for p,q in ((r'\bb\. M\.','bei Mistelbach'),(r'\bAbzw\.','Abzweigung'),(r'\bHbf\.?(?=\W|$)','Hauptbahnhof'),(r'\bPersonenbhf\.','Personenbahnhof'),(r'\bBhf\.?(?=\W|$)','Bahnhof'),(r'\bBf\.?(?=\W|$)','Bahnhof'),(r'hptstr\.','hauptstraße'),(r'([a-zäöüß])str\.','\\1straße'),(r'\bStr\.','Straße'),(r'-Str\.','-Straße'),
                 (r'([a-zäöüß]{3})g\.(?=\W|$)','\\1gasse'),(r'([a-zäöüß]{3})pl\.(?=\W|$)','\\1platz'),(r'\bPl\.','Platz'),(r'\bG\.(?=\s|$)','Gasse'),(r'([Ss])dlg\.','\\1iedlung'),(r'\bOb\.','Obere'),(r'\bUnt?\.','Untere'),(r'\bGh\.','Gasthaus'),(r'\bFa\.','Firma'),(r'\bWr\.','Wiener'),(r'\bNeunk\.','Neunkirchner'),(r'\bb\.','bei'),(r'\ba\. ?d\.','an der'),(r'\bSeniorenz\.','Seniorenzentrum'),(r'\bzentr\.','zentrum'),(r'Leithageb\.','Leithagebirge'),(r'/Stfd\.?',' am Steinfeld'),(r'P\+R','Park-and-Ride'),(r'Burgenl\.|Bgld\.?','Burgenland')):
         n=re.sub(p,q,n)
+    for p,q in ((r'\bAbzw\b','Abzweigung'),(r'\bGh\b','Gasthaus'),(r'\bKrzg\b\.?','Kreuzung'),(r'\bVS\b','Volksschule'),(r'\bNMS\b','Neue Mittelschule'),(r'\bBH\b','Bezirkshauptmannschaft'),(r'\bEKZ\b','Einkaufszentrum'),(r'\bIZ\b','Industriezentrum'),
+                (r'\bLBS\b','Landesberufsschule'),(r'\bLFS\b','Landwirtschaftliche Fachschule'),(r'\(Stmk\)','(Steiermark)'),(r'\bhl\.? st\b\.?','hlavná stanica'),(r'^St Johann(/| bei )Grafenwörth','St. Johann bei Grafenwörth'),(r'\bSt (?=Margareten)','St. ')):
+        n=re.sub(p,q,n)
     return re.sub(r'\s+',' ',n).strip()
 at=collections.defaultdict(list)
 for n,p in zip(g['names'],g['P']): at[full(n)].append((p[0],-p[1]))

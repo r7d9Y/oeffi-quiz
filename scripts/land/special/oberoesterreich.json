@@ -1,0 +1,489 @@
+[
+ {
+  "name": "Pöstlingbergbahn",
+  "kind": "tram",
+  "line": "50",
+  "stops": [
+   [
+    "Linz Hauptplatz",
+    48.306196,
+    14.286222
+   ],
+   [
+    "Linz Rudolfstraße",
+    48.310863,
+    14.283033
+   ],
+   [
+    "Linz Biegung",
+    48.312392,
+    14.282279
+   ],
+   [
+    "Linz Mühlkreisbahnhof",
+    48.311998,
+    14.28024
+   ],
+   [
+    "Linz Landgutstraße",
+    48.311072,
+    14.277581
+   ],
+   [
+    "Linz Spazgasse",
+    48.310498,
+    14.272918
+   ],
+   [
+    "Linz Bergbahnhof/Talstation",
+    48.310946,
+    14.276449
+   ],
+   [
+    "Linz Spazgasse",
+    48.310498,
+    14.272918
+   ],
+   [
+    "Linz Bruckneruniversität",
+    48.310683,
+    14.267573
+   ],
+   [
+    "Linz Tiergarten",
+    48.311018,
+    14.265247
+   ],
+   [
+    "Linz Schableder",
+    48.313945,
+    14.260692
+   ],
+   [
+    "Linz Hoher Damm",
+    48.317219,
+    14.257279
+   ],
+   [
+    "Linz Einschnitt",
+    48.318629,
+    14.257728
+   ],
+   [
+    "Linz Oberschableder",
+    48.319925,
+    14.256713
+   ],
+   [
+    "Linz Pöstlingberg Schlössl",
+    48.322888,
+    14.258761
+   ],
+   [
+    "Linz Pöstlingberg",
+    48.324823,
+    14.259003
+   ]
+  ],
+  "source": "GTFS Linz Linien, Linie 50"
+ },
+ {
+  "name": "Schafbergbahn",
+  "kind": "rack",
+  "stops": [
+   [
+    "St. Wolfgang im Salzkammergut Schafbergbahnhof",
+    47.739422,
+    13.439809
+   ],
+   [
+    "Schafbergalm",
+    47.769861,
+    13.422147
+   ],
+   [
+    "Schafbergspitze",
+    47.775129,
+    13.433995
+   ]
+  ],
+  "source": "OpenStreetMap Stationen SKGB; ab Schafbergalm nahe/über der Grenze zu Salzburg",
+  "season": "März–Jänner"
+ },
+ {
+  "name": "Attersee-Schifffahrt Nordkurs",
+  "kind": "ship",
+  "stops": [
+   [
+    "Weyregg am Attersee Schiffsanlegestelle",
+    47.901057,
+    13.565969
+   ],
+   [
+    "Kammer am Attersee Schiffsanlegestelle",
+    47.944406,
+    13.592445
+   ],
+   [
+    "Seewalchen am Attersee Schiffsanlegestelle",
+    47.949153,
+    13.590935
+   ],
+   [
+    "Attersee Schiffsanlegestelle",
+    47.91368,
+    13.538365
+   ],
+   [
+    "Weyregg am Attersee Schiffsanlegestelle",
+    47.901057,
+    13.565969
+   ]
+  ],
+  "source": "OpenStreetMap Relation 11588970",
+  "season": "April–Oktober"
+ },
+ {
+  "name": "Attersee-Schifffahrt Südkurs",
+  "kind": "ship",
+  "stops": [
+   [
+    "Weyregg am Attersee Schiffsanlegestelle",
+    47.901057,
+    13.565969
+   ],
+   [
+    "Attersee Schiffsanlegestelle",
+    47.91368,
+    13.538365
+   ],
+   [
+    "Nußdorf am Attersee Schiffsanlegestelle",
+    47.880047,
+    13.530723
+   ],
+   [
+    "Parschallen Schiffsanlegestelle",
+    47.855048,
+    13.5305
+   ],
+   [
+    "Stockwinkl Schiffsanlegestelle",
+    47.840422,
+    13.523875
+   ],
+   [
+    "Unterach am Attersee Schiffsanlegestelle",
+    47.803882,
+    13.489737
+   ],
+   [
+    "Weißenbach am Attersee Schiffsanlegestelle",
+    47.800573,
+    13.540892
+   ],
+   [
+    "Steinbach am Attersee Schiffsanlegestelle",
+    47.83037,
+    13.545006
+   ],
+   [
+    "Alexenau Schiffsanlegestelle",
+    47.875084,
+    13.566026
+   ],
+   [
+    "Weyregg am Attersee Schiffsanlegestelle",
+    47.901057,
+    13.565969
+   ]
+  ],
+  "source": "OpenStreetMap Relation 11588971",
+  "season": "Mai–Oktober"
+ },
+ {
+  "name": "Traunsee-Schifffahrt",
+  "kind": "ship",
+  "stops": [
+   [
+    "Gmunden Rathausplatz Schiffsanlegestelle",
+    47.917745,
+    13.800421
+   ],
+   [
+    "Gmunden Grünbergseilbahn Schiffsanlegestelle",
+    47.913018,
+    13.805512
+   ],
+   [
+    "Altmünster Schiffsanlegestelle",
+    47.898364,
+    13.766755
+   ],
+   [
+    "Gasthaus Hoisn Schiffsanlegestelle",
+    47.880637,
+    13.810905
+   ],
+   [
+    "Traunkirchen Schiffsanlegestelle",
+    47.845551,
+    13.792437
+   ],
+   [
+    "Ebensee Schiffsanlegestelle",
+    47.813545,
+    13.776565
+   ]
+  ],
+  "source": "OpenStreetMap Relation 12227129",
+  "season": "April–Oktober"
+ },
+ {
+  "name": "Wolfgangsee-Schifffahrt",
+  "kind": "ship",
+  "stops": [
+   [
+    "St. Gilgen Schiffsanlegestelle",
+    47.765703,
+    13.368463
+   ],
+   [
+    "Fürberg Schiffsanlegestelle",
+    47.767905,
+    13.387471
+   ],
+   [
+    "Ried-Falkenstein Schiffsanlegestelle",
+    47.746522,
+    13.422027
+   ],
+   [
+    "St. Wolfgang im Salzkammergut Schafbergbahn Schiffsanlegestelle",
+    47.738973,
+    13.440689
+   ],
+   [
+    "St. Wolfgang im Salzkammergut Markt Schiffsanlegestelle",
+    47.736885,
+    13.449566
+   ],
+   [
+    "Gschwendt Schiffsanlegestelle",
+    47.727286,
+    13.43825
+   ],
+   [
+    "Strobl Schiffsanlegestelle",
+    47.719881,
+    13.481463
+   ]
+  ],
+  "source": "OpenStreetMap Wege 39640499 und 41245590",
+  "season": "April–Oktober"
+ },
+ {
+  "name": "Hallstättersee-Schifffahrt (Bahnhof–Markt)",
+  "kind": "ship",
+  "stops": [
+   [
+    "Hallstatt Bahnhof Schiffsanlegestelle",
+    47.567166,
+    13.660966
+   ],
+   [
+    "Hallstatt Markt Schiffsanlegestelle",
+    47.563096,
+    13.64987
+   ]
+  ],
+  "source": "OpenStreetMap Weg 649567857; ganzjährig zu den Zügen",
+  "season": "ganzjährig"
+ },
+ {
+  "name": "Hallstättersee-Schifffahrt Südkurs",
+  "kind": "ship",
+  "stops": [
+   [
+    "Hallstatt Markt Schiffsanlegestelle",
+    47.563096,
+    13.64987
+   ],
+   [
+    "Hallstatt Lahn Schiffsanlegestelle",
+    47.557176,
+    13.647492
+   ],
+   [
+    "Obertraun Schiffsanlegestelle",
+    47.560009,
+    13.677282
+   ],
+   [
+    "Hallstatt Markt Schiffsanlegestelle",
+    47.563096,
+    13.64987
+   ]
+  ],
+  "source": "OpenStreetMap Relation 11670969",
+  "season": "Sommer"
+ },
+ {
+  "name": "Hallstättersee-Schifffahrt Nordkurs",
+  "kind": "ship",
+  "stops": [
+   [
+    "Hallstatt Lahn Schiffsanlegestelle",
+    47.557176,
+    13.647492
+   ],
+   [
+    "Hallstatt Markt Schiffsanlegestelle",
+    47.563096,
+    13.64987
+   ],
+   [
+    "Untersee Schiffsanlegestelle",
+    47.608233,
+    13.647226
+   ],
+   [
+    "Steeg Schiffsanlegestelle",
+    47.606,
+    13.63927
+   ]
+  ],
+  "source": "OpenStreetMap Relation 19483752",
+  "season": "Sommer"
+ },
+ {
+  "name": "Salzbergbahn Hallstatt",
+  "kind": "funicular",
+  "stops": [
+   [
+    "Hallstatt Salzbergbahn Talstation",
+    47.55638,
+    13.64509
+   ],
+   [
+    "Hallstatt Salzbergbahn Bergstation",
+    47.56033,
+    13.64303
+   ]
+  ],
+  "source": "OpenStreetMap Weg 3012119"
+ },
+ {
+  "name": "Grünberg-Seilbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Gmunden Grünbergseilbahn Talstation",
+    47.91339,
+    13.80802
+   ],
+   [
+    "Grünberg Bergstation",
+    47.89832,
+    13.82156
+   ]
+  ],
+  "source": "OpenStreetMap Weg 48231263"
+ },
+ {
+  "name": "Feuerkogelseilbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Ebensee Feuerkogelseilbahn Talstation",
+    47.81297,
+    13.75836
+   ],
+   [
+    "Feuerkogel Bergstation",
+    47.81584,
+    13.72245
+   ]
+  ],
+  "source": "OpenStreetMap Weg 23689124"
+ },
+ {
+  "name": "Dachstein-Krippenstein-Seilbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Obertraun Dachsteinseilbahn Talstation",
+    47.54799,
+    13.70536
+   ],
+   [
+    "Schönbergalm",
+    47.53571,
+    13.71537
+   ],
+   [
+    "Krippenstein",
+    47.52316,
+    13.69311
+   ],
+   [
+    "Gjaidalm",
+    47.51537,
+    13.67446
+   ]
+  ],
+  "source": "OpenStreetMap Wege 3996208, 25732351, 25732352"
+ },
+ {
+  "name": "Katrinseilbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Bad Ischl Katrinseilbahn Talstation",
+    47.69863,
+    13.60713
+   ],
+   [
+    "Katrin Bergstation",
+    47.68633,
+    13.58294
+   ]
+  ],
+  "source": "OpenStreetMap Weg 25638436"
+ },
+ {
+  "name": "Gosaukammbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Gosau Gosaukammbahn Talstation",
+    47.53311,
+    13.49645
+   ],
+   [
+    "Zwieselalm Bergstation",
+    47.53253,
+    13.48359
+   ]
+  ],
+  "source": "OpenStreetMap Weg 37050056",
+  "season": "Mai–Oktober"
+ },
+ {
+  "name": "Standseilbahn Wurzeralm",
+  "kind": "funicular",
+  "stops": [
+   [
+    "Pyhrnpass Wurzeralm Talstation",
+    47.62736,
+    14.31517
+   ],
+   [
+    "Wurzeralm Bergstation",
+    47.64585,
+    14.28938
+   ]
+  ],
+  "source": "OpenStreetMap Wege \"Standseilbahn Wurzeralm\""
+ }
+]

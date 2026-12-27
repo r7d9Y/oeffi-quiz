@@ -15,8 +15,8 @@ Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.
 
 ## Spielen
 
-- **Gebiet:** Wien, Ostregion (laut VOR-Bahnnetzplan, nur Stationen im VOR-Tarifgebiet) oder Citynetze: 14 Städte mit eigenen Stadtbussen samt Bahnlinien, von Amstetten bis Ybbs. Dazu weitere Bundesländer, bisher Vorarlberg.
-- **Netz:** Schnellverbindungen, Schnellverbindungen/Bims oder Schnellverbindungen/Bims/Busse (in Wien mit allen 119 Stadtbuslinien, in der Ostregion mit allen rund 10.700 Haltestellen auf einer Karte), oder nur in Wien die Nachtlinien (32 N-Linien, U-Bahn, S-Bahn und Badner Bahn). Die Badner Bahn gehört zu den Schnellverbindungen (auf der Schnellverbindungskarte von Wien mit den Stationen des offiziellen Plans bis Vösendorf-Siebenhirten, sonst mit allen), im Umland auch die Regionalzüge. In den Bundesländern gibt es alle Züge oder alle Züge und Busse.
+- **Gebiet:** Wien, Ostregion (laut VOR-Bahnnetzplan, nur Stationen im VOR-Tarifgebiet) oder eines der Bundesländer Kärnten, Oberösterreich, Salzburg, Steiermark, Tirol und Vorarlberg.
+- **Netz:** Schnellverbindungen, Schnellverbindungen/Bims oder Schnellverbindungen/Bims/Busse (in Wien mit allen 119 Stadtbuslinien, in der Ostregion mit allen rund 10.700 Haltestellen auf einer Karte), oder nur in Wien die Nachtlinien (32 N-Linien, U-Bahn, S-Bahn und Badner Bahn). Die Badner Bahn gehört zu den Schnellverbindungen (auf der Schnellverbindungskarte von Wien mit den Stationen des offiziellen Plans bis Vösendorf-Siebenhirten, sonst mit allen), im Umland auch die Regionalzüge. In den Bundesländern gibt es alle Züge oder alle Züge und Busse, in Oberösterreich, der Steiermark und Tirol dazwischen auch die Bims.
 - Karte zoomen und verschieben (am Handy mit zwei Fingern); Stationen antippen, anklicken oder per Tab und Enter auswählen. Liegen Stationen für den Finger zu eng, zoomt der Tipp zuerst hinein.
 - Standard: 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. Schwer: doppelte Punkte. Lernen: ohne Punkte.
 - Hinweise und Überspringen ergeben keine Punkte. Einstellungen und die letzten 20 abgeschlossenen Runden bleiben lokal im Browser gespeichert.

@@ -23,6 +23,10 @@ Benötigt werden Python mit numpy, scipy und shapely, g++ und im Projektordner d
 
 `scripts/land/special/<land>.json` enthält Bergbahnen und Schiffe mit Stationen und Quelle. Buslinien, die kein Verbund veröffentlicht, stehen in einer eigenen Datei und werden mit `osm_lines` eingebunden, bisher der Walserbus im Kleinwalsertal (OpenStreetMap). Liegt ein Halt jenseits der Grenze, geht die Linie dort gepunktet weiter.
 
+Museumsbahnen haben dort die Art `train` und werden wie Regionalzüge gezeichnet. Bahnhöfe, die der Fahrplan wegen einer Sperre auslässt, stehen in `config.py` unter `rail_add`, zum Beispiel Mittersill–Krimml.
+
+Führt der Fahrplan mehrere Orte als eine Haltestelle, trennt sie `platforms` in `config.py` nach Steigen, zum Beispiel die drei Halte am Pichlinger See in Linz.
+
 ## Ein weiteres Bundesland
 
 1. In `scripts/land/config.py` einen Eintrag anlegen: Datensatz, Grenze, Gewässer, Stadtbus-Betreiber und Abkürzungen, die sich nicht von selbst auflösen lassen.
@@ -37,3 +41,9 @@ Benötigt werden Python mit numpy, scipy und shapely, g++ und im Projektordner d
 | `scripts/land/layout.py` | Städte entzerren, auf 45°-Winkel bringen (rechnet mit `scripts/region/layout.cpp`) |
 | `scripts/region/lanes.py`, `towns.py`, `tidy.py`, `exits.py` | gemeinsam mit der Ostregion: Gleise nebeneinander, Stadtbusse, letzte Konflikte, Andeutungen am Rand |
 | `src/domain/lands.js` | macht daraus das Netz für das Quiz |
+
+## Seen und Nebenflüsse
+
+`river` in `config.py` ist der Hauptfluss, er wird mit den Haltestellen angeordnet. Seen (`scripts/land/lakes.json`) und Nebenflüsse (`rivers` in `config.py`, Verläufe in `scripts/land/rivers.json`) werden erst danach gezeichnet: Sie folgen den Haltestellen in ihrer Nähe und halten zu jeder Abstand. Schiffe fahren am Ufer entlang. Nebenflüsse sind weniger als ein Drittel so breit wie der Hauptfluss. Findet ein See an seiner Stelle keinen Platz, sucht er sich in der Nähe einen, auf derselben Seite des Hauptflusses. Alle Umrisse stammen aus OpenStreetMap.
+
+`--draw` übernimmt die gespeicherte Anordnung nur, wenn sie zu den heutigen Haltestellen passt (`tmp/land/<land>/*.names`); sonst wird neu angeordnet.

@@ -1,0 +1,213 @@
+[
+ {
+  "name": "Hungerburgbahn",
+  "kind": "funicular",
+  "stops": [
+   [
+    "Innsbruck Altstadt/Congress",
+    47.27103,
+    11.3954
+   ],
+   [
+    "Innsbruck ORF Tirol/Löwenhaus",
+    47.27515,
+    11.39712
+   ],
+   [
+    "Innsbruck Alpenzoo",
+    47.28233,
+    11.40058
+   ],
+   [
+    "Innsbruck Hungerburg",
+    47.28626,
+    11.40012
+   ]
+  ],
+  "source": "GTFS VVT, HBB (dort: Innsbruck Station Altstadt, Station ORF Tirol, Station Alpenzoo, Station Hungerburg)"
+ },
+ {
+  "name": "U-Bahn Serfaus",
+  "kind": "metro",
+  "stops": [
+   [
+    "Serfaus Lourdes",
+    47.03831,
+    10.61386
+   ],
+   [
+    "Serfaus Kirche",
+    47.03836,
+    10.60785
+   ],
+   [
+    "Serfaus Zentrum",
+    47.03867,
+    10.60511
+   ],
+   [
+    "Serfaus Seilbahn",
+    47.04057,
+    10.59755
+   ]
+  ],
+  "source": "GTFS VVT, U (OSM nennt Lourdes 'Serfaus Parkplatz')"
+ },
+ {
+  "name": "Achenseebahn",
+  "kind": "rack",
+  "stops": [
+   [
+    "Jenbach",
+    47.38899,
+    11.77933
+   ],
+   [
+    "Burgeck",
+    47.39799,
+    11.77558
+   ],
+   [
+    "Eben in Tirol",
+    47.41411,
+    11.76332
+   ],
+   [
+    "Maurach",
+    47.4218,
+    11.75377
+   ],
+   [
+    "Maurach Mitte",
+    47.42303,
+    11.74783
+   ],
+   [
+    "Achensee Seespitz",
+    47.42588,
+    11.72969
+   ]
+  ],
+  "source": "OSM"
+ },
+ {
+  "name": "Achensee-Schiff",
+  "kind": "ship",
+  "stops": [
+   [
+    "Achensee Seespitz",
+    47.42639,
+    11.72956
+   ],
+   [
+    "Buchau",
+    47.43353,
+    11.72755
+   ],
+   [
+    "Pertisau",
+    47.44163,
+    11.7042
+   ],
+   [
+    "Gaisalm",
+    47.47662,
+    11.70306
+   ],
+   [
+    "Achenseehof",
+    47.48343,
+    11.71044
+   ],
+   [
+    "Scholastika",
+    47.498,
+    11.71003
+   ]
+  ],
+  "source": "GTFS VVT, ASF (nur Pertisau und Scholastika), übrige Anleger OSM"
+ },
+ {
+  "name": "Schiff Heiterwanger See/Plansee",
+  "kind": "ship",
+  "stops": [
+   [
+    "Heiterwang Fischer am See",
+    47.45584,
+    10.76071
+   ],
+   [
+    "Breitenwang Hotel Seespitze",
+    47.47354,
+    10.78645
+   ],
+   [
+    "Breitenwang Hotel Forelle",
+    47.48506,
+    10.83618
+   ]
+  ],
+  "source": "GTFS VVT, M-Schiff und W-Schiff"
+ },
+ {
+  "name": "Nordkettenbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Innsbruck Hungerburg",
+    47.28617,
+    11.39901
+   ],
+   [
+    "Seegrube",
+    47.30639,
+    11.37974
+   ],
+   [
+    "Hafelekar",
+    47.31198,
+    11.38357
+   ]
+  ],
+  "source": "OSM; Ausflugsbahn, ganzjährig"
+ },
+ {
+  "name": "Patscherkofelbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Patscherkofelbahn Talstation",
+    47.22207,
+    11.42675
+   ],
+   [
+    "Patscherkofelbahn Mittelstation",
+    47.21131,
+    11.44194
+   ],
+   [
+    "Patscherkofelbahn Bergstation",
+    47.21006,
+    11.45175
+   ]
+  ],
+  "source": "OSM; Ausflugs- und Skibahn, optional"
+ },
+ {
+  "name": "Tiroler Zugspitzbahn",
+  "kind": "cable",
+  "stops": [
+   [
+    "Tiroler Zugspitzbahn Talstation",
+    47.42649,
+    10.94284
+   ],
+   [
+    "Zugspitze Tiroler Bergstation",
+    47.42142,
+    10.98408
+   ]
+  ],
+  "source": "OSM (beide Stationen); optional"
+ }
+]

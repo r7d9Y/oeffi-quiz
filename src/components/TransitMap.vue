@@ -390,7 +390,7 @@ const tooltip = computed(() => {
   <div class="map-canvas">
     <svg
       ref="svg"
-      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional, 'dense-map': activeMap.dense, 'vast-map': activeMap.vast, 'tram-plan': activeMap.stopSize, 'town-map': activeMap.stopRadius }"
+      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional, 'dense-map': activeMap.dense, 'vast-map': activeMap.vast, 'tram-plan': activeMap.stopSize }"
       aria-label="Interaktiver Netzplan. Stationen mit Tab auswählen und mit Enter bestätigen."
       @pointerdown="down"
       @pointermove="move"

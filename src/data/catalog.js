@@ -12,17 +12,6 @@ export const cityNetwork = validateNetwork(withFullNames(extendNetwork(vienna, t
 /** Trams as in the official network plan: one lane per line. */
 export const tramNetwork = validateNetwork(withFullNames(extendWithBuses(cityNetwork, tramPlan, "trams"), fullNames));
 export const regionalNetwork = validateNetwork(withFullNames(ostregion, fullNames));
-/** Towns of the region with their own bus network. */
-export const TOWNS = {
-  amstetten: "Amstetten", baden: "Baden", eisenstadt: "Eisenstadt", hollabrunn: "Hollabrunn",
-  klosterneuburg: "Klosterneuburg", korneuburg: "Korneuburg", krems: "Krems", mattersburg: "Mattersburg",
-  moedling: "Mödling", "st-poelten": "St. Pölten", stockerau: "Stockerau", waidhofen: "Waidhofen an der Ybbs",
-  "wiener-neustadt": "Wiener Neustadt", ybbs: "Ybbs an der Donau",
-};
-const maps = import.meta.glob("./towns/*.json", { import: "default" });
-export async function loadTown(id) {
-  return validateNetwork(await maps[`./towns/${id}.json`]());
-}
 export async function loadNightNetwork() {
   const { default: night } = await import("./extensions/vienna-night.json");
   return validateNetwork(withFullNames(night, fullNames));
@@ -39,7 +28,7 @@ export async function loadRegionNetwork() {
   return validateNetwork(withFullNames(extendWithRegion(extendWithBuses(cityNetwork, buses), ostregion, region), fullNames));
 }
 /** Bundesländer beyond the Ostregion, each with a railway map and a map of all buses. */
-export const LANDS = { vorarlberg: "Vorarlberg" };
+export const LANDS = { kaernten: "Kärnten", oberoesterreich: "Oberösterreich", salzburg: "Salzburg", steiermark: "Steiermark", tirol: "Tirol", vorarlberg: "Vorarlberg" };
 /** These have trams as well. */
 export const TRAM_LANDS = ["oberoesterreich", "steiermark", "tirol"];
 const lands = import.meta.glob("./lands/*.json", { import: "default" });
