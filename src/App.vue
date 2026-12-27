@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, shallowRef, watch, onMounted } from "vue";
 import TransitMap from "./components/TransitMap.vue";
-import { TOWNS, cityNetwork, loadBusNetwork, loadNightNetwork, loadRegionNetwork, loadTown, regionalNetwork, tramNetwork } from "./data/catalog.js";
+import { LANDS, TOWNS, cityNetwork, loadBusNetwork, loadLand, loadNightNetwork, loadRegionNetwork, loadTown, regionalNetwork, tramNetwork } from "./data/catalog.js";
 import { selectRapidNetwork } from "./domain/network.js";
 import { DIFFICULTIES } from "./domain/game.js";
 import { readSaved, writeSaved } from "./domain/storage.js";
@@ -13,10 +13,11 @@ try {
   /* Storage is optional. */
 }
 const saved = readSaved(storage);
-// Vienna, the whole region (an empty ID) or one of the towns with city buses.
-const REGIONS = { "at-vienna": "Wien", "": "Ostregion", ...TOWNS };
+// Vienna, the whole region (an empty ID), one of the towns with city buses or another Bundesland.
+const REGIONS = { "at-vienna": "Wien", "": "Ostregion", ...TOWNS, ...LANDS };
 const hasOwnMap = (region) => Object.hasOwn(TOWNS, region);
-const AREAS = { vienna: "Wien", region: "Ostregion", town: "Citynetze" };
+const isLand = (region) => Object.hasOwn(LANDS, region);
+const AREAS = { vienna: "Wien", region: "Ostregion", town: "Citynetze", land: "Bundesländer" };
 // New visitors start in the city.
 const regionId = ref(
   Object.hasOwn(REGIONS, saved.settings.regionId ?? "at-vienna")
@@ -31,18 +32,21 @@ const POOLS = {
 };
 // Night lines only exist on the Vienna map.
 const CITY_POOLS = ["night"];
+// Outside the Ostregion there are the railways or everything.
+const LAND_POOLS = { rapid: "Schnellverbindungen", buses: "Schnellverbindungen/Busse" };
 const pool = ref(
   Object.hasOwn(POOLS, saved.settings.pool ?? "")
     ? saved.settings.pool
     : saved.settings.includeTrams === true ? "trams" : "rapid",
 );
 if (!regionId.value && CITY_POOLS.includes(pool.value)) pool.value = "trams";
+if (isLand(regionId.value) && !LAND_POOLS[pool.value]) pool.value = "rapid";
 // Larger maps are only fetched once somebody selects them.
 const loaded = shallowRef({}),
   loading = ref(false),
   loadFailed = ref(false);
 const extraMap = (region, choice) =>
-  hasOwnMap(region) ? region : !["buses", "night"].includes(choice) ? "" : region ? choice : "region";
+  isLand(region) ? `${region}:${choice}` : hasOwnMap(region) ? region : !["buses", "night"].includes(choice) ? "" : region ? choice : "region";
 const network = computed(() => {
   const extra = loaded.value[extraMap(regionId.value, pool.value)];
   if (!regionId.value) return extra ?? regionalNetwork;
@@ -58,16 +62,19 @@ const draftDifficulty = ref(difficulty.value),
 const draftRegion = ref(regionId.value);
 watch(draftRegion, (region) => {
   if (!region && CITY_POOLS.includes(draftPool.value)) draftPool.value = "trams";
-  if (Object.hasOwn(TOWNS, region)) lastTown.value = region;
+  if (isLand(region) && !LAND_POOLS[draftPool.value]) draftPool.value = "rapid";
+  if (hasOwnMap(region)) lastTown.value = region;
+  if (isLand(region)) lastLand.value = region;
 });
 const lastTown = ref(Object.hasOwn(TOWNS, regionId.value) ? regionId.value : Object.keys(TOWNS)[0]);
+const lastLand = ref(isLand(regionId.value) ? regionId.value : Object.keys(LANDS)[0]);
 const draftArea = computed({
-  get: () => Object.hasOwn(TOWNS, draftRegion.value) ? "town" : draftRegion.value === "at-vienna" ? "vienna" : "region",
+  get: () => isLand(draftRegion.value) ? "land" : hasOwnMap(draftRegion.value) ? "town" : draftRegion.value === "at-vienna" ? "vienna" : "region",
   set: (area) => {
-    draftRegion.value = { vienna: "at-vienna", region: "", town: lastTown.value }[area];
+    draftRegion.value = { vienna: "at-vienna", region: "", town: lastTown.value, land: lastLand.value }[area];
   },
 });
-const draftPools = computed(() => Object.entries(POOLS).filter(([id]) => draftRegion.value || !CITY_POOLS.includes(id)));
+const draftPools = computed(() => isLand(draftRegion.value) ? Object.entries(LAND_POOLS) : Object.entries(POOLS).filter(([id]) => draftRegion.value || !CITY_POOLS.includes(id)));
 const dark = ref(
   saved.settings.theme
     ? saved.settings.theme === "dark"
@@ -170,7 +177,7 @@ async function loadMap(id) {
   loading.value = true;
   loadFailed.value = false;
   try {
-    const map = await (id === "buses" ? loadBusNetwork() : id === "night" ? loadNightNetwork() : id === "region" ? loadRegionNetwork() : loadTown(id));
+    const map = await (id === "buses" ? loadBusNetwork() : id === "night" ? loadNightNetwork() : id === "region" ? loadRegionNetwork() : id.includes(":") ? loadLand(...id.split(":")) : loadTown(id));
     loaded.value = { ...loaded.value, [id]: map };
   } catch {
     loadFailed.value = true;
@@ -322,7 +329,7 @@ onMounted(async () => {
       <hr />
       <fieldset>
         <legend>Gebiet:</legend>
-        <div class="difficulty-switch">
+        <div class="difficulty-switch area-switch">
           <label
             v-for="(name, id) in AREAS"
             :key="id"
@@ -344,7 +351,15 @@ onMounted(async () => {
           </option>
         </select>
       </fieldset>
-      <fieldset v-else>
+      <fieldset v-if="draftArea === 'land'">
+        <legend><label for="land">Bundesland:</label></legend>
+        <select id="land" v-model="draftRegion" class="region-select">
+          <option v-for="(name, id) in LANDS" :key="id" :value="id">
+            {{ name }}
+          </option>
+        </select>
+      </fieldset>
+      <fieldset v-if="draftArea !== 'town'">
         <legend>Netz:</legend>
         <div class="option-switch">
           <label

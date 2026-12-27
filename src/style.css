@@ -289,6 +289,14 @@ input:focus-visible {
   background: var(--text-color);
   color: var(--background-color);
 }
+@media (max-width: 480px) {
+  .area-switch {
+    flex-wrap: wrap;
+  }
+  .area-switch label {
+    width: 50%;
+  }
+}
 .difficulty-switch input {
   position: absolute;
   opacity: 0;

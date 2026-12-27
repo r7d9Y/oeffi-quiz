@@ -4,6 +4,7 @@ import tramPlan from "./extensions/vienna-tram-plan.json";
 import badnerBahn from "./extensions/vienna-badnerbahn.json";
 import ostregion from "./networks/ostregion.json";
 import { extendNetwork, extendWithBuses, extendWithRegion } from "../domain/extensions.js";
+import { landNetwork } from "../domain/lands.js";
 import { withFullNames } from "../domain/names.js";
 import fullNames from "./full-names.json";
 import { validateNetwork } from "../domain/network.js";
@@ -36,4 +37,10 @@ export async function loadRegionNetwork() {
   const [{ default: buses }, { default: region }] = await Promise.all([
     import("./extensions/vienna-buses.json"), import("./extensions/region-buses.json")]);
   return validateNetwork(withFullNames(extendWithRegion(extendWithBuses(cityNetwork, buses), ostregion, region), fullNames));
+}
+/** Bundesländer beyond the Ostregion, each with a railway map and a map of all buses. */
+export const LANDS = { vorarlberg: "Vorarlberg" };
+const lands = import.meta.glob("./lands/*.json", { import: "default" });
+export async function loadLand(id, pool) {
+  return validateNetwork(landNetwork(await lands[`./lands/${id}.json`](), id, pool));
 }

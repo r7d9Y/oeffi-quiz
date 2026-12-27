@@ -60,8 +60,8 @@ export function regionContinuations(map, selection) {
       routeIds: selection.routes.filter((r) => r.stopIds.includes(stopId)).map((r) => r.id) };
   };
   const stubs = map.vast
-    ? (map.exits ?? []).map(({ stopId, to, bus }, i) => stub(i, stopId, map.positions[stopId], to,
-        bus ? { color: "#0a295d", width: 2, layer: 6, gap: 6 } : { color: regionalExits.find(([id]) => stopId.endsWith(`:${id}`))[2], width: 2.8, layer: 19, gap: 9 }))
+    ? (map.exits ?? []).map(({ stopId, to, bus, style }, i) => stub(i, stopId, map.positions[stopId], to,
+        style ? style : bus ? { color: "#0a295d", width: 2, layer: 6, gap: 6 } : { color: regionalExits.find(([id]) => stopId.endsWith(`:${id}`))[2], width: 2.8, layer: 19, gap: 9 }))
     : regionalExits.map(([id, [x, y], color]) => {
         const stopId = `at-ostregion:stop:${id}`;
         return stub(id, stopId, map.positions[stopId], { x, y }, { color, width: thin ? 3.4 : 4.7, layer: 20, gap: 11 });

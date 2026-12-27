@@ -70,11 +70,11 @@ export function extendWithBuses(city, buses, id = "buses") {
 }
 
 // Trains side by side in the colours of the regional rail map, S-Bahn on top.
-const LANES = { S: ["#009fdc", 19.4], REX: ["#7b8085", 19.3], CJX: ["#9a7389", 19.2], R: ["#a3b1b9", 19.1], BB: ["#2f7fc1", 19] };
+export const LANES = { S: ["#009fdc", 19.4], REX: ["#7b8085", 19.3], CJX: ["#9a7389", 19.2], R: ["#a3b1b9", 19.1], BB: ["#2f7fc1", 19], IC: ["#7a4f9e", 19.1] };
 
 // Town buses look like those of Vienna; regional buses (101, B1 …) are darker, as in the WienMobil app.
 const TOWN_BUS = /^(\d{1,2}|\d[A-Z]|[A-D])$/;
-const REGIONAL_BUS = "#0a295d";
+export const REGIONAL_BUS = "#0a295d";
 
 /**
  * The whole region on one map: Vienna keeps its bus map unchanged, around it lie

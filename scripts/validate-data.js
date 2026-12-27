@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { extendNetwork, extendWithBuses, extendWithRegion } from "../src/domain/extensions.js";
+import { landNetwork } from "../src/domain/lands.js";
 import { validateNetwork } from "../src/domain/network.js";
 const directory = new URL("../src/data/networks/", import.meta.url);
 for (const file of await readdir(directory)) {
@@ -24,3 +25,11 @@ const ostregion = JSON.parse(await readFile(new URL("ostregion.json", directory)
 const region = JSON.parse(await readFile(new URL("../src/data/extensions/region-buses.json", import.meta.url), "utf8"));
 const everything = validateNetwork(extendWithRegion(extendWithBuses(combined, buses), ostregion, region));
 console.log(`Ostregion mit allen Bussen: ${everything.stops.length} stops, ${everything.routes.length} routes — valid`);
+const lands = new URL("../src/data/lands/", import.meta.url);
+for (const file of (await readdir(lands)).filter((name) => name.endsWith(".json"))) {
+  const land = JSON.parse(await readFile(new URL(file, lands), "utf8"));
+  for (const pool of ["rapid", "buses"]) {
+    const map = validateNetwork(landNetwork(land, file.replace(".json", ""), pool));
+    console.log(`${land.name}, ${pool}: ${map.stops.length} stops, ${map.routes.length} routes — valid`);
+  }
+}

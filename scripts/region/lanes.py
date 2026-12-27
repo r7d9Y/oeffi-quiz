@@ -8,8 +8,9 @@ import collections, heapq, json, math, os, re, sys
 from shapely import STRtree
 from shapely.geometry import LineString, Point
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"
-ORDER = ["S", "REX", "CJX", "R", "BB"]
+ORDER = ["S", "REX", "CJX", "R", "IC", "BB"]
 WIDTH, PITCH, GRID = 2.8, 3.2, 6
+BASE = 5 # radius of a station
 half = lambda kinds: 1.3 if kinds == {"BB"} else (len(kinds) * PITCH - (PITCH - WIDTH)) / 2
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 
@@ -115,6 +116,10 @@ def lanes(rail, stations, stops, roads, water, log=print):
         way = reroute(len(sections) - 1, sections, points, roads, river, 150)
         if not way: raise SystemExit(f"no way {u} – {v}")
         sections[-1] = (way[1], *sections[-1][1:])
+    return draw(sections, stations, points, roads, river, kind, log)
+
+def draw(sections, stations, points, roads, river, kind, log=print):
+    """sections: (points, kinds, routes); returns the lanes, the tracks below them and the stations with their size"""
     for _ in range(4):
         found = clashes(sections); log("Bahnen zu nah", [round(c[0]) for c in found])
         done = set()
@@ -156,8 +161,8 @@ def lanes(rail, stations, stops, roads, water, log=print):
     size = {}
     for c, ends in at.items():
         h = max(half(sections[i][1]) for i, _ in ends)
-        if h > 5: size[c] = round(h + .4, 1)
-    return out, [dict(path=text(q), half=round(half(k), 2), routes=r) for q, k, r in sections], {k: [*v, size.get(tuple(v), 5)] for k, v in stations.items()}
+        if h > BASE: size[c] = round(h + .4, 1)
+    return out, [dict(path=text(q), half=round(half(k), 2), routes=r) for q, k, r in sections], {k: [*v, size.get(tuple(v), BASE)] for k, v in stations.items()}
 
 def apply(pack):
     roads = [read("M" + p) for t in pack["roads"] for p in t["path"][1:].split("M")]
