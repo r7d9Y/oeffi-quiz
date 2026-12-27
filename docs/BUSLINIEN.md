@@ -1,6 +1,6 @@
 # Wiener Stadtbuslinien
 
-Die Option „Schnellverbindungen + Bims + Busse“ gibt es nur für das Gebiet Wien. Sie ergänzt 119 Tageslinien (A und B) und rund 1.200 zusätzliche Haltestellen. Nachtbusse, Rufbusse ohne Fahrplandaten und der Friedhofsbus fehlen.
+Die Option „Schnellverbindungen/Bims/Busse“ gibt es nur für das Gebiet Wien. Sie ergänzt 119 Tageslinien (A und B) und rund 1.200 zusätzliche Haltestellen. Rufbusse ohne Fahrplandaten und der Friedhofsbus fehlen; die Nachtlinien haben eine [eigene Karte](NACHTLINIEN.md).
 
 ## Quellen
 

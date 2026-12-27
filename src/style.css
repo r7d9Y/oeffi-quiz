@@ -328,6 +328,15 @@ input:focus-visible {
   outline: 2px solid var(--success-color);
   outline-offset: 2px;
 }
+.region-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--button-color);
+  color: var(--text-color);
+}
 .settings-dialog fieldset + fieldset {
   margin-top: 16px;
 }
@@ -536,6 +545,10 @@ input:focus-visible {
 .dense-map .station-dot.major { stroke-width: 1.7; }
 .dense-map .map-stop:focus-visible .station-dot { stroke-width: 1.6; }
 @media (hover: hover) { .dense-map .map-stop:hover .station-dot { stroke-width: 1.6; } }
+.town-map .station-dot,
+.town-map .station-dot.interchange { stroke-width: 1.2; }
+.town-map .map-stop:focus-visible .station-dot { stroke-width: 2.2; }
+@media (hover: hover) { .town-map .map-stop:hover .station-dot { stroke-width: 2.2; } }
 .regional-map .station-dot,
 .regional-map .station-dot.interchange { stroke-width: 1.6; }
 .regional-map .station-dot.minor { stroke-width: 0.8; }

@@ -84,6 +84,7 @@ const railStops = computed(() => new Set(
   props.selection.routes.filter((route) => route.mode !== "tram").flatMap((route) => route.stopIds),
 ));
 function markerRadius(id) {
+  if (activeMap.value.stopRadius) return activeMap.value.stopRadius;
   // The regional plan is dense: symbols keep the size of the printed plan.
   if (activeMap.value.regional) return railStops.value.has(id) ? 5.2 : 2.7;
   if (activeMap.value.dense) return 2.3;
@@ -95,12 +96,12 @@ function markerRadius(id) {
 }
 // A click counts for the nearest station within this distance; fingers get more room.
 function hitRadius() {
-  const units = activeMap.value.regional ? 12 : activeMap.value.dense ? 6 : activeMap.value.symbolScale ? 8 : 36;
+  const units = activeMap.value.stopRadius ? 14 : activeMap.value.regional ? 12 : activeMap.value.dense ? 6 : activeMap.value.symbolScale ? 8 : 36;
   return Math.max(units, (finger ? 24 : 18) / liveScale.value);
 }
 function interchangeTransform(id) {
   const p = activeMap.value.positions[id];
-  return `translate(${p.x} ${p.y}) scale(${activeMap.value.symbolScale || activeMap.value.regional || activeMap.value.dense ? 1 : 1.18}) translate(${-p.x} ${-p.y})`;
+  return `translate(${p.x} ${p.y}) scale(${activeMap.value.stopRadius || activeMap.value.symbolScale || activeMap.value.regional || activeMap.value.dense ? 1 : 1.18}) translate(${-p.x} ${-p.y})`;
 }
 let animation = null;
 function stopAnimation() {
@@ -322,7 +323,7 @@ const tooltip = computed(() => {
   <div class="map-canvas">
     <svg
       ref="svg"
-      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional, 'dense-map': activeMap.dense }"
+      :class="{ 'combined-map': activeMap.symbolScale, 'regional-map': activeMap.regional, 'dense-map': activeMap.dense, 'town-map': activeMap.stopRadius }"
       aria-label="Interaktiver Netzplan. Stationen mit Tab auswählen und mit Enter bestätigen."
       @pointerdown="down"
       @pointermove="move"

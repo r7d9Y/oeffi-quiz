@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, shallowRef, watch, onMounted } from "vue";
 import TransitMap from "./components/TransitMap.vue";
-import { cityNetwork, loadBusNetwork, regionalNetwork } from "./data/catalog.js";
+import { TOWNS, cityNetwork, loadBusNetwork, loadNightNetwork, loadTown, regionalNetwork } from "./data/catalog.js";
 import { selectRapidNetwork } from "./domain/network.js";
 import { DIFFICULTIES } from "./domain/game.js";
 import { readSaved, writeSaved } from "./domain/storage.js";
@@ -13,22 +13,37 @@ try {
   /* Storage is optional. */
 }
 const saved = readSaved(storage);
-// "at-vienna" restricts the quiz to the city; an empty ID is Vienna plus surroundings.
-// New visitors start in the city; an explicitly saved empty ID keeps the larger area.
-const regionId = ref(saved.settings.regionId === "" ? "" : "at-vienna");
-// Rapid transit, plus trams, plus city buses. The buses exist for Vienna only.
+// Vienna, Vienna plus surroundings (an empty ID) or one of the towns with city buses.
+const REGIONS = { "at-vienna": "Wien", "": "Wien und Umland", ...TOWNS };
+// New visitors start in the city.
+const regionId = ref(
+  Object.hasOwn(REGIONS, saved.settings.regionId ?? "at-vienna")
+    ? saved.settings.regionId ?? "at-vienna"
+    : "at-vienna",
+);
+const POOLS = {
+  rapid: "Schnellverbindungen",
+  trams: "Schnellverbindungen/Bims",
+  buses: "Schnellverbindungen/Bims/Busse",
+  night: "Nachtlinien",
+};
+// City buses and night lines only exist on the Vienna map.
+const CITY_POOLS = ["buses", "night"];
 const pool = ref(
-  ["rapid", "trams", "buses"].includes(saved.settings.pool)
+  Object.hasOwn(POOLS, saved.settings.pool ?? "")
     ? saved.settings.pool
     : saved.settings.includeTrams === true ? "trams" : "rapid",
 );
-if (!regionId.value && pool.value === "buses") pool.value = "trams";
-const busNetwork = shallowRef(null),
+if (!regionId.value && CITY_POOLS.includes(pool.value)) pool.value = "trams";
+// Larger maps are only fetched once somebody selects them.
+const loaded = shallowRef({}),
   loading = ref(false),
   loadFailed = ref(false);
+const extraMap = (region, choice) =>
+  Object.hasOwn(TOWNS, region) ? region : region && CITY_POOLS.includes(choice) ? choice : "";
 const network = computed(() => {
   if (!regionId.value) return regionalNetwork;
-  return pool.value === "buses" && busNetwork.value ? busNetwork.value : cityNetwork;
+  return loaded.value[extraMap(regionId.value, pool.value)] ?? cityNetwork;
 });
 const difficulty = ref(
   DIFFICULTIES[saved.settings.difficulty]
@@ -38,31 +53,11 @@ const difficulty = ref(
 const draftDifficulty = ref(difficulty.value),
   draftPool = ref(pool.value);
 const draftRegion = ref(regionId.value);
-const REGIONS = { "at-vienna": "Wien", "": "Wien und Umland" };
-const POOLS = {
-  rapid: "Schnellverbindungen",
-  trams: "Schnellverbindungen + Bims",
-  buses: "Schnellverbindungen + Bims + Busse",
-};
-// City buses only exist on the Vienna map: choosing them switches to it.
-const draftPools = computed(() =>
-  Object.entries(POOLS).map(([id, name]) =>
-    [id, id === "buses" && !draftRegion.value ? `${name} (nur Wien)` : name]),
-);
 watch(draftRegion, (region) => {
-  if (!region && draftPool.value === "buses") draftPool.value = "trams";
+  if (!region && CITY_POOLS.includes(draftPool.value)) draftPool.value = "trams";
 });
 watch(draftPool, (id) => {
-  if (id === "buses" && !draftRegion.value) draftRegion.value = "at-vienna";
-});
-const poolDescription = computed(() => {
-  const rail = draftRegion.value
-    ? "U-Bahn, S-Bahn und Badner Bahn in Wien"
-    : "U-Bahn, S-Bahn, Regionalzüge und Badner Bahn";
-  if (draftPool.value === "rapid") return `${rail}.`;
-  if (draftPool.value === "buses")
-    return `${rail}, dazu alle Straßenbahnen und alle Stadtbuslinien (A und B). Sehr groß: rund 1.700 Stationen.`;
-  return `${rail}, dazu alle Wiener Straßenbahnen.`;
+  if (!draftRegion.value && CITY_POOLS.includes(id)) draftRegion.value = "at-vienna";
 });
 const dark = ref(
   saved.settings.theme
@@ -77,7 +72,7 @@ const selection = computed(() =>
   selectRapidNetwork(network.value, {
     regionId: regionId.value,
     includeTrams: pool.value !== "rapid",
-    includeBuses: pool.value === "buses",
+    includeBuses: Boolean(extraMap(regionId.value, pool.value)),
   }),
 );
 function persist() {
@@ -161,12 +156,13 @@ function openSettings() {
   draftPool.value = pool.value;
   settingsDialog.value.showModal();
 }
-async function loadBuses() {
-  if (busNetwork.value) return true;
+async function loadMap(id) {
+  if (!id || loaded.value[id]) return true;
   loading.value = true;
   loadFailed.value = false;
   try {
-    busNetwork.value = await loadBusNetwork();
+    const map = await (id === "buses" ? loadBusNetwork() : id === "night" ? loadNightNetwork() : loadTown(id));
+    loaded.value = { ...loaded.value, [id]: map };
   } catch {
     loadFailed.value = true;
   }
@@ -175,7 +171,7 @@ async function loadBuses() {
 }
 async function applySettings() {
   if (loading.value) return;
-  if (draftPool.value === "buses" && !(await loadBuses())) return;
+  if (!(await loadMap(extraMap(draftRegion.value, draftPool.value)))) return;
   regionId.value = draftRegion.value;
   pool.value = draftPool.value;
   difficulty.value = draftDifficulty.value;
@@ -184,7 +180,10 @@ async function applySettings() {
   begin();
 }
 onMounted(async () => {
-  if (pool.value === "buses" && !(await loadBuses())) pool.value = "trams";
+  if (!(await loadMap(extraMap(regionId.value, pool.value)))) {
+    regionId.value = "at-vienna";
+    pool.value = "trams";
+  }
   begin();
 });
 </script>
@@ -313,26 +312,18 @@ onMounted(async () => {
       </p>
       <hr />
       <fieldset>
-        <legend>Gebiet:</legend>
-        <div class="option-switch">
-          <label
-            v-for="(name, id) in REGIONS"
-            :key="id"
-            :class="{ active: draftRegion === id }"
-            ><input
-              type="radio"
-              v-model="draftRegion"
-              :value="id"
-              name="region"
-            /><span>{{ name }}</span></label
-          >
-        </div>
+        <legend><label for="region">Gebiet:</label></legend>
+        <select id="region" v-model="draftRegion" class="region-select">
+          <option v-for="(name, id) in REGIONS" :key="id" :value="id">
+            {{ name }}
+          </option>
+        </select>
       </fieldset>
-      <fieldset>
+      <fieldset v-if="!Object.hasOwn(TOWNS, draftRegion)">
         <legend>Netz:</legend>
         <div class="option-switch">
           <label
-            v-for="[id, name] in draftPools"
+            v-for="(name, id) in POOLS"
             :key="id"
             :class="{ active: draftPool === id }"
             ><input
@@ -343,15 +334,14 @@ onMounted(async () => {
             /><span>{{ name }}</span></label
           >
         </div>
-        <p class="setting-description">{{ poolDescription }}</p>
       </fieldset>
       <hr />
       <p v-if="loadFailed" role="alert" class="setting-description">
-        Die Buskarte konnte nicht geladen werden. Bitte noch einmal versuchen.
+        Die Karte konnte nicht geladen werden. Bitte noch einmal versuchen.
       </p>
       <button class="restart-button" :disabled="loading" @click="applySettings">
         {{
-          loading ? "Buskarte wird geladen …" :
+          loading ? "Karte wird geladen …" :
           draftDifficulty !== difficulty ||
           draftPool !== pool ||
           draftRegion !== regionId
@@ -375,6 +365,10 @@ onMounted(async () => {
           <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~" target="_blank" rel="noopener noreferrer">ÖBB</a>,
           jeweils
           <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+        </p>
+        <p>
+          Stadtbusse außerhalb Wiens und Flüsse:
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a>, ODbL.
         </p>
         <p>
           Schematische Anordnung nach Netzplänen von Wiener Linien und VOR.

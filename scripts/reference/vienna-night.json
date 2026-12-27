@@ -1,0 +1,186 @@
+{
+ "sameStop": {},
+ "planLabels": {
+  "Landstraße (Wien Mitte)": [
+   "Landstraße (Bahnhof Wien Mitte)"
+  ],
+  "Zillbauerplatz": [
+   "Schilfweg"
+  ],
+  "Rudolfsheim, Anschützgasse": [
+   "Rudofsheim, Anschützgasse"
+  ]
+ },
+ "sBahn": {
+  "S1": [
+   "Liesing",
+   "Atzgersdorf",
+   "Hetzendorf",
+   "Bahnhof Meidling",
+   "Matzleinsdorfer Platz",
+   "Südtiroler Platz Hauptbahnhof",
+   "Quartier Belvedere",
+   "Rennweg",
+   "Landstraße (Wien Mitte)",
+   "Praterstern",
+   "Traisengasse",
+   "Handelskai",
+   "Floridsdorf",
+   "Siemensstraße",
+   "Leopoldau"
+  ],
+  "S2": [
+   "Liesing",
+   "Atzgersdorf",
+   "Hetzendorf",
+   "Bahnhof Meidling",
+   "Matzleinsdorfer Platz",
+   "Südtiroler Platz Hauptbahnhof",
+   "Quartier Belvedere",
+   "Rennweg",
+   "Landstraße (Wien Mitte)",
+   "Praterstern",
+   "Traisengasse",
+   "Handelskai",
+   "Floridsdorf",
+   "Siemensstraße",
+   "Leopoldau"
+  ],
+  "S3": [
+   "Liesing",
+   "Atzgersdorf",
+   "Hetzendorf",
+   "Bahnhof Meidling",
+   "Matzleinsdorfer Platz",
+   "Südtiroler Platz Hauptbahnhof",
+   "Quartier Belvedere",
+   "Rennweg",
+   "Landstraße (Wien Mitte)",
+   "Praterstern",
+   "Traisengasse",
+   "Handelskai",
+   "Floridsdorf",
+   "Brünner Straße",
+   "Jedlersdorf",
+   "Strebersdorf"
+  ],
+  "S7": [
+   "Südtiroler Platz Hauptbahnhof",
+   "Kaiserebersdorf",
+   "Schwechat"
+  ],
+  "S45": [
+   "Hütteldorf",
+   "Penzing",
+   "Breitensee",
+   "Ottakring",
+   "Hernals",
+   "Gersthof",
+   "Krottenbachstraße",
+   "Oberdöbling",
+   "Heiligenstadt",
+   "Handelskai"
+  ],
+  "S80": [
+   "Hütteldorf",
+   "Speising",
+   "Bahnhof Meidling",
+   "Matzleinsdorfer Platz",
+   "Südtiroler Platz Hauptbahnhof",
+   "Simmering",
+   "Haidestraße",
+   "Praterkai",
+   "Stadlau",
+   "Erzherzog-Karl-Straße",
+   "Hirschstetten",
+   "Aspern Nord"
+  ]
+ },
+ "badnerBahn": [
+  "Oper/Karlsplatz",
+  "Resselgasse",
+  "Paulanergasse",
+  "Mayerhofgasse",
+  "Johann-Strauß-Gasse",
+  "Laurenzgasse",
+  "Kliebergasse",
+  "Matzleinsdorfer Platz",
+  "Eichenstraße",
+  "Flurschützstraße",
+  "Aßmayergasse",
+  "Dörfelstraße",
+  "Bahnhof Meidling",
+  "Schedifkaplatz",
+  "Schöpfwerk",
+  "Gutheil-Schoder-Gasse",
+  "Inzersdorf Lokalbahn",
+  "Neu Erlaa",
+  "Schönbrunner Allee",
+  "Vösendorf-Siebenhirten",
+  "Karlsplatz"
+ ],
+ "splitSymbols": [],
+ "extraLines": [],
+ "symbolOwners": [
+  [
+   "Wienflussaufsicht",
+   [
+    122,
+    894
+   ]
+  ],
+  [
+   "Siebenhirten",
+   [
+    727,
+    1627
+   ]
+  ],
+  [
+   "Kaisermühlenstraße",
+   [
+    1716,
+    736
+   ]
+  ],
+  [
+   "Donaustadtbrücke",
+   [
+    1705.3,
+    730.7
+   ]
+  ],
+  [
+   "Quartier Belvedere",
+   [
+    1318,
+    1168
+   ]
+  ],
+  [
+   "Speising",
+   [
+    416,
+    1238
+   ]
+  ],
+  [
+   "Zillbauerplatz",
+   [
+    1847,
+    805
+   ]
+  ]
+ ],
+ "noStation": [
+  [
+   1350.8,
+   887.3
+  ]
+ ],
+ "handPlaced": {},
+ "notInPlan": [
+  "Welingergasse",
+  "Raxstraße, Betriebsgarage"
+ ]
+}

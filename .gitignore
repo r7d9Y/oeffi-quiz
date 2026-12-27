@@ -15,3 +15,6 @@ __pycache__/
 .claude/
 Claude outputs/
 public/linienpruefung.html
+
+# Network plans are copyrighted and only read locally
+*.pdf

@@ -20,7 +20,7 @@ Each JSON pack has `schemaVersion: 1`, a stable `id`, a display `name`, optional
 4. Run `npm run validate:data`, `npm test`, and `npm run build`.
 5. Check the map visually and play at least one complete round.
 
-Tram routes are added when “Schnellverbindungen + Bims” is selected. Metro and rail routes are always included. City buses are added by “Schnellverbindungen + Bims + Busse”, which exists for Vienna only; see [BUSLINIEN.md](BUSLINIEN.md). To extend Vienna, add routes/stops to its existing pack and extend its map geometry as needed.
+Tram routes are added when “Schnellverbindungen/Bims” is selected. Metro and rail routes are always included. City buses are added by “Schnellverbindungen/Bims/Busse”, which exists for Vienna only; see [BUSLINIEN.md](BUSLINIEN.md). To extend Vienna, add routes/stops to its existing pack and extend its map geometry as needed.
 
 ## Shared stops and boundaries
 

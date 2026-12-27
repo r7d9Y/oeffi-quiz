@@ -77,3 +77,17 @@ test('the bus view draws selected lines only and marks where trains leave the ci
     assert.ok(p.x>x && p.y>y && p.x<x+w && p.y<y+h,s.name);
   }
 });
+test('U-Bahn and S-Bahn stations touch every railway line that stops there',()=>{
+  const inside=(x,y,ring)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[d,e]=ring[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c;}return c;};
+  const pairs=path=>{const n=numbers(path);return Array.from({length:n.length/2},(_,i)=>[n[2*i],n[2*i+1]]);};
+  const tracks=map.segments.filter(s=>s.layer===undefined||s.layer>12).map(s=>[s.routeIds,pairs(s.path)]);
+  for (const name of ['Quartier Belvedere','Praterkai']) {
+    const stop=buses.stops.find(s=>s.name===name), rings=map.stationShapes[stop.id].path.split('Z').filter(Boolean).map(pairs);
+    for (const route of buses.routes.filter(r=>r.mode==='rail'&&r.stopIds.includes(stop.id))) {
+      const hit=tracks.some(([ids,line])=>ids.includes(route.id)&&line.slice(1).some(([x,y],i)=>{
+        const [a,b]=line[i];return Array.from({length:201},(_,k)=>k/200).some(t=>rings.some(r=>inside(a+(x-a)*t,b+(y-b)*t,r)));
+      }));
+      assert.ok(hit,`${name} ${route.name}`);
+    }
+  }
+});
