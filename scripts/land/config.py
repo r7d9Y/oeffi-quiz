@@ -54,12 +54,12 @@ LANDS = {
         name="Oberösterreich", iso="AT-4", lat=48.1, box=(47.45, 12.7, 48.8, 15.05),
         # Linz has a file of its own; the neighbours run lines to places like Mondsee, Weyer and Sandl.
         gtfs=["*_gtfs_ooevv_*.zip", "*_gtfs_esg_*.zip", "*_gtfs_flex_salzburgverkehr_*.zip", "*_gtfs_vor_*.zip", "*_gtfs_flex_verbundlinie_*.zip"],
-        # Local railways that are missing in the file of the railways: number -> name and kind, None leaves a line out.
-        rail_gtfs={"*_gtfs_ooevv_*.zip": {"143": ("LILO", "R"), "160": ("Vorchdorferbahn", "R"), "161": ("Traunseetram", "R"), "180": ("Atterseebahn", "R")},
+        # Local railways that are missing in the file of the railways: number -> name and kind (T is a tram), None leaves a line out.
+        rail_gtfs={"*_gtfs_ooevv_*.zip": {"143": ("LILO", "R"), "160": ("Vorchdorferbahn", "R"), "161": ("Traunseetram", "T"), "180": ("Atterseebahn", "R")},
                    "*_gtfs_flex_salzburgverkehr_*.zip": {"LEX11": ("LEX11", "REX")}},
         town=r"Linz Linien|Wels Linien|Stadtbetriebe Steyr",
         town_lines=r"^(51[123]|63[1-4]|72[1-9]) |CITYBUS|Stadtbus|^657 Ortsverkehr",
-        not_tram="50", # the Pöstlingbergbahn is a mountain railway
+        not_tram="50", # the Pöstlingbergbahn is in special/oberoesterreich.json
         skip=r"SE", # replaces trams for the time of building works
         lines={},
         river=("Donau", r"^Donau$", (48.1, 48.7)),

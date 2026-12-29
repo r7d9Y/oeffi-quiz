@@ -31,6 +31,7 @@ Der Generator erzeugt `src/data/networks/ostregion.json` und die Linienübersich
 - `plan-symbols.json` enthält Lage und Größe der Stationssymbole. `scripts/vor_layout.py` ordnet sie den Namen entlang der Strecke zu und bricht ab, wenn Anzahl oder Reihenfolge nicht passen, ein Symbol doppelt vergeben wird oder übrig bleibt.
 - Jedes Haltemuster wird entlang dieser Strecken verfolgt. Ausgelassene Halte erzeugen dadurch keine Abkürzungen.
 - `planAdditions` in `supplement.json` ergänzt Stationen, die der Plan zeigt, der Fahrplandatensatz aber nicht (Himberg, Neufeld, Müllendorf, Draßburg, Baumgarten) oder nur unter anderen Linien führt (St. Pantaleon).
+- Wachaubahn, Reblaus-Express und der Ast Alt-Nagelberg–Heidenreichstein der Waldviertelbahn stehen nicht im VOR-Plan. Ihre Halte (VOR-Fahrplandaten 2027) sind in `supplement.json` ergänzt, ihre Lage ist in `vor_plan.py` frei gewählt.
 - `scripts/tram_layout_regional.py` ordnet die Straßenbahnen im Stil des Wiener-Linien-Gesamtnetzplans an: waagrecht, senkrecht oder in 45 Grad, gemeinsame Strecken nebeneinander. `scripts/tram_warp.py` liefert dafür die Ausgangslage.
 - `python3 scripts/check-parallel.py` prüft, dass keine Straßenbahn unter einer parallelen U-Bahn, S-Bahn oder der Badner Bahn verschwindet.
 

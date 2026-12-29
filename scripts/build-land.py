@@ -77,7 +77,7 @@ def build(tag, place, roads, town, lines, sections_, tracks_lines, bus_exits, ra
             if near < 13 and (bx - ax) * (cx - bx) + (by - ay) * (cy - by) < -.5 * math.dist(way[i - 1], way[i]) * math.dist(way[i], way[i + 1]): way[i:i + 1] = (octi(way[i + 1], way[i - 1]) if near == math.dist(way[i - 1], way[i]) else octi(way[i - 1], way[i + 1]))[1:-1] # the long leg stays
             i += 1
         ids = sorted(sections_[a, b]); sections.append((way, {kind(i) for i in ids}, ids))
-    busstops = [[n, *T(i)] for i, n in enumerate(names) if not isinstance(n, tuple)]; stations = {n: T(i) for i, n in enumerate(names) if isinstance(n, tuple)}; big = {k for n, v in tracks_lines.items() if kind(n) not in "TFW" for k in v}; base = {n: TRAM for n in stations if n[0] == "t" and n not in big and tag != "bahn"}
+    busstops = [[n, *T(i)] for i, n in enumerate(names) if not isinstance(n, tuple)]; stations = {n: T(i) for i, n in enumerate(names) if isinstance(n, tuple)}; big = {k for n, v in tracks_lines.items() if kind(n) not in "TFW" for k in v}; base = {n: TRAM for n in stations if n not in big and tag != "bahn"}
     roads_ = [p for t in tiles.values() for p in t]; points = [(x, y, STOP) for _, x, y in busstops] + [(*p, base.get(n, lanes.BASE)) for n, p in stations.items()]
     lane, track, sized = lanes.draw(sections, stations, points, roads_, river, kind, base=base)
     pack = dict(stops=busstops, stations=stations, known=list(stations), roads=[dict(path="".join(lanes.text(p) for p in t)) for _, t in sorted(tiles.items())])
@@ -222,7 +222,7 @@ if os.path.exists(special):
             if k not in place: place[k] = p; label[name] = k
             if not isinstance(k, tuple): grown.add(k)
             way.append(k)
-        name = "f|" + line["name"]; land.kinds[name] = {"ship": "W", "train": "R"}.get(line["kind"], "F"); targets = [(special_edges, special_lines)] + ([(rack_edges, rack_lines)] if line["kind"] in ("rack", "train") else [])
+        name = "f|" + line["name"]; land.kinds[name] = {"ship": "W", "train": "R", "tram": "T"}.get(line["kind"], "F"); targets = [(special_edges, special_lines)] + ([(rack_edges, rack_lines)] if line["kind"] in ("rack", "train") else [])
         for e, l in targets:
             inside = [k for k in way if k in place]
             if len(set(inside)) > 1: l[name] = list(dict.fromkeys(inside))
@@ -262,7 +262,10 @@ leaving = lambda *parts: [(k, v) for x in parts for k, v in x.items()]
 if beyond: special_lines.update({n: [k for k, v in beyond.items() if any(m == n for m, _ in v)] for v in beyond.values() for n, _ in v if n not in special_lines})
 only = lambda *l: {k: place[k] for x in l for v in x.values() for k in v}
 pick = [x for x in ("--rail", "--trams", "--buses") if x in sys.argv] or ["--rail", "--trams", "--buses"]
-if "--rail" in pick: out["rapid"] = build("bahn", {**{("r", n): p for n, p in rail_pos.items()}, **only(rack_lines)}, [], [], [], together(rails, rack_edges), {**rail_stops, **rack_lines}, {}, leaving(stations), land)
+# A tram that the timetable counts as a railway (Traunseetram) is not on the railway map.
+trains = {n: v for n, v in rail_stops.items() if land.kinds[n] != "T"}; tracks = {e: own for e, r in rails.items() if (own := {x for x in r if land.kinds[x] != "T"})}
+on = {k for e in tracks for k in e} | {k for v in trains.values() for k in v}
+if "--rail" in pick: out["rapid"] = build("bahn", {**{("r", n): p for n, p in rail_pos.items() if ("r", n) in on}, **only(rack_lines)}, [], [], [], together(tracks, rack_edges), {**trains, **rack_lines}, {}, leaving(stations), land)
 if "--trams" in pick and tram_lines: out["trams"] = build("bim", {**{("r", n): p for n, p in rail_pos.items()}, **only(tram_lines, special_lines)}, [], [], [], together(rails, tram_edges, special_edges), {**rail_stops, **{n: list(v) for n, v in tram_lines.items()}, **special_lines}, {}, leaving(stations, beyond), land)
 if "--buses" in pick: out["buses"] = build("alle", place, roads, town, lines, everything, {**rail_stops, **{n: list(v) for n, v in tram_lines.items()}, **special_lines}, {to(k): v for k, v in leaves.items()}, leaving(stations, beyond), land)
 for m in ("rapid", "trams", "buses"):

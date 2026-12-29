@@ -23,7 +23,9 @@ Benötigt werden Python mit numpy, scipy und shapely, g++ und im Projektordner d
 
 `scripts/land/special/<land>.json` enthält Bergbahnen und Schiffe mit Stationen und Quelle. Buslinien, die kein Verbund veröffentlicht, stehen in einer eigenen Datei und werden mit `osm_lines` eingebunden, bisher der Walserbus im Kleinwalsertal (OpenStreetMap). Liegt ein Halt jenseits der Grenze, geht die Linie dort gepunktet weiter.
 
-Museumsbahnen haben dort die Art `train` und werden wie Regionalzüge gezeichnet. Bahnhöfe, die der Fahrplan wegen einer Sperre auslässt, stehen in `config.py` unter `rail_add`, zum Beispiel Mittersill–Krimml.
+Pöstlingbergbahn und Museumstramway haben dort die Art `tram` und sind rot wie die anderen Bims. Museumsbahnen haben dort die Art `train` und werden wie Regionalzüge gezeichnet. Bahnhöfe, die der Fahrplan wegen einer Sperre auslässt, stehen in `config.py` unter `rail_add`, zum Beispiel Mittersill–Krimml.
+
+Führt der Fahrplan eine Bim als Bahn, bekommt sie in `config.py` unter `rail_gtfs` die Art `T`, bisher die Traunseetram in Gmunden. Sie ist dann rot und fehlt auf der Karte `rapid`.
 
 Führt der Fahrplan mehrere Orte als eine Haltestelle, trennt sie `platforms` in `config.py` nach Steigen, zum Beispiel die drei Halte am Pichlinger See in Linz.
 

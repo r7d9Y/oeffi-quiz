@@ -19,6 +19,11 @@ test('regional lines reach their outer and cross-border terminals',()=>{
     assert.ok(stopsOf(route).includes(terminal),route+' → '+terminal);
   }
 });
+test('excursion trains are on the map with all their stops',()=>{
+  for(const [route,count,from,to] of [['Wachaubahn',14,'Krems','Weitenegg'],['Reblaus-Express',10,'Retz','Drosendorf'],['Waldviertelbahn',5,'Alt-Nagelberg','Heidenreichstein']]) {
+    const own=stopsOf(route); assert.equal(own.length,count); assert.equal(own[0],from); assert.equal(own.at(-1),to);
+  }
+});
 test('only stations inside the VOR tariff area are part of the quiz',()=>{
   const all=[...names.values()];
   for(const outside of ['Asten-Fisching','Linz/Donau Pichling','Linz/Donau Ebelsberg','České Velenice','Znojmo','Břeclav','Devínska Nová Ves','Bratislava hlavná stanica','Hegyeshalom pályaudvar','Fertőszentmiklós pályaudvar','Fehring','Szentgotthárd']) assert.ok(!all.includes(outside),outside);

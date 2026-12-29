@@ -15,7 +15,7 @@ const expected = {
   names: ['Bregenz','Bregenz Hafen','Langen am Arlberg','Schruns','Dornbirn Treffpunkt an der Ach','Lech Schlosskopf','Pfänder Bergstation','Riezlern Walserschanz','Mittelberg Höfle','Damüls Kirchdorf'], gone: /^(Vaduz|Schaan|Ruggell|Buchs|Lindau|St\. Margrethen)/ },
   kaernten: { stations: 97, stops: 2800, exits: 7,
   names: ['Klagenfurt Hauptbahnhof','Villach Hauptbahnhof','Klagenfurt Heiligengeistplatz','St. Veit an der Glan','St. Paul im Lavanttal','Feistritz an der Drau Ortsmitte','Thörl-Maglern','Maria Luggau Ort','Pöckstein-Zwischenwässern','Klagenfurt Schiffsanlegestelle'], gone: /^(Lienz|Nikolsdorf|Tarvisio|Jesenice|Maribor|Weststeiermark|Neumarkt|Bad Gastein|Böckstein|Mikro ÖV|SEV|TP )/ },
-  oberoesterreich: { stations: 297, stops: 4700, exits: 13,
+  oberoesterreich: { stations: 272, stops: 4700, exits: 13,
   names: ['Linz Hauptbahnhof','Linz Rudolfstraße','Linz Bergbahnhof/Talstation','Linz Urfahr','Leonding','Vorchdorf Lindacher Straße Bahnhaltestelle','Attersee','Gmunden Rathausplatz','Mondsee Busterminal (Franz-Kreutzberger-Straße)','Maria Neustift Ortsmitte','Wels Hauptbahnhof','Linz Pöstlingberg'], gone: /^(Passau|Salzburg|Straßwalchen Bahnhof|St\. Valentin|TP )/ },
   tirol: { stations: 110, stops: 3500, exits: 9, names: ['Innsbruck Hauptbahnhof','Reutte in Tirol','Lienz','Kals am Großglockner Lucknerhaus','St. Anton am Arlberg','Hopfgarten in Defereggen Gemeindeamt','Mayrhofen','Wörgl Franz Grillparzer-Straße/Skaterpark'], gone: /^(Mittenwald|Garmisch|Brennero|Mittersill|Leogang|Lofer|Füssen|TP )/ },
   salzburg: { stations: 129, stops: 2300, exits: 8,
@@ -77,3 +77,14 @@ for (const file of readdirSync(folder).filter(n=>n.endsWith('.json'))) {
     });
   }
 }
+test('Traunseetram, Pöstlingbergbahn and Museumstramway are trams: red on the tram and bus map, not on the railway map',()=>{
+  for (const [id,name,count] of [['oberoesterreich','Traunseetram',27],['oberoesterreich','Pöstlingbergbahn',15],['steiermark','Museumstramway',5]]) {
+    const land = JSON.parse(readFileSync(new URL(id+'.json',folder)));
+    assert.ok(!landNetwork(land,id,'rapid').routes.some(r=>r.name===name),name);
+    for (const pool of ['trams','buses']) {
+      const {routes,map} = landNetwork(land,id,pool), line = routes.find(r=>r.name===name), other = routes.find(r=>r.mode==='tram'&&r.name==='1');
+      assert.equal(line.mode,'tram',name); assert.equal(line.color,other.color); assert.equal(line.stopIds.length,count);
+      const own = map.segments.filter(s=>s.routeIds.includes(line.id)); assert.ok(own.length); assert.ok(own.every(s=>s.color===line.color));
+    }
+  }
+});

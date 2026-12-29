@@ -9,7 +9,7 @@ WIDTHS={'S':5.4,'R':4.7,'REX':4.7,'CJX':4.7,'PINK':7,'S45':7,'U1':7,'U2':7,'U3':
 PREFERENCE={'S':['S','PINK','S45','REX'],'R':['R','REX','S','CJX'],'REX':['REX','CJX','R','S'],'CJX':['CJX','REX','R','S']}
 def kind(name):
     if name in('S45','BB') or name[0]=='U':return name
-    return next(k for k in('CJX','REX','R','S') if name.startswith(k))
+    return next((k for k in('CJX','REX','R','S') if name.startswith(k)),'R') # excursion trains have a name
 def symbol(x,y,w,h):
     """Centre, half axis and radius of a printed station symbol."""
     if abs(w-h)<1.9 and w>12.7:

@@ -3,8 +3,8 @@ import { computed, ref, shallowRef, watch, onMounted } from "vue";
 import TransitMap from "./components/TransitMap.vue";
 import { LANDS, TRAM_LANDS, cityNetwork, loadBusNetwork, loadLand, loadNightNetwork, loadRegionNetwork, regionalNetwork, tramNetwork } from "./data/catalog.js";
 import { selectRapidNetwork } from "./domain/network.js";
-import { DIFFICULTIES } from "./domain/game.js";
-import { readSaved, writeSaved } from "./domain/storage.js";
+import { DIFFICULTIES, ROUND_LENGTHS } from "./domain/game.js";
+import { clearRound, readRound, readSaved, writeProgress, writeRound, writeSaved } from "./domain/storage.js";
 import { useQuiz } from "./composables/useQuiz.js";
 let storage;
 try {
@@ -58,6 +58,12 @@ const difficulty = ref(
     ? saved.settings.difficulty
     : "standard",
 );
+const roundLength = ref(
+  ROUND_LENGTHS.includes(saved.settings.roundLength)
+    ? saved.settings.roundLength
+    : 0,
+);
+const draftLength = ref(roundLength.value);
 const draftDifficulty = ref(difficulty.value),
   draftPool = ref(pool.value);
 const draftRegion = ref(regionId.value);
@@ -96,6 +102,7 @@ function persist() {
       regionId: regionId.value,
       pool: pool.value,
       difficulty: difficulty.value,
+      roundLength: roundLength.value,
       theme: dark.value ? "dark" : "light",
     },
     results: results.value,
@@ -119,11 +126,13 @@ const {
   feedback,
   award,
   start,
+  resume,
   choose,
   skipQuestion,
   showHint,
 } = useQuiz((finished, seconds) => {
-  results.value = [
+  // Practice is not a result of its own.
+  if (!round.practice) results.value = [
     {
       id: `${Date.now()}`,
       networkName: REGIONS[regionId.value],
@@ -158,17 +167,38 @@ const progress = computed(() =>
     ? (game.value.index / game.value.queue.length) * 100
     : 0,
 );
-function begin() {
+// The round in progress goes on after a reload.
+let round = {};
+function begin(ask) {
+  const stopIds = selection.value.stops.map((s) => s.id);
   resultDialog.value?.close();
-  start(
-    selection.value.stops.map((s) => s.id),
-    difficulty.value,
-  );
+  start(stopIds, difficulty.value, ask ? { ask } : { length: roundLength.value });
+  round = { id: `${Date.now()}`, regionId: regionId.value, pool: pool.value, practice: Boolean(ask) };
+  writeRound(storage, round, game.value);
 }
+function resumeOrBegin() {
+  const kept = readRound(storage, {
+    regionId: regionId.value,
+    pool: pool.value,
+    difficulty: difficulty.value,
+    stopIds: selection.value.stops.map((s) => s.id),
+  });
+  if (!kept) return begin();
+  round = kept.round;
+  resume(kept.game, kept.elapsed);
+}
+function keepRound() {
+  if (!game.value) return;
+  if (game.value.done) clearRound(storage);
+  else if (game.value.index || game.value.attempts || game.value.hintUsed) writeProgress(storage, round.id, game.value, elapsed.value);
+}
+watch(game, keepRound);
+window.addEventListener("pagehide", keepRound);
 function openSettings() {
   draftRegion.value = regionId.value;
   draftDifficulty.value = difficulty.value;
   draftPool.value = pool.value;
+  draftLength.value = roundLength.value;
   settingsDialog.value.showModal();
 }
 async function loadMap(id) {
@@ -190,6 +220,7 @@ async function applySettings() {
   regionId.value = draftRegion.value;
   pool.value = draftPool.value;
   difficulty.value = draftDifficulty.value;
+  roundLength.value = draftLength.value;
   persist();
   settingsDialog.value.close();
   begin();
@@ -199,7 +230,7 @@ onMounted(async () => {
     regionId.value = "at-vienna";
     pool.value = "trams";
   }
-  begin();
+  resumeOrBegin();
 });
 </script>
 
@@ -366,6 +397,22 @@ onMounted(async () => {
           >
         </div>
       </fieldset>
+      <fieldset>
+        <legend>Stationen pro Runde:</legend>
+        <div class="difficulty-switch area-switch">
+          <label
+            v-for="count in ROUND_LENGTHS"
+            :key="count"
+            :class="{ active: draftLength === count }"
+            ><input
+              type="radio"
+              v-model="draftLength"
+              :value="count"
+              name="length"
+            /><span>{{ count || "Alle" }}</span></label
+          >
+        </div>
+      </fieldset>
       <hr />
       <p v-if="loadFailed" role="alert" class="setting-description">
         Die Karte konnte nicht geladen werden. Bitte noch einmal versuchen.
@@ -375,6 +422,7 @@ onMounted(async () => {
           loading ? "Karte wird geladen …" :
           draftDifficulty !== difficulty ||
           draftPool !== pool ||
+          draftLength !== roundLength ||
           draftRegion !== regionId
             ? "Anwenden und Neustarten"
             : "Neustarten"
@@ -434,7 +482,9 @@ onMounted(async () => {
       </p>
       <p v-if="difficulty !== 'learn'">{{ game?.score }} Punkte</p>
       <p>Zeit: {{ time }}</p>
-      <button @click="begin">Neustarten</button
+      <button v-if="game?.missed.length" @click="begin(game.missed)">
+        Fehler üben ({{ game.missed.length }})</button
+      ><button @click="begin()">Neustarten</button
       ><button
         @click="
           resultDialog.close();

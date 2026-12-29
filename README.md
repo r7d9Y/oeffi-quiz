@@ -18,7 +18,10 @@ Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.
 - In den Einstellungen oben rechts Gebiet, Netz und Schwierigkeit wählen.
 - Karte zoomen und verschieben (am Handy mit zwei Fingern); Stationen antippen, anklicken oder per Tab und Enter auswählen. Liegen Stationen für den Finger zu eng, zoomt der Tipp zuerst hinein.
 - **Standard:** 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. **Schwierig:** doppelte Punkte, dafür ohne Anzeige der Linien. **Lernmodus:** ohne Punkte.
-- Hinweise und Überspringen ergeben keine Punkte. Einstellungen und die letzten 20 abgeschlossenen Runden bleiben lokal im Browser gespeichert.
+- Hinweise und Überspringen ergeben keine Punkte.
+- **Stationen pro Runde:** alle (Standard), 10, 25 oder 50, zufällig ausgewählt.
+- **Fehler üben:** Nach einer Runde lassen sich die Stationen wiederholen, die nicht auf Anhieb gelungen sind.
+- Eine angefangene Runde geht nach dem Neuladen weiter. Sie bleibt wie die Einstellungen und die letzten 20 abgeschlossenen Runden nur lokal im Browser gespeichert.
 
 ## Karten
 
@@ -27,16 +30,16 @@ Anzahl der Stationen je Gebiet und Netz:
 | Gebiet | Schnellverbindungen | mit Bims | mit Bussen |
 | --- | ---: | ---: | ---: |
 | Wien | 142 | 490 | 1.693 |
-| Ostregion | 585 | 921 | 10.706 |
+| Ostregion | 612 | 948 | 10.728 |
 | Kärnten | 97 | – | 2.884 |
-| Oberösterreich | 297 | 415 | 5.042 |
+| Oberösterreich | 272 | 415 | 5.042 |
 | Salzburg | 131 | – | 2.395 |
 | Steiermark | 210 | 321 | 7.012 |
 | Tirol | 115 | 219 | 3.681 |
 | Vorarlberg | 40 | – | 1.803 |
 
 - **Wien:** U-Bahn, S-Bahn und Badner Bahn, dazu alle Bims und 119 Stadtbuslinien. Nur hier gibt es auch die **Nachtlinien** (680 Stationen): 32 N-Linien mit U-Bahn, S-Bahn und Badner Bahn.
-- **Ostregion:** Wien, Niederösterreich und Burgenland, soweit die Stationen im VOR-Tarifgebiet liegen, mit S-Bahn, Regionalzügen und auf Wunsch allen Regional- und Stadtbussen.
+- **Ostregion:** Wien, Niederösterreich und Burgenland, soweit die Stationen im VOR-Tarifgebiet liegen, mit S-Bahn, Regionalzügen, Wachaubahn, Reblaus-Express, dem Heidenreichsteiner Ast der Waldviertelbahn und auf Wunsch allen Regional- und Stadtbussen.
 - **Bundesländer:** alle Bahnhöfe mit ihren Zügen, dazu Bims (Oberösterreich, Steiermark, Tirol), Busse, Bergbahnen und Schiffe. Skilifte fehlen.
 - Punkte am Ende einer Linie zeigen, dass sie über den Kartenrand hinaus weiterfährt. Aktuelle Sperren und Umleitungen sind nicht berücksichtigt.
 - Auf der Schnellverbindungskarte von Wien hat die Badner Bahn nur die Stationen des offiziellen Plans bis Vösendorf-Siebenhirten, auf den anderen Karten alle.
@@ -80,7 +83,7 @@ Der Build liegt anschließend in `dist`. Für Änderungen an den Netzwerkdaten s
 Das Quiz stellt ein schematisches Netz dar, keine Live-Fahrplanauskunft. Datenstand:
 
 - **Wien:** Schnellverbindungsplan für 2025, ergänzt um Lina-Loos-Platz und die S1 bis Liesing nach dem Plan vom September 2026; Stadtbusse und Nachtlinien nach den Gesamtnetzplänen vom September 2026 und dem Fahrplan vom Jänner 2027.
-- **Bahn in der Ostregion:** VOR-Plan mit Aufdruck Jänner 2026 und ÖBB-Haltemuster aus dem Jahresdatensatz 2026.
+- **Bahn in der Ostregion:** VOR-Plan mit Aufdruck Jänner 2026 und ÖBB-Haltemuster aus dem Jahresdatensatz 2026; Ausflugsbahnen nach den VOR-Fahrplandaten für 2027.
 - **Regionalbusse der Ostregion und alle Bundesländer:** Fahrplandaten der Mobilitätsverbünde für 2027.
 
 Die Karten aktualisieren sich nicht von selbst; nach einem Fahrplanwechsel müssen die Daten neu eingelesen werden. Details und Quellenangaben stehen in den verlinkten Dokumenten.

@@ -23,17 +23,21 @@ export function useQuiz(onComplete) {
     clearInterval(timer);
     timer = null;
   };
-  function start(ids, difficulty) {
+  function start(ids, difficulty, options) {
+    resume(createGame(ids, difficulty, Math.random, options), 0);
+  }
+  /** Go on with a saved game; the clock runs again from the first answer. */
+  function resume(saved, seconds) {
     stopTimer();
     clearAward();
-    game.value = createGame(ids, difficulty);
-    elapsed.value = 0;
+    game.value = saved;
+    elapsed.value = seconds;
     feedback.value = "";
     startedAt = 0;
   }
   function startTimer() {
     if (startedAt || !game.value || game.value.done) return;
-    startedAt = Date.now();
+    startedAt = Date.now() - elapsed.value * 1000;
     timer = setInterval(() => {
       elapsed.value = Math.floor((Date.now() - startedAt) / 1000);
     }, 500);
@@ -98,6 +102,7 @@ export function useQuiz(onComplete) {
     feedback,
     award,
     start,
+    resume,
     choose,
     skipQuestion,
     showHint,

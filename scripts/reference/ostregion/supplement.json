@@ -437,6 +437,227 @@
           ]
         }
       ]
+    },
+    {
+      "id": "at-ostregion:route:Wachaubahn",
+      "name": "Wachaubahn",
+      "stops": [
+        {
+          "name": "Krems",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Krems Campus-Kunstmeile",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Stein-Mautern",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Unterloiben",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Dürnstein-Oberloiben",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Weißenkirchen in der Wachau",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Wösendorf-Joching",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Spitz an der Donau",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Schwallenbach",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Willendorf in der Wachau",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Aggsbach Markt",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Grimsing",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Emmersdorf an der Donau",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Weitenegg",
+          "point": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-ostregion:route:Reblaus-Express",
+      "name": "Reblaus-Express",
+      "stops": [
+        {
+          "name": "Retz",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Hofern bei Retz",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Niederfladnitz",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Pleissing-Waschbach",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Weitersfeld",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Hessendorf Anglerparadies",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Langau bei Horn",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Geras-Kottaun",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Zissersdorf bei Horn",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Drosendorf",
+          "point": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-ostregion:route:Waldviertelbahn",
+      "name": "Waldviertelbahn",
+      "stops": [
+        {
+          "name": "Alt-Nagelberg",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Alt-Nagelberg Firma Ergo",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Langegg",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Aalfang",
+          "point": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Heidenreichstein",
+          "point": [
+            0,
+            0
+          ]
+        }
+      ]
     }
   ],
   "outsideVor": [

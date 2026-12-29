@@ -32,10 +32,10 @@ def clashes(sections):
 MISSING = [("wiener-neustadt-hauptbahnhof", "wiener-neustadt-anemonensee", ("R97", "R98", "REX97")),
            ("wiener-neustadt-anemonensee", "bad-fischau-bahnhof", ("R97", "REX97"))]
 
-def reroute(i, sections, stops, roads, river, room=90):
+def reroute(i, sections, stops, roads, river, room=90, wet=False):
     """shortest calm way on the grid that keeps clear of stops and of other railways"""
     q, k, _ = sections[i]; a, b = q[0], q[-1]; old = LineString(q); w = half(k)
-    if old.intersects(river) or any((b[t] - a[t]) % GRID for t in (0, 1)): return None
+    if old.intersects(river) and not wet or any((b[t] - a[t]) % GRID for t in (0, 1)): return None
     area = old.buffer(room); near = [(Point(p), r) for *p, r in stops if tuple(p) not in (a, b) and area.contains(Point(p))]
     others = [(LineString(o), half(l), [Point(c) for c in {a, b} & {o[0], o[-1]}]) for n, (o, l, _) in enumerate(sections) if n != i and area.intersects(LineString(o))]
     crossing = [LineString(r) for r in roads if area.intersects(LineString(r))]; tree = STRtree(crossing) if crossing else None
@@ -96,7 +96,7 @@ def offset(points, d, before=None, after=None):
 def lanes(rail, stations, stops, roads, water, log=print):
     region = json.load(open(ROOT + "src/data/networks/ostregion.json"))
     names = {r["id"]: r["name"] for r in region["routes"] if r["mode"] == "rail"}
-    kind = lambda i: re.match("BB|CJX|REX|R|S", names[i])[0]
+    kind = lambda i: m[0] if (m := re.match("BB|CJX|REX|R|S", names[i])) else "R" # excursion trains have a name
     # Every train that passes a section, whether it stops there or not, as on the rail map.
     passing, station = collections.defaultdict(set), {v: k for k, v in stations.items()}
     for g in region["map"]["segments"]:
@@ -109,6 +109,14 @@ def lanes(rail, stations, stops, roads, water, log=print):
         sections.append((q, {kind(i) for i in ids}, ids))
     points = [(x, y, 2.8) for _, x, y in stops] + [(x, y, 5) for x, y in stations.values()]
     river = LineString(max((read(w["path"].replace(",", " ")) for w in water if w["width"] > 20), key=len))
+    # Both stations on the same bank, but the way between them cuts a bend of the river.
+    bed = max(w["width"] for w in water) / 2
+    for i, (q, k, r) in enumerate(sections):
+        line = LineString(q); cut = line.intersection(river)
+        if line.distance(river) < bed + half(k) and len(getattr(cut, "geoms", [] if cut.is_empty else [cut])) % 2 == 0:
+            way = reroute(i, sections, points, roads, river, 150, True)
+            log("Bahn im Fluss", [station.get(c) for c in (q[0], q[-1])], "neu" if way else "bleibt")
+            if way: sections[i] = (way[1], k, r)
     find = lambda slug: next(v for k, v in stations.items() if k.endswith(":" + slug))
     for u, v, lines in MISSING:
         ids = sorted(i for i, n in names.items() if n in lines)

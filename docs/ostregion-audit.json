@@ -1,6 +1,6 @@
 {
-  "stops": 921,
-  "routes": 98,
+  "stops": 948,
+  "routes": 101,
   "railRoutes": [
     {
       "name": "S1",
@@ -311,6 +311,21 @@
       "name": "R",
       "id": "at-ostregion:route:R-Jennersdorf",
       "stops": 2
+    },
+    {
+      "name": "Wachaubahn",
+      "id": "at-ostregion:route:Wachaubahn",
+      "stops": 14
+    },
+    {
+      "name": "Reblaus-Express",
+      "id": "at-ostregion:route:Reblaus-Express",
+      "stops": 10
+    },
+    {
+      "name": "Waldviertelbahn",
+      "id": "at-ostregion:route:Waldviertelbahn",
+      "stops": 5
     },
     {
       "name": "REX33",

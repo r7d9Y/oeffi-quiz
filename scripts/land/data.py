@@ -352,6 +352,7 @@ def trains(land):
             part = [todo[0]]
             for x in part: part += [y for y in near_[x] if y not in part]
             parts.append(set(part)); todo = [x for x in todo if x not in parts[-1]]
+        parts = [p for p in parts if len(p) > 1] or parts # a single station that only fast trains pass is no line of its own
         inner = [p for p in parts if not any(name in {n for n, _ in leaves.get(x, ())} for x in p)]
         if len(parts) > 1 and inner:
             for p in sorted(parts, key=len)[:-1]:

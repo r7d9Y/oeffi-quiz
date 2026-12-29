@@ -44,6 +44,11 @@ corridor('Tulln|Absdorf-Hippersdorf',[(1277.8,728.4),(1257.8,728.4),(1257.8,632.
 corridor('Tulln Stadt|Tulln|Langenlebarn|Muckendorf-Wipfing|Zeiselmauer-Königstetten|St. Andrä-Wördern|Greifenstein-Altenberg|Höflein/Donau|Kritzendorf|Unterkritzendorf|Klosterneuburg-Kierling|Klosterneuburg-Weidling|Nußdorf|Heiligenstadt|Spittelau|Franz-Josefs-Bahnhof',[(1233.3,737.8),(1583.9,737.8),(1628.5,782.4),(1628.5,937.4)],[('S',0),('REX',-9.5,dict(start='Tulln')),('R',9.5,dict(start='St. Andrä-Wördern'))],r=34)
 corridor('Absdorf-Hippersdorf|Gaisruck|Hausleiten|Stockerau',[(1253.9,628.7),(1385,628.7),(1391,625.8),(1445.9,625.8)],[('S',0)],r=10)
 
+# --- Excursion trains, not on the VOR plan. The Wachaubahn stays on the left bank of the Danube.
+corridor('Krems|Krems Campus-Kunstmeile|Stein-Mautern|Unterloiben|Dürnstein-Oberloiben|Weißenkirchen in der Wachau|Wösendorf-Joching|Spitz an der Donau|Schwallenbach|Willendorf in der Wachau|Aggsbach Markt|Grimsing|Emmersdorf an der Donau|Weitenegg',[(815.7,628.7),(706.3,628.7),(545,790),(545,931),(643,1029),(643,1120)],[('R',0)],symbols=False,fixed={'Weitenegg':(643,1120)})
+corridor('Retz|Hofern bei Retz|Niederfladnitz|Pleissing-Waschbach|Weitersfeld|Hessendorf Anglerparadies|Langau bei Horn|Geras-Kottaun|Zissersdorf bei Horn|Drosendorf',[(1397,400.4),(1130,400.4),(1040,310.4)],[('R',0)],symbols=False,fixed={'Drosendorf':(1040,310.4)})
+corridor('Alt-Nagelberg|Alt-Nagelberg Firma Ergo|Langegg|Aalfang|Heidenreichstein',[(317.9,520),(317.9,490),(387.9,420)],[('R',0)],r=22,symbols=False,fixed={'Alt-Nagelberg':(317.9,520),'Heidenreichstein':(387.9,420)})
+
 # --- North
 corridor('Unterretzbach|Retz|Zellerndorf|Platt|Guntersdorf|Hetzmannsdorf-Wullersdorf|Hollabrunn|Breitenwaida|Göllersdorf|Schönborn-Mallebarn|Höbersdorf|Sierndorf bei Stockerau|Oberolberndorf|Stockerau',[(1406.4,383.5),(1406.4,625.8),(1445.9,625.8)],[('REX',9.4),('S',0,dict(start='Hollabrunn'))],r=36)
 corridor('Stockerau|Spillern|Leobendorf-Burg Kreuzenstein|Korneuburg|Bisamberg|Langenzersdorf|Strebersdorf|Jedlersdorf|Brünner Straße|Floridsdorf',[(1445.9,625.8),(1758.3,625.8),(1874.75,742.25),(1841.5,775.5)],[('S',0),('REX',9.5),('R',-9.9)],r=22)
