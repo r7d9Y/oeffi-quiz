@@ -1,6 +1,6 @@
 # Öffi-Quiz
 
-Ein Kartenquiz für Wien und das Umland, gebaut mit Vue 3 und Vite.
+Ein Kartenquiz zum öffentlichen Verkehr in ganz Österreich: Eine Station wird genannt, du suchst sie auf der Karte. Mit Karten für Wien, die Ostregion und sechs weitere Bundesländer, gebaut mit Vue 3 und Vite.
 
 **Spielen: https://r7d9y.github.io/oeffi-quiz/**
 
@@ -15,11 +15,31 @@ Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.
 
 ## Spielen
 
-- **Gebiet:** Wien, Ostregion (laut VOR-Bahnnetzplan, nur Stationen im VOR-Tarifgebiet) oder eines der Bundesländer Kärnten, Oberösterreich, Salzburg, Steiermark, Tirol und Vorarlberg.
-- **Netz:** Schnellverbindungen, Schnellverbindungen/Bims oder Schnellverbindungen/Bims/Busse (in Wien mit allen 119 Stadtbuslinien, in der Ostregion mit allen rund 10.700 Haltestellen auf einer Karte), oder nur in Wien die Nachtlinien (32 N-Linien, U-Bahn, S-Bahn und Badner Bahn). Die Badner Bahn gehört zu den Schnellverbindungen (auf der Schnellverbindungskarte von Wien mit den Stationen des offiziellen Plans bis Vösendorf-Siebenhirten, sonst mit allen), im Umland auch die Regionalzüge. In den Bundesländern gibt es alle Züge oder alle Züge und Busse, in Oberösterreich, der Steiermark und Tirol dazwischen auch die Bims.
+- In den Einstellungen oben rechts Gebiet, Netz und Schwierigkeit wählen.
 - Karte zoomen und verschieben (am Handy mit zwei Fingern); Stationen antippen, anklicken oder per Tab und Enter auswählen. Liegen Stationen für den Finger zu eng, zoomt der Tipp zuerst hinein.
-- Standard: 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. Schwer: doppelte Punkte. Lernen: ohne Punkte.
+- **Standard:** 3/2/1/0 Punkte bei 0/1/2/3 oder mehr Fehlversuchen. **Schwierig:** doppelte Punkte, dafür ohne Anzeige der Linien. **Lernmodus:** ohne Punkte.
 - Hinweise und Überspringen ergeben keine Punkte. Einstellungen und die letzten 20 abgeschlossenen Runden bleiben lokal im Browser gespeichert.
+
+## Karten
+
+Anzahl der Stationen je Gebiet und Netz:
+
+| Gebiet | Schnellverbindungen | mit Bims | mit Bussen |
+| --- | ---: | ---: | ---: |
+| Wien | 142 | 490 | 1.693 |
+| Ostregion | 585 | 921 | 10.706 |
+| Kärnten | 97 | – | 2.884 |
+| Oberösterreich | 297 | 415 | 5.042 |
+| Salzburg | 131 | – | 2.395 |
+| Steiermark | 210 | 321 | 7.012 |
+| Tirol | 115 | 219 | 3.681 |
+| Vorarlberg | 40 | – | 1.803 |
+
+- **Wien:** U-Bahn, S-Bahn und Badner Bahn, dazu alle Bims und 119 Stadtbuslinien. Nur hier gibt es auch die **Nachtlinien** (680 Stationen): 32 N-Linien mit U-Bahn, S-Bahn und Badner Bahn.
+- **Ostregion:** Wien, Niederösterreich und Burgenland, soweit die Stationen im VOR-Tarifgebiet liegen, mit S-Bahn, Regionalzügen und auf Wunsch allen Regional- und Stadtbussen.
+- **Bundesländer:** alle Bahnhöfe mit ihren Zügen, dazu Bims (Oberösterreich, Steiermark, Tirol), Busse, Bergbahnen und Schiffe. Skilifte fehlen.
+- Punkte am Ende einer Linie zeigen, dass sie über den Kartenrand hinaus weiterfährt. Aktuelle Sperren und Umleitungen sind nicht berücksichtigt.
+- Auf der Schnellverbindungskarte von Wien hat die Badner Bahn nur die Stationen des offiziellen Plans bis Vösendorf-Siebenhirten, auf den anderen Karten alle.
 
 ## Prüfen und bauen
 
@@ -37,9 +57,11 @@ Der Build liegt anschließend in `dist`. Für Änderungen an den Netzwerkdaten s
 - `src/App.vue`: Spieloberfläche, Einstellungen und Ergebnisse.
 - `src/components/TransitMap.vue`: SVG-Karte, Zoom und Stationsauswahl.
 - `src/domain/viewport.js`: Kartenausschnitt, Zoomgrenzen und Tipp-Erkennung.
-- `src/domain/`: Quizregeln, Netzvalidierung, Filter und Speicherung.
+- `src/domain/`: Quizregeln, Netzvalidierung, Filter, Aufbau der Netze und Speicherung.
 - `src/data/networks/`: Netzpakete mit Stationen, Linien und Kartengeometrie.
-- `src/data/catalog.js`: registrierte Netze.
+- `src/data/extensions/`: Bims, Busse und Nachtlinien für Wien, Busse der Ostregion.
+- `src/data/lands/`: Karten der Bundesländer.
+- `src/data/catalog.js`: registrierte Netze; große Karten werden erst bei Auswahl geladen.
 - `scripts/`: Datenimport, Kartengeneratoren und Prüfwerkzeuge.
 - `tests/`: automatisierte Tests.
 - `docs/`: Quellen, Datenstände und technische Erläuterungen.
@@ -52,9 +74,16 @@ Der Build liegt anschließend in `dist`. Für Änderungen an den Netzwerkdaten s
 - [Wiener Schnellverbindungsplan für 2025](docs/VIENNA-2025.md)
 - [Straßenbahn-Linienprüfung und Quellen](docs/BIM-LINIENPRUEFUNG.md)
 - [Wiener Stadtbuslinien: Quellen und Erzeugung](docs/BUSLINIEN.md)
+- [Wiener Nachtlinien](docs/NACHTLINIEN.md)
 - [Datenmodell für zusätzliche Verkehrsmittel und Regionen](docs/NETWORKS.md)
 
-Das Quiz stellt ein schematisches Netz dar, keine Live-Fahrplanauskunft. Die Stadtkarte basiert auf dem Plan für 2025 (ergänzt um Lina-Loos-Platz und die S1 bis Liesing nach dem Plan vom September 2026); das Umland verwendet den VOR-Plan mit Aufdruck Jänner 2026 und ÖBB-Haltemuster aus dem Jahresdatensatz 2026. Details und Quellenangaben stehen in den verlinkten Dokumenten.
+Das Quiz stellt ein schematisches Netz dar, keine Live-Fahrplanauskunft. Datenstand:
+
+- **Wien:** Schnellverbindungsplan für 2025, ergänzt um Lina-Loos-Platz und die S1 bis Liesing nach dem Plan vom September 2026; Stadtbusse und Nachtlinien nach den Gesamtnetzplänen vom September 2026 und dem Fahrplan vom Jänner 2027.
+- **Bahn in der Ostregion:** VOR-Plan mit Aufdruck Jänner 2026 und ÖBB-Haltemuster aus dem Jahresdatensatz 2026.
+- **Regionalbusse der Ostregion und alle Bundesländer:** Fahrplandaten der Mobilitätsverbünde für 2027.
+
+Die Karten aktualisieren sich nicht von selbst; nach einem Fahrplanwechsel müssen die Daten neu eingelesen werden. Details und Quellenangaben stehen in den verlinkten Dokumenten.
 
 Die mitgelieferte `package-lock.json` hält die Abhängigkeiten für eine reproduzierbare Installation fest. `node_modules` wird durch `npm ci` lokal erzeugt.
 
@@ -65,14 +94,17 @@ Jeder Push auf `main` wird getestet, gebaut und über GitHub Pages veröffentlic
 ## Copyright und Lizenz
 
 Ursprüngliches Projekt: Copyright © 2026 Mathias Fontain, [fontainm/ubahnquiz](https://github.com/fontainm/ubahnquiz).
-Öffi-Quiz ist eine stark veränderte Version davon (seit September 2026, r7d9Y): neue Oberfläche und Quizlogik, S-Bahn, Straßenbahnen, Stadtbusse, Badner Bahn und Regionalzüge der Ostregion.
+Öffi-Quiz ist eine stark veränderte Version davon (seit September 2026, r7d9Y): neue Oberfläche und Quizlogik, S-Bahn, Straßenbahnen, Busse, Nachtlinien und Badner Bahn, die gesamte Ostregion sowie Karten für sechs weitere Bundesländer.
 
 Der Code steht unter der GNU General Public License v3, siehe [LICENSE](LICENSE).
 
 Daten (bearbeitet, vereinfacht und schematisiert):
 
-- Haltestellen und Haltefolgen der Straßenbahnen, der Stadtbusse und der Badner Bahn: Datenquelle Stadt Wien – Wiener Linien und Wiener Lokalbahnen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
-- Haltestellen und Haltefolgen der Bahn: [ÖBB Sollfahrplan GTFS](https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- Haltestellen und Haltefolgen der Wiener Straßenbahnen, Stadtbusse und Nachtlinien und der Badner Bahn: Datenquelle Stadt Wien – Wiener Linien und Wiener Lokalbahnen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- Haltestellen und Haltefolgen der Bahn in der Ostregion: [ÖBB Sollfahrplan GTFS](https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- Regionalbusse der Ostregion sowie Züge, Bims und Busse der Bundesländer: Datenquelle Mobilitätsverbünde Österreich OG – [data.mobilitaetsverbuende.at](https://data.mobilitaetsverbuende.at/).
+- Gewässer, Landesgrenzen, Walserbus sowie die meisten Bergbahnen, Schiffe und Museumsbahnen: [© OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Einzelne Quellen stehen in `scripts/land/special/`.
+- Schiffe ab Bregenz: Schiffsfahrplan Bodensee 2026.
 - Die schematische Anordnung orientiert sich an den Netzplänen von Wiener Linien (© Wiener Linien) und VOR. Diese Pläne sind nicht Teil der GPL-Lizenz.
 
-Inoffizielles Projekt ohne Verbindung zu Mathias Fontain, Wiener Linien, Wiener Lokalbahnen, ÖBB oder VOR.
+Inoffizielles Projekt ohne Verbindung zu Mathias Fontain, Wiener Linien, Wiener Lokalbahnen, ÖBB, VOR oder den anderen Verkehrsverbünden.

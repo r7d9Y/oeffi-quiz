@@ -44,11 +44,10 @@ Lass das Terminal während des Spielens offen. Mit **Strg+C** beendest du den Se
 
 ## Bedienung
 
-- Über das Einstellungssymbol oben rechts zwischen **Wien** und **Wien und Umland** wählen.
-- „Wien und Umland“ umfasst das regionale Bahnnetz Wien/NÖ/Burgenland und die gesamte Badner Bahn.
-- Beim Netz zwischen **Schnellverbindungen** und **Schnellverbindungen + Bims** wählen.
+- Über das Einstellungssymbol oben rechts das Gebiet wählen: **Wien**, **Ostregion** (Wien, Niederösterreich und Burgenland) oder ein anderes der **Bundesländer**.
+- Beim Netz auswählen, ob nur Schnellverbindungen oder auch Bims und Busse dabei sind; in Wien gibt es zusätzlich die Nachtlinien.
 - Mit `+`/`−` oder dem Mausrad zoomen, die Karte durch Ziehen verschieben.
-- Standard: 3/2/1/0 Punkte je nach Fehlversuchen. Schwer: doppelte Punkte. Lernen: ohne Punkte.
+- Standard: 3/2/1/0 Punkte je nach Fehlversuchen. Schwierig: doppelte Punkte. Lernmodus: ohne Punkte.
 - Einstellungen und abgeschlossene Runden werden im jeweiligen Browser lokal gespeichert.
 
 ## Optional: fertige Version bauen und testen
@@ -70,4 +69,4 @@ npm run preview
 - **PowerShell blockiert npm.ps1:** Unter Windows die Eingabeaufforderung (`cmd`) verwenden oder `npm.cmd ci` und `npm.cmd run dev` ausführen. Keine Sicherheitsrichtlinie ändern nötig.
 - **Installation scheitert:** Internetverbindung prüfen und die Fehlermeldung aus dem Terminal weitergeben.
 
-Die Daten sind ein schematisches Quiznetz, keine Live-Fahrplanauskunft. Quellen und Datenstand stehen in `docs/OSTREGION.md` und `docs/VIENNA-2025.md`.
+Die Daten sind ein schematisches Quiznetz, keine Live-Fahrplanauskunft. Quellen und Datenstand stehen in der [README](README.md).
