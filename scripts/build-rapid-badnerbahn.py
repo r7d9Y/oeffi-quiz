@@ -32,5 +32,7 @@ for n,(l,t,r,b) in CAPSULES.items():
     shapes[ids[n]]={'path':f'M{l+R:.2f} {t} L{r-R:.2f} {t} A{R} {R} 0 0 1 {r} {t+R:.2f} L{r} {b-R:.2f} A{R} {R} 0 0 1 {r-R:.2f} {b} L{l+R:.2f} {b} A{R} {R} 0 0 1 {l} {b-R:.2f} L{l} {t+R:.2f} A{R} {R} 0 0 1 {l+R:.2f} {t} Z','width':round(r-l,1),'height':round(b-t,1),'x':round((l+r)/2,1),'y':round((t+b)/2,1),'interchange':True}
 x,y=AXIS[-1];common={'routeIds':[route['id']],'color':COLOR,'width':WIDTH}
 segments=[{'id':'badnerbahn','path':line(rounded(AXIS,18)),**common},{'id':'badnerbahn-exit','path':line([(x,y+11.1),(x,y+75)]),**common,'dash':[2.779,11.116]}]
-out={'routeId':route['id'],'stopIds':[ids[n] for n in STOPS],'positions':{s:{'x':round(p[0],2),'y':round(p[1],2)} for s,p in positions.items()},'stationShapes':shapes,'segments':segments}
+# With its own stops and line the rapid map does not need the large file of the trams.
+own=[{k:s[k] for k in('id','name','regionIds')} for s in trams['stops'] if s['id'] in {ids[n] for n in STOPS}]
+out={'routeId':route['id'],'route':{k:route[k] for k in('id','name','mode','color','regionIds')},'stops':own,'stopIds':[ids[n] for n in STOPS],'positions':{s:{'x':round(p[0],2),'y':round(p[1],2)} for s,p in positions.items()},'stationShapes':shapes,'segments':segments}
 (DATA/'extensions/vienna-badnerbahn.json').write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n')

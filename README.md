@@ -21,7 +21,12 @@ Die im Terminal angezeigte Adresse im Browser öffnen, normalerweise http://127.
 - Hinweise und Überspringen ergeben keine Punkte.
 - **Stationen pro Runde:** alle (Standard), 10, 25 oder 50, zufällig ausgewählt.
 - **Fehler üben:** Nach einer Runde lassen sich die Stationen wiederholen, die nicht auf Anhieb gelungen sind.
-- Eine angefangene Runde geht nach dem Neuladen weiter. Sie bleibt wie die Einstellungen und die letzten 20 abgeschlossenen Runden nur lokal im Browser gespeichert.
+- Eine angefangene Runde geht nach dem Neuladen weiter. Sie bleibt wie die Einstellungen und Ergebnisse nur lokal im Browser gespeichert.
+- **Bestleistungen:** Alle abgeschlossenen Runden werden gespeichert, verglichen wird je Karte, Schwierigkeit und Rundenlänge. Ab 1.100 Runden fallen die 100 schlechtesten weg, die beste Runde jeder Karte bleibt immer.
+
+## Als App
+
+Die Seite lässt sich als App installieren: in Chrome und Edge über „Als App installieren“ in den Einstellungen, am iPhone in Safari über „Teilen“ → „Zum Home-Bildschirm“. Die App lädt alle Karten auf das Gerät und läuft auch ohne Internet. Nach jedem Push auf `main` holt sie sich die neue Version von selbst. Welche gerade läuft, steht in den Einstellungen unter „Quellen und Lizenz“.
 
 ## Karten
 
@@ -61,11 +66,12 @@ Der Build liegt anschließend in `dist`. Für Änderungen an den Netzwerkdaten s
 - `src/components/TransitMap.vue`: SVG-Karte, Zoom und Stationsauswahl.
 - `src/domain/viewport.js`: Kartenausschnitt, Zoomgrenzen und Tipp-Erkennung.
 - `src/domain/`: Quizregeln, Netzvalidierung, Filter, Aufbau der Netze und Speicherung.
+- `src/sw.js`: Service Worker für Offline-Betrieb und Updates; `vite.config.js` trägt beim Build die Dateinamen ein.
 - `src/data/networks/`: Netzpakete mit Stationen, Linien und Kartengeometrie.
 - `src/data/extensions/`: Bims, Busse und Nachtlinien für Wien, Busse der Ostregion.
 - `src/data/lands/`: Karten der Bundesländer.
-- `src/data/catalog.js`: registrierte Netze; große Karten werden erst bei Auswahl geladen.
-- `scripts/`: Datenimport, Kartengeneratoren und Prüfwerkzeuge.
+- `src/data/catalog.js`: registrierte Netze; bis auf die Startkarte von Wien werden alle erst bei Auswahl geladen.
+- `scripts/`: Datenimport, Kartengeneratoren und Prüfwerkzeuge; `build-images.py` zeichnet App-Symbole und Vorschaubild.
 - `tests/`: automatisierte Tests.
 - `docs/`: Quellen, Datenstände und technische Erläuterungen.
 
@@ -86,7 +92,7 @@ Das Quiz stellt ein schematisches Netz dar, keine Live-Fahrplanauskunft. Datenst
 - **Bahn in der Ostregion:** VOR-Plan mit Aufdruck Jänner 2026 und ÖBB-Haltemuster aus dem Jahresdatensatz 2026; Ausflugsbahnen nach den VOR-Fahrplandaten für 2027.
 - **Regionalbusse der Ostregion und alle Bundesländer:** Fahrplandaten der Mobilitätsverbünde für 2027.
 
-Die Karten aktualisieren sich nicht von selbst; nach einem Fahrplanwechsel müssen die Daten neu eingelesen werden. Details und Quellenangaben stehen in den verlinkten Dokumenten.
+Die Kartendaten aktualisieren sich nicht von selbst; nach einem Fahrplanwechsel müssen die Daten neu eingelesen werden. Details und Quellenangaben stehen in den verlinkten Dokumenten.
 
 Die mitgelieferte `package-lock.json` hält die Abhängigkeiten für eine reproduzierbare Installation fest. `node_modules` wird durch `npm ci` lokal erzeugt.
 

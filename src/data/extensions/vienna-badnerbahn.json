@@ -1,5 +1,67 @@
 {
  "routeId": "at-vienna:route:BB",
+ "route": {
+  "id": "at-vienna:route:BB",
+  "name": "BB",
+  "mode": "tram",
+  "color": "#224e83",
+  "regionIds": [
+   "at-surroundings",
+   "at-vienna"
+  ]
+ },
+ "stops": [
+  {
+   "id": "at-vienna:tram-stop:schedifkaplatz",
+   "name": "Schedifkaplatz",
+   "regionIds": [
+    "at-vienna"
+   ]
+  },
+  {
+   "id": "at-vienna:tram-stop:schöpfwerk",
+   "name": "Schöpfwerk",
+   "regionIds": [
+    "at-vienna"
+   ]
+  },
+  {
+   "id": "at-vienna:tram-stop:gutheilschodergasse",
+   "name": "Gutheil-Schoder-Gasse",
+   "regionIds": [
+    "at-vienna"
+   ]
+  },
+  {
+   "id": "at-vienna:tram-stop:inzersdorflokalbahn",
+   "name": "Inzersdorf Lokalbahn",
+   "regionIds": [
+    "at-vienna"
+   ]
+  },
+  {
+   "id": "at-vienna:tram-stop:neuerlaa",
+   "name": "Neu Erlaa",
+   "regionIds": [
+    "at-vienna"
+   ]
+  },
+  {
+   "id": "at-vienna:tram-stop:schönbrunnerallee",
+   "name": "Schönbrunner Allee",
+   "regionIds": [
+    "at-vienna"
+   ]
+  },
+  {
+   "id": "at-vienna:tram-stop:vösendorfsiebenhirten",
+   "name": "Vösendorf-Siebenhirten",
+   "regionIds": [
+    "at-vienna",
+    "at-surroundings"
+   ]
+  }
+ ],
  "stopIds": [
   "at-vienna:stop:31",
   "at-vienna:stop:99",

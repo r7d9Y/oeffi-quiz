@@ -1,11 +1,14 @@
 <script setup>
-import { computed, ref, shallowRef, watch, onMounted } from "vue";
+import { computed, nextTick, ref, shallowRef, watch, onMounted } from "vue";
 import TransitMap from "./components/TransitMap.vue";
-import { LANDS, TRAM_LANDS, cityNetwork, loadBusNetwork, loadLand, loadNightNetwork, loadRegionNetwork, regionalNetwork, tramNetwork } from "./data/catalog.js";
+import RecordList from "./components/RecordList.vue";
+import { LANDS, TRAM_LANDS, cityNetwork, loadMap, mapName } from "./data/catalog.js";
 import { selectRapidNetwork } from "./domain/network.js";
 import { DIFFICULTIES, ROUND_LENGTHS } from "./domain/game.js";
-import { clearRound, readRound, readSaved, writeProgress, writeRound, writeSaved } from "./domain/storage.js";
+import { addResult, clearRound, readRound, readSaved, writeProgress, writeRound, writeSettings } from "./domain/storage.js";
+import { category, compare, counts, share } from "./domain/records.js";
 import { useQuiz } from "./composables/useQuiz.js";
+import { isOutdated, useApp } from "./composables/useApp.js";
 let storage;
 try {
   storage = window.localStorage;
@@ -46,13 +49,7 @@ if (isLand(regionId.value) && !landPools(regionId.value)[pool.value]) pool.value
 const loaded = shallowRef({}),
   loading = ref(false),
   loadFailed = ref(false);
-const extraMap = (region, choice) =>
-  isLand(region) ? `${region}:${choice}` : !["buses", "night"].includes(choice) ? "" : region ? choice : "region";
-const network = computed(() => {
-  const extra = loaded.value[extraMap(regionId.value, pool.value)];
-  if (!regionId.value) return extra ?? regionalNetwork;
-  return extra ?? (pool.value === "rapid" ? cityNetwork : tramNetwork);
-});
+const network = computed(() => loaded.value[mapName(regionId.value, pool.value)] ?? cityNetwork);
 const difficulty = ref(
   DIFFICULTIES[saved.settings.difficulty]
     ? saved.settings.difficulty
@@ -88,26 +85,32 @@ const dark = ref(
 const settingsDialog = ref(null),
   resultDialog = ref(null),
   storageFailed = ref(false);
-const results = ref(saved.results);
+const recordsDialog = ref(null);
+const results = shallowRef(saved.results);
 const selection = computed(() =>
   selectRapidNetwork(network.value, {
     regionId: regionId.value,
     includeTrams: pool.value !== "rapid",
-    includeBuses: Boolean(extraMap(regionId.value, pool.value)),
+    includeBuses: ["buses", "night"].includes(pool.value),
   }),
 );
+const settings = () => ({
+  regionId: regionId.value,
+  pool: pool.value,
+  difficulty: difficulty.value,
+  roundLength: roundLength.value,
+  theme: dark.value ? "dark" : "light",
+});
 function persist() {
-  storageFailed.value = !writeSaved(storage, {
-    settings: {
-      regionId: regionId.value,
-      pool: pool.value,
-      difficulty: difficulty.value,
-      roundLength: roundLength.value,
-      theme: dark.value ? "dark" : "light",
-    },
-    results: results.value,
-  });
+  storageFailed.value = !writeSettings(storage, settings());
 }
+// The best round before the one just finished; both are null after practising.
+const finishedResult = shallowRef(null),
+  recordBefore = shallowRef(null);
+const isRecord = computed(() => recordBefore.value && counts(finishedResult.value) && compare(finishedResult.value, recordBefore.value) < 0);
+const two = (number) => Math.floor(number).toString().padStart(2, "0");
+const clock = (seconds) =>
+  `${seconds < 3600 ? "" : `${Math.floor(seconds / 3600)}:`}${two((seconds % 3600) / 60)}:${two(seconds % 60)}`;
 watch(
   dark,
   (value) => {
@@ -131,9 +134,10 @@ const {
   skipQuestion,
   showHint,
 } = useQuiz((finished, seconds) => {
+  finishedResult.value = recordBefore.value = null;
   // Practice is not a result of its own.
-  if (!round.practice) results.value = [
-    {
+  if (!round.practice) {
+    const result = {
       id: `${Date.now()}`,
       networkName: REGIONS[regionId.value],
       difficulty: difficulty.value,
@@ -144,10 +148,14 @@ const {
       skipped: finished.skipped.length,
       seconds,
       date: new Date().toISOString(),
-    },
-    ...results.value,
-  ].slice(0, 20);
-  persist();
+    };
+    const added = addResult(storage, settings(), result, results.value);
+    const before = added.results.filter((r) => r !== result && counts(r) && category(r) === category(result));
+    finishedResult.value = result;
+    recordBefore.value = before.sort(compare)[0] ?? null;
+    results.value = added.results;
+    storageFailed.value = !added.stored;
+  }
   resultDialog.value.showModal();
 });
 const question = computed(() =>
@@ -156,12 +164,7 @@ const question = computed(() =>
 const questionRoutes = computed(() =>
   selection.value.routes.filter((r) => r.stopIds.includes(target.value)),
 );
-const time = computed(
-  () =>
-    `${Math.floor(elapsed.value / 60)
-      .toString()
-      .padStart(2, "0")}:${(elapsed.value % 60).toString().padStart(2, "0")}`,
-);
+const time = computed(() => clock(elapsed.value));
 const progress = computed(() =>
   game.value?.queue.length
     ? (game.value.index / game.value.queue.length) * 100
@@ -194,6 +197,13 @@ function keepRound() {
 }
 watch(game, keepRound);
 window.addEventListener("pagehide", keepRound);
+const recordsOpen = ref(false);
+async function showRecords() {
+  results.value = [...new Map([...readSaved(storage).results, ...results.value].map((r) => [r.id, r])).values()];
+  recordsOpen.value = true;
+  await nextTick();
+  recordsDialog.value.showModal();
+}
 function openSettings() {
   draftRegion.value = regionId.value;
   draftDifficulty.value = difficulty.value;
@@ -201,12 +211,20 @@ function openSettings() {
   draftLength.value = roundLength.value;
   settingsDialog.value.showModal();
 }
-async function loadMap(id) {
+// After an update the server no longer has the maps of the version that is still open.
+function openMap(id) {
+  return import.meta.env.DEV ? loadMap(id) : loadMap(id).catch(async (error) => {
+    if (await isOutdated()) outdated = true;
+    throw error;
+  });
+}
+let outdated = false;
+async function ensureMap(id) {
   if (!id || loaded.value[id]) return true;
   loading.value = true;
   loadFailed.value = false;
   try {
-    const map = await (id === "buses" ? loadBusNetwork() : id === "night" ? loadNightNetwork() : id === "region" ? loadRegionNetwork() : loadLand(...id.split(":")));
+    const map = await openMap(id);
     loaded.value = { ...loaded.value, [id]: map };
   } catch {
     loadFailed.value = true;
@@ -216,21 +234,28 @@ async function loadMap(id) {
 }
 async function applySettings() {
   if (loading.value) return;
-  if (!(await loadMap(extraMap(draftRegion.value, draftPool.value)))) return;
+  const available = await ensureMap(mapName(draftRegion.value, draftPool.value));
+  if (!available && !outdated) return;
   regionId.value = draftRegion.value;
   pool.value = draftPool.value;
   difficulty.value = draftDifficulty.value;
   roundLength.value = draftLength.value;
   persist();
+  if (outdated) return location.reload();
   settingsDialog.value.close();
   begin();
 }
 onMounted(async () => {
-  if (!(await loadMap(extraMap(regionId.value, pool.value)))) {
+  if (!(await ensureMap(mapName(regionId.value, pool.value)))) {
     regionId.value = "at-vienna";
-    pool.value = "trams";
+    pool.value = "rapid";
   }
   resumeOrBegin();
+});
+// A new version starts while nobody looks; the round in progress goes on.
+const { canInstall, install, version } = useApp(() => {
+  keepRound();
+  return !game.value?.done;
 });
 </script>
 
@@ -251,6 +276,7 @@ onMounted(async () => {
         >
         <strong>{{ question.name }}?</strong>
       </div>
+      <div v-else-if="!game" class="question" role="status">Karte wird geladen …</div>
       <button
         v-else
         class="finished-button"
@@ -330,6 +356,8 @@ onMounted(async () => {
       <button @click="dark = !dark">
         {{ dark ? "☀ Light Mode" : "☾ Dark Mode" }}
       </button>
+      <button @click="settingsDialog.close(); showRecords()">Bestleistungen</button>
+      <button v-if="canInstall" @click="install">Als App installieren</button>
       <hr />
       <fieldset>
         <legend>Schwierigkeit ändern:</legend>
@@ -458,6 +486,7 @@ onMounted(async () => {
           Schematische Anordnung nach Netzplänen von Wiener Linien und VOR.
           Inoffizielles Projekt, kein aktueller Fahrplan.
         </p>
+        <p v-if="version">Version: {{ version }}</p>
       </details>
       <p v-if="storageFailed" role="status" class="setting-description">
         Dein Browser erlaubt gerade kein Speichern.
@@ -482,9 +511,14 @@ onMounted(async () => {
       </p>
       <p v-if="difficulty !== 'learn'">{{ game?.score }} Punkte</p>
       <p>Zeit: {{ time }}</p>
+      <p v-if="isRecord" class="new-record">Neue Bestleistung!</p>
+      <p v-else-if="recordBefore">
+        Bestleistung: <template v-if="difficulty !== 'learn'">{{ recordBefore.score }} Punkte<template v-if="recordBefore.total !== finishedResult.total"> ({{ Math.round(share(recordBefore) * 100) }} %)</template> in </template>{{ clock(recordBefore.seconds) }}
+      </p>
       <button v-if="game?.missed.length" @click="begin(game.missed)">
         Fehler üben ({{ game.missed.length }})</button
       ><button @click="begin()">Neustarten</button
+      ><button @click="resultDialog.close(); showRecords()">Bestleistungen</button
       ><button
         @click="
           resultDialog.close();
@@ -493,6 +527,27 @@ onMounted(async () => {
       >
         Einstellungen ändern
       </button>
+    </dialog>
+    <dialog
+      ref="recordsDialog"
+      class="settings-dialog records-dialog"
+      aria-labelledby="records-title"
+      @click="
+        (event) => {
+          if (event.target === recordsDialog) recordsDialog.close();
+        }
+      "
+      @close="recordsOpen = false"
+    >
+      <button
+        class="close-button"
+        aria-label="Bestleistungen schließen"
+        @click="recordsDialog.close()"
+      >
+        ×
+      </button>
+      <h2 id="records-title">Bestleistungen</h2>
+      <RecordList v-if="recordsOpen" :results="results" :clock="clock" />
     </dialog>
   </main>
 </template>

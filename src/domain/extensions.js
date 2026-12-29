@@ -29,6 +29,16 @@ export function extendNetwork(base, extension, localRail) {
   };
 }
 
+/** The rapid-transit map alone: the Badner Bahn with its few stations there, without any tram. */
+export function rapidNetwork(base, localRail) {
+  const { route, stops, stopIds } = localRail;
+  return extendNetwork(base, {
+    stops,
+    routes: [{ ...route, stopIds }],
+    map: { positions: {}, segments: [], routePaths: {} },
+  }, localRail);
+}
+
 /**
  * Vienna in the layout of the official network plan: a separate, dense network.
  * With the pack `vienna-tram-plan` it has all lanes of the trams but no buses.

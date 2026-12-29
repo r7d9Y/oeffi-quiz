@@ -1,3 +1,4 @@
+import { prune } from "./records.js";
 const KEY = "transit-quiz:v1";
 export function readSaved(storage) {
   try {
@@ -11,15 +12,13 @@ export function readSaved(storage) {
           : {},
       results:
         value?.version === 1 && Array.isArray(value.results)
-          ? value.results
-              .filter(
-                (r) =>
-                  r &&
-                  typeof r.id === "string" &&
-                  Number.isFinite(r.score) &&
-                  Number.isFinite(r.total),
-              )
-              .slice(0, 20)
+          ? value.results.filter(
+              (r) =>
+                r &&
+                typeof r.id === "string" &&
+                Number.isFinite(r.score) &&
+                Number.isFinite(r.total),
+            )
           : [],
     };
   } catch {
@@ -33,6 +32,20 @@ export function writeSaved(storage, value) {
   } catch {
     return false;
   }
+}
+/** Saves the settings only; rounds finished in another tab stay. */
+export function writeSettings(storage, settings) {
+  return writeSaved(storage, { settings, results: readSaved(storage).results });
+}
+/**
+ * Adds a finished round, newest first.
+ * @param known the results so far, in case the browser does not store anything
+ * @returns { results, stored }
+ */
+export function addResult(storage, settings, result, known = []) {
+  const kept = readSaved(storage).results;
+  const results = prune([result, ...(kept.length ? kept : known)]);
+  return { results, stored: writeSaved(storage, { settings, results }) };
 }
 // The round in progress. The questions are written once, the progress after every answer.
 const ROUND = "transit-quiz:round:v1";
